@@ -29,7 +29,7 @@ After setting up the data for the campaign, we will now download a javascript co
 1. Open the Library window for the project, by pressing the "Library" button in the project "Build" tab.
 2. Select the "Website" tab in the "Library" window.
 3. Next to "Configuration file" there's an arrow. Click on it to download the configuration file.
-[IMAGE HERE]
+![Download configuration](https://raw.githubusercontent.com/XMPieLab/uCreateXMJS-SDK/master/Images/downloadConfiguration.png)
 4. Save the file to your website root folder as "xmpcfg.js"
 
 The XMPL library will use the configuration information in this file to connect the web page to the project data, for fetching and updating variable data.

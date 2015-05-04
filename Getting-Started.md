@@ -22,6 +22,8 @@ Use the following steps to create a new Project with the sample campaign data.
 12. The list will now have a single "Assets" asset source. Select it by clicking its name.
 13. Press the "Upload" button to upload some assets. Browse for "uProduce Assets.zip" and press the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files now populating the asset source files list.
 
+# 2. Download Project Data configuration file
+
 After setting up the data for the campaign, we will now download a javascript configuration file that defines the connection object for this project. To do this:
 
 1. Open the Library window for the project, by pressing the "Library" button in the project "Build" tab.
@@ -29,3 +31,5 @@ After setting up the data for the campaign, we will now download a javascript co
 3. Next to "Configuration file" there's an arrow. Click on it to download the configuration file.
 [IMAGE HERE]
 4. Save the file to your website root folder as "xmpcfg.js"
+
+The XMPL library will use the configuration information in this file to connect the web page to the project data, for fetching and updating variable data.

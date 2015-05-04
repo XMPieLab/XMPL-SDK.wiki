@@ -78,5 +78,7 @@ The web page should look like this now:
 You can see other personalized pages by providing a different recipient ID. Try for example
 "index.html?rid=Mike.McAndrews" or "index.html?rid=Gina.Green"
 
-Success! 
+**Success!** 
 We got a personalized web page.
+
+In [[Your First Personalized Page]] we will inspect the HTML file to realize how personalization is achieved.

@@ -12,4 +12,5 @@ Other features that the library tags supports are:
 
 The library uses AngularJS as an infrastructure for providing the custom tags and attributes. In addition it defines a services layer that is implemented as an AngularJS Service. This can be used independently in your AngularJS webpage, as well as from your non-AngularJS plain javascript code, providing you various XMPie services as variable data handling and tracking.
 
-
+Use the following links to get started:
+* [uCreate XM JS library contents]([[uCreateXM JS Contents]])

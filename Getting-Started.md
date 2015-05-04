@@ -33,3 +33,50 @@ After setting up the data for the campaign, we will now download a Javascript co
 4. Save the file to your website root folder as "xmpcfg.js"
 
 The XMPL library will use the configuration information in this file to connect the web page to the project data, for fetching and updating variable data.
+
+# 3. Create a web site folder
+
+Now we are ready for creating our first web site.     
+Create a folder on your computer, and copy the "xmpcfg.js" file from the previous step into this folder.
+
+We will need the XMPL library code and some other relevant resource.  In the [SDK Materials](https://github.com/XMPieLab/uCreateXMJS-SDK/zipball/master) you will find a "Getting Started Site" folder. In it there is a "deps" folder. copy it to the website folder.   
+"deps" folder contain jQuery and the XMPL library in "jQuery" and "xmp" folders respectively. 
+
+# 4. Create your first web page
+
+Create an 'index.html' file and paste into it the following code:
+
+````html
+<!doctype html>
+<html lang="en" ng-app="xmp.app">
+<head>
+	<meta charset="utf-8">
+	<title>Sample Recipient Page</title>
+	<link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
+</head>
+<body>
+	<div ng-controller="XMPPersonalizedPage" xmp-cloak>
+		<div>hello {{xmp.r['First Name']}} {{xmp.r['Last Name']}}</div>
+		<div><img xmp-image-asset="xmp.r['MainImage']"/></div>
+	</div>
+
+
+  	<script src="./deps/jquery/jquery-1.10.2.min.js"></script>
+  	<script src="./deps/xmp/js/xmp.min.js"></script>
+	<script src="./xmpcfg.js"></script>
+</body>
+</html>
+````
+
+Save it, and dbl click, to load it in your default web browser. 
+At first, you will see nothing. You will have to add a Recipient ID to the file URL in order to see some personalized data.    
+
+In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press enter. 
+The web page should look like this now:    
+![HelloWorld](https://raw.githubusercontent.com/XMPieLab/uCreateXMJS-SDK/master/Images/HelloWorld.png)
+
+You can see other personalized pages by providing a different recipient ID. Try for example
+"index.html?rid=Mike.McAndrews" or "index.html?rid=Gina.Green"
+
+Success! 
+We got a personalized web page.

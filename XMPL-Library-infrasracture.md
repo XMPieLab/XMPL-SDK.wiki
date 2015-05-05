@@ -26,3 +26,6 @@ In addition to the 3 main modules the xmp.min.js code includes also:
 1. `xmp.app` - the default application to be used in ng-app tag. The application makes the XMPL 3 modules available to the HTML page and javascript code. In addition it pre-configures the xmpResource module with the connection data defined by the **xmpcfg.js** file.
 If you are familiar with AngularJS, you may define your own application. If doing so, then to expose all XMPL functionality include the 3 modules. In addition you should configure the xmpResource service with the XMPL connection data.
 2. `xmpResourceDriver` and `xmpControllerDriver` javascript classes - these classes are intended for use if you want to access the XMPie functionality from plain javascript (non AngularJS). They define some convenience methods for accessing the services layer, and methods for accessing an XMPie controller data.
+
+
+# XMPL library

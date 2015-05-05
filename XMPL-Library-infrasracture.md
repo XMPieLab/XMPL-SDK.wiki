@@ -44,7 +44,7 @@ var xmpcfg = {
 (other keys may be defined under `access`, they are irrelevant to the functionality of the library).
 
 The file defines an xmpcfg object with a single 'access' key. In it there are two keys - 
-* `accessToken - Essentially, this is an identifier of the Circle Project for the XMPL Server to use in order to identify this project/campaign out of the available projects/campaigns.
+* `accessToken` - Essentially, this is an identifier of the Circle Project for the XMPL Server to use in order to identify this project/campaign out of the available projects/campaigns.
 * `url` - The URL of the XMPL server to use for this web page
 
 For AngularJS users, especially if you define your own `ng-app` application, know that you should use this data (or the likes of it) to connect to the XMPL server. This data may be pre-configured on the `xmpResource` service using a `.config` statement:

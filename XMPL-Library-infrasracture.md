@@ -51,7 +51,6 @@ For AngularJS users, especially if you define your own `ng-app` application, kno
 
 ````javascript
 myApp.config(['xmpResourceProvider', function(inProvider) {
-	// 	xmpcfg is defined externally at the site.
     inProvider.configure({
       access:xmpcfg.access
     });

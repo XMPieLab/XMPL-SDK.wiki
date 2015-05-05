@@ -57,5 +57,5 @@ myApp.config(['xmpResourceProvider', function(inProvider) {
 }])
 ````
 
-This will setup default configuration for xmpResource service. While you can still call the various service methods with a different access data, know that this will serve as default in the case that you don't. The XMPie controllers defined in `xmp.controllers` assume that `xmpResoruce` is pre-configured and don't pass additional access data when using it methods.
+This will setup default configuration for xmpResource service. While you can still call the various service methods with a different access data, know that this will serve as default in the case that you don't. The XMPie controllers defined in `xmp.controllers` assume that `xmpResoruce` is pre-configured and don't pass additional access data when using its methods.
 

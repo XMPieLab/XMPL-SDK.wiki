@@ -17,4 +17,4 @@ The library communicates with the XMPie campaign via an XMPL server. The server 
 Use the following links to get started:
 * [[Getting Started]]. How to setup a website for using XMPL
 * [[Your First Personalized Page]]. How to create a simple personalized web page
-* [[XMPL Library infrasracture]]. A discussion of the contents of the librar
+* [[XMPL Library infrasracture]]. A discussion of the contents of the library

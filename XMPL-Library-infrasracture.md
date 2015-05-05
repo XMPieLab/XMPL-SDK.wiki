@@ -8,8 +8,8 @@ There's a little bit of AngularJS talk here, if you don't get it, no worries, si
 
 The XMPL library is comprised of the following files.
 
-1. xmp.min.js / xmp.clean.min.js - a Javascript file defining the custom HTML tags and attributes, as well as page controllers and services to be used by the library. The *.clean.* version of the file does not include AngularJS source code, in case that you are using angular independently in your site.
-2. xmp.css - a stylesheet definition file setting up appearance for some of the tags defined by xmp.min.js.
+1. **xmp.min.js / xmp.clean.min.js** - a Javascript file defining the custom HTML tags and attributes, as well as page controllers and services to be used by the library. The *.clean.* version of the file does not include AngularJS source code, in case that you are using angular independently in your site.
+2. **xmp.css** - a stylesheet definition file setting up appearance for some of the tags defined by xmp.min.js.
 3. an Images folder - used by xmp.css and xmp.min.js for several tags implementation.
 
 The main file here is xmp.min.js. It defines 3 AngularJS modules that provide the XMPL solution:

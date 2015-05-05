@@ -15,4 +15,6 @@ The library uses AngularJS as an infrastructure for providing the custom tags an
 The library communicates with the XMPie campaign via an XMPL server. The server defines a collection of REST services for the library that you can use independently, if you wish to perform custom or client side activity without involving the XMPie client library. This SDK include also information about these REST services.
 
 Use the following links to get started:
-* [[Getting Started]]
+* [[Getting Started]]. How to setup a website for using XMPL
+* [[Your First Personalized Page]]
+* [[XMPL Library infrasracture]]

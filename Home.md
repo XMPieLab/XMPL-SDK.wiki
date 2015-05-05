@@ -1,6 +1,6 @@
-Welcome to uCreateXMJS SDK documentation.   
+Welcome to XMPL SDK.   
 
-uCreateXMJS is a Javascript library that adds personalization to your HTML page. use the library custom tags and attributes to add such features as variable text and image. Show or hide various areas of the page based on the offer that you wish to make for the target recipient. You can also change the font, color or any other style aspects with style variables. The source of data and variables for your page would be your XMPie campaign, connected to via XMPie Circle infrastructure.
+XMPL is a Javascript library that adds personalization to your HTML page. Use the library custom tags and attributes to add such features as variable text and image. Show or hide various areas of the page based on the offer that you wish to make for the target recipient. You can also change the font, color or any other style aspects with style variables. The source of data and variables for your page would be your XMPie campaign, connected to via XMPie XMPL server.
 
 Other features that the library tags supports are:
 
@@ -11,6 +11,8 @@ Other features that the library tags supports are:
 * Posting on Facebook or sharing via Twitter
 
 The library uses AngularJS as an infrastructure for providing the custom tags and attributes. In addition it defines a services layer that is implemented as an AngularJS Service. This can be used independently in your AngularJS webpage, as well as from your non-AngularJS plain javascript code, providing you various XMPie services as variable data handling and tracking.
+
+The library communicates with the XMPie campaign via an XMPL server. The server defines a collection of REST services for the library that you can use independently, if you wish to perform custom or client side activity without involving the XMPie client library. This SDK include also information about these REST services.
 
 Use the following links to get started:
 * [[Getting Started]]

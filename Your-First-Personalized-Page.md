@@ -102,4 +102,4 @@ The last link includes the xmpcfg.js file that we downloaded from circle. This f
 
 Done!
 
-Continue to [[XMPL Library infrasracture]] to learn about what xmp.min.js includes and what is in the xmpcfg.js file.
+Continue to [[Web Page Personalization]] to learn about more options to personalize the web page, or to [[XMPL Library infrasracture]] to learn about what xmp.min.js includes and what is in the xmpcfg.js file.

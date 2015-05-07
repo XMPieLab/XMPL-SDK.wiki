@@ -42,3 +42,45 @@ In addition all content that uses ADORs will be surrounded by a single element (
 
 
 # Adding ADORs
+
+All personalized information should be placed in tags inside the main tag containing the `ng-controller` definition.
+
+## Variable Text
+
+To place the text of an ADOR simply refer to it from inside curly brackets:
+
+````html
+<div>{{xmp.r['First Name']}}</div>
+<div>hello {{xmp.r['First Name']}} {{xmp.r['Last Name']}}</div>
+````
+
+In the first div the text is completely set by the value of `First Name` ADOR. Note that the ADOR name is written as a key inside an `xmp.r` object. The `xmp.r` object contains all values retrieved for the recipient. With `xmp.r[XXXXX]` we're simply taking the `XXXXX` ador value for the recipient.
+
+Note that you can do this for ALL adors, not just text ADORs. In addition, you can do it not only as part of an ADOR text, but also as the value of an attribute. 
+
+## Variable Images
+
+Variable images can either come from the uProduce server, as assets, or reside on the web site. Consider the following HTML snippet:
+
+````html
+<!-- fetching an asset from the server -->
+<img xmp-image-asset="xmp.r['MainImage']"/>
+<!-- fetching an asset from the site images folder, using the ADOR to determine the value -->
+<img xmp-src="images/{{xmp.r['Image2']}}"/>
+````
+
+In the first `img` tag the attribute `xmp-image-asset` is used. Its value is an ADOR reference (note the lack of curly brackets). When evaluated the asset with the value of the ADOR `MainImage` for the recipient will be placed as the source of the image.
+
+The second example shows variable image using local site images. The `src` attribute is of the image is set to the an image in the `images` folder, which name is stored in the value of `Image2` ADOR. You can use either `src`, `xmp-src` or `ng-src` to get pretty much the same effect (the last two wait to set `src` only when the attribute value is non empty). This is a good example of using the literal value as input for an attribute of an element, as was explained for text ADORs. It is quite meaningless that this ADOR is image...it could well be a text ADOR as well.
+
+## Variable Text Files
+
+You can define text files in uProduce as assets, to provide variable text, as an alternative to using text ADORs. Then define text file ADORs to refer to them. To use text file ADORs in a web page use the `xmp-text-asset` attribute, as in the following example:
+
+````html
+<div xmp-text-asset="xmp.r['Introduction']"></div>
+````
+
+In this example the value of `Introduction` ADOR is a reference to a text file asset. When used with `xmp-text-asset` the file is fetched and its content (either text or HTML) used as the contents of the tag using the attribute.
+
+## Variable Style

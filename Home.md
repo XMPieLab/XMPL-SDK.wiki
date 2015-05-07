@@ -19,4 +19,5 @@ Use the following links to get started:
 * [[Your First Personalized Page]]. How to create a simple personalized web page
 
 For more information:    
+* [[Web Page Personalization]]. How to personalize a web page with ADORs
 * [[XMPL Library infrasracture]]. A discussion of the contents of the library

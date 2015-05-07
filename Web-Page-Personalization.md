@@ -84,3 +84,58 @@ You can define text files in uProduce as assets, to provide variable text, as an
 In this example the value of `Introduction` ADOR is a reference to a text file asset. When used with `xmp-text-asset` the file is fetched and its content (either text or HTML) used as the contents of the tag using the attribute.
 
 ## Variable Style
+
+Using variable style you can determine a different appearance (e.g, color, font) for content. Define a collection of classes and for each recipient have the ADOR value match one of the classes. Then to setup particular elements to be affected by variable style use the `xmp-class` attribute like this:
+
+````html
+<div xmp-class="xmp.r['Theme']">what's up?</div>
+````
+
+It is also possible to use regular class attribute, however with it you must use curly brackets, so that the literal value is fetched:
+
+````html
+<div class="{{xmp.r['Theme']}}">now with regular class</div>
+````
+
+For AngularJS aficionados, Using `xmp-class` is equivalent to using `ng-class` and has the same advanced features, such as conditional class placements.
+
+## Variable Visibility
+
+With visibility ADORs you can turn on and off content in the web page, according to what you wish to show to the particular recipient. use the `xmp-show` attribute on an element, where the value is a visibility ADOR reference, to toggle its visibility per the ADOR value. For example:
+
+````html
+<div xmp-show="xmp.r['IsStudent']">this text should be visible if isStudent is true</div>
+````
+
+## Variable Links
+
+Variable links can be simply implemented as literal ADOR placements (`{{XXXX}}`) on the `href` attribute, or alternatively use an `xmp-href` attribute with reference to a link ADOR, like this:
+
+````html
+<a xmp-href="{{xmp.r['Blog']}}">users blog</a>
+````
+
+The benefit of using `xmp-href`, is equivalent to using `ng-href` and is that they manipulate the `href` attribute to be set to a value only when the literal value is non null.
+
+## Variable Table
+
+You can use a table ADOR in a web page as a source for a multi item list with `xmp-repeat` attribute. Consider the following example:
+
+````html
+<ul class="no-list repeater">
+    <li xmp-repeat="item in xmp.r['Courses']">
+        <span class="{{xmp.r['Theme']}}">{{item['Name']}}</span>
+        <span>{{item['Hours']}}</span>
+    </li>
+</ul>
+````
+
+The value of `xmp.r['Courses']` is an array of objects, where each contains `Name` and `Hours` property. This is per the definition of the `Courses` ADOR in the project plan.   
+The result of the HTML definition is that for each row in the `Courses` ADOR value for this recipient there will be an `li` tag created (list item), which will contain two spans - one showing the `Name` ADOR value for this row, and the other showing the `Hours` ADOR value. Note that for the `span` containing `Name` ADOR value there's a class attribute which value is set by the `Theme` ADOR value which is a plan non-table style ADOR.
+
+To refer to the table columns the `item` prefix is used instead of `xmp.r`, which is used for the recipient value. This is achieved by using `item` in the `xmp-repeat` attribute of the `li` item which formulates the repeat functionality.
+
+# Summary
+
+We saw how to use the various ADOR types in a a web page. 
+Next we will learn how to update recipient data in [[Updating Recipient Data]].

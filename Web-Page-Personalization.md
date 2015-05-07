@@ -19,7 +19,9 @@ A setup web page looks like this:
 	<link href="./css/main.css" rel="stylesheet" media="screen">
 </head>
 <body>
-    .....
+	<div ng-controller="XMPPersonalizedPage" xmp-cloak>
+        .....
+        </div>
   	<script src="./deps/jquery/jquery-1.10.2.min.js"></script>
   	<script src="./deps/xmp/js/xmp.min.js"></script>
 	<script src="./xmpcfg.js"></script>
@@ -31,5 +33,12 @@ The following lists the steps for setting up personalization:
 
 1. in the `html` tag there's `ng-app` attribute. It should be setup with the value of `xmp.app`
 2. in `head` there's a link to the `xmp.css` file. It is required for styling some elements of the XMPL library
-3. in `body` at the bottom there are script references:
-3.1 hi
+3. in `body` at the bottom there are script references
+    - jQuery - required for XMPL 
+    - xmp.min.js - XMPL library code
+    - xmpcfg.js - defines connection info for XMPL
+
+In addition all content that uses ADORs will be surrounded by a single element (in this example - div, but in can also be the body, or some other element), that will have the attribute of `ng-controller`. In this case we are using `XMPPersonalizedPage` as the value of the controller, to note that this page loads recipient ADORs as it loads, according to the recipient ID marked at the page URL (`rid=XXXXX`)
+
+
+# Adding ADORs

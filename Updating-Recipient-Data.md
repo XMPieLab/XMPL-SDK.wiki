@@ -9,5 +9,7 @@ As an example you can look into [**"update.html"**](https://github.com/XMPieLab/
 
 # Setup
 
-Setup for update page is done in the same manner as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup).
+Setup for update web page is done in the same manner as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup).
+
+Something that is different, though, is in the plan project. You should make sure to create write ADORs that can be associated to the elements that you wish to update. As an example you can review the SDK Sample Campaign Plan.
 

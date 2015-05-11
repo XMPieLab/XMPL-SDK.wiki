@@ -57,7 +57,8 @@ XMPL follows up on this practice and allows you to use hidden input fields.
 Normally for those kinds of practices, you will want to provide a set value, instead of relying on an existing ADOR value in the database. To do this set the `value` attribute to the desired value. Consider the following example:
 
 ````html
-<input type="hidden" xmp-write-ador="xmp.r['Update Form Submitted']" value="true">
+<input type="hidden" xmp-write-ador="xmp.r['Update Form Submitted']" 
+       value="true">
 ````
 
 In this example we have an input field that if placed inside a form will cause the ador `Update Form Submitted` to have the value of `true`, if the form gets submitted.
@@ -78,8 +79,10 @@ It is possible to place other attributes on an update form, all optional, the fo
 When submitting a form you may want to carry out different activities based on user choice. One method to do this is to have multiple submit button, where each does something a little different. For example, consider a form in an online shop where there are two buttons - one for submitting and continuing to browse products, and one for immediate checkout. You can implement this by having two submit buttons, and using XMPL ability to provide overrides to form Activities, like this:
 
 ````html
-<input type="submit" value="Add to cart" xmp-success-url="browseProducts.html">
-<input type="submit" value="Add to cart and checkout" xmp-success-url="checkout.html">
+<input type="submit" value="Add to cart" 
+                     xmp-success-url="browseProducts.html">
+<input type="submit" value="Add to cart and checkout" 
+                     xmp-success-url="checkout.html">
 ````
 
 Note that we achieve this by adding an `xmp-success-url`, with different values to each of the submit buttons.     Based on the button that the user pressed when submitting the form, the attribute will override the respective form attribute (or if there's no default, use it as the value) and act upon it.
@@ -93,7 +96,8 @@ Another method of updating recipient values is to automatically set some values 
 To do this place an `xmp-update-on-page-load` tag. For example:
 
 ````html
-<xmp-update-on-page-load xmp-ador="xmp.r['Visited']" xmp-value="1"/>
+<xmp-update-on-page-load xmp-ador="xmp.r['Visited']" 
+                         xmp-value="1"/>
 ````
 
 The above code will make sure that the ADOR `Visited` is set to `1` when the page comes up.

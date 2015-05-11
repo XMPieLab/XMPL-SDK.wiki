@@ -115,5 +115,9 @@ Note that the changes are:
 1. `ng-show` now has `xmp.recipientID` and not `!xmp.recipientID` - this is so the content is shown where there is a recipient ID, which will happen only after registration form submit.
 2. the form has `xmp-update` - which makes it an update form.
 
+Check [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) to see the end result of using both forms.
 
-Check [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) to see both forms.
+
+# Next
+
+There is another paradigm to adding recipients that is supported by XMPL HTML tags and attributes. It is done by a recipient referring another one. We will look into it in [[Refer a Friend]].

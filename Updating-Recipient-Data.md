@@ -75,6 +75,41 @@ It is possible to place other attributes on an update form, all optional, the fo
 
 ## Submit button overrides
 
+When submitting a form you may want to carry out different activities based on user choice. One method to do this is to have multiple submit button, where each does something a little different. For example, consider a form in an online shop where there are two buttons - one for submitting and continuing to browse products, and one for immediate checkout. You can implement this by having two submit buttons, and using XMPL ability to provide overrides to form Activities, like this:
+
+````html
+<input type="submit" value="Add to cart" xmp-success-url="browseProducts.html">
+<input type="submit" value="Add to cart and checkout" xmp-success-url="checkout.html">
+````
+
+Note that we achieve this by adding an `xmp-success-url`, with different values to each of the submit buttons.     Based on the button that the user pressed when submitting the form, the attribute will override the respective form attribute (or if there's no default, use it as the value) and act upon it.
+
+This can be done with any of the `xmp-update` form attribute. You can provide defaults by defining the attribute on the form.
+
 # Automatically updating values
 
-# Pages redirect
+Another method of updating recipient values is to automatically set some values on page load. This is normally used to track visits in a page, or make sure that they went through a certain step in a wizard.
+
+To do this place an `xmp-update-on-page-load` tag. For example:
+
+````html
+<xmp-update-on-page-load xmp-ador="xmp.r['Visited']" xmp-value="1"/>
+````
+
+The above code will make sure that the ADOR `Visited` is set to `1` when the page comes up.
+
+`xmp-ador` attribute is used for providing the attribute reference, and `xmp-value` provides the value.
+
+Note that for a personalizaed page `xmp-update-on-page-load` is considered AFTER the data is loaded. This allows you to use expressions. For example, to convert the indication, to a counter, do this:
+
+````html
+<xmp-update-on-page-load xmp-ador="xmp.r['Visited']" xmp-value="{{1 + parseInt(xmp.r[`Visited`],10)}}"/>
+````
+
+This should increment `Visited` on every load (make sure to preset it to 0 in the db).
+
+# Recipient ID on Pages redirect
+
+Normally you would want to get to updating a recipient input not as a first page. You will also want to redirect to another page after submitting a form.
+
+Note that when providing redirect instructions you DO NOT have to place the `rid` parameter in the URL as you did in the initial landing page. XMPL passes the recipient ID through cookies, so at least for the same session redirects will have the recipient ID available for them. Therefore, no need for `update.html?rid=XXXX` if coming from `index.html?rid=XXXX`.

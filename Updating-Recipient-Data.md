@@ -118,3 +118,7 @@ This should increment `Visited` on every load (make sure to preset it to 0 in th
 Normally you would want to get to updating a recipient input not as a first page. You will also want to redirect to another page after submitting a form.
 
 Note that when providing redirect instructions you DO NOT have to place the `rid` parameter in the URL as you did in the initial landing page. XMPL passes the recipient ID through cookies, so at least for the same session redirects will have the recipient ID available for them. Therefore, no need for `update.html?rid=XXXX` if coming from `index.html?rid=XXXX`.
+
+
+
+Now after learning how to update the data on existing recipients you may want to learn how to create registration forms to add new recipients. Go to [[Adding New Recipients Through Registration]] to learn more.

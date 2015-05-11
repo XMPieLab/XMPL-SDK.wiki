@@ -3,7 +3,7 @@ In this entry we will look into the options for updating recipient data with XMP
 Two methods are available:    
 
 1. Using Forms to update data with user input
-2. Automatically updating data on load
+2. Automatically updating data on page load
 
 As an example form a form using XMPL you can look into [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html). To set it up and run it use the same steps described in the [[Getting Started]] page.
 

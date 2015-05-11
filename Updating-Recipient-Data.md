@@ -43,11 +43,11 @@ Input tags may be used to implement user input. To create a tie between an input
 ````
 
 Note that when you place and ADOR reference using `xmp-write-ador` then the connection is two-way. This means that when the page loads, if the ADOR has also a "read" expression, the field is populated with its value.
-If you want the field to be initially empty use and ADOR that has only a write expression.
+If you want the field to be initially empty use an ADOR that has only a write expression.
 
 Finally, to submit the form use a plain submit button. There is no need to provide any special attribute no the submit button for it to submit the form when clicked. 
 
-Note for AngularJS programmers. Behind the scenes `xmp-write-ador` gets translated to a simple `ng-model`. Apart from what is written later in **"Hidden fields and initial values"**, the behavior of `xmp-write-ador` and `ng-model` is the same. Do make sure to use `xmp-write-ador` though so that it gets collected by the form to be saved to the server (`ng-model`s are being ignored).
+Note for AngularJS programmers. Behind the scenes `xmp-write-ador` gets translated to a simple `ng-model`. Apart from what is written later in **"Hidden fields and initial values"**, the behavior of `xmp-write-ador` and `ng-model` is the same. Do make sure to use `xmp-write-ador` though, so that it gets collected by the form to be saved to the server (`ng-model`s are being ignored).
 
 ## Hidden fields and initial values
 

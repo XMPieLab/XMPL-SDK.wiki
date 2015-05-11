@@ -22,4 +22,5 @@ For more information:
 * [[Web Page Personalization]]. How to personalize a web page with ADORs
 * [[Updating Recipient Data]]. Various options of causing updates to recipient data
 * [[Adding New Recipients Through Registration]]. creating registration forms
+* [[Refer a Friend]]. create pages that allow recipients to refer other persons to your site
 * [[XMPL Library Infrasracture]]. A discussion of the contents of the library

@@ -21,4 +21,5 @@ Use the following links to get started:
 For more information:    
 * [[Web Page Personalization]]. How to personalize a web page with ADORs
 * [[Updating Recipient Data]]. Various options of causing updates to recipient data
+* [[Adding new Recipients through registration]]. creating registration forms
 * [[XMPL Library infrasracture]]. A discussion of the contents of the library

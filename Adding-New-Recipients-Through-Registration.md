@@ -1,1 +1,119 @@
-hello!
+One method to add new recipients to your database is to provide a registration page through which new viewers can register themselves, and become recipients.
+
+the XMPL library allows you to define pages that start off as Anonymous pages, lacking personalization, and define in them registration forms. When a user submits a registration form the page can either redirect to a personalized page per the initial data provided by the user and what calculated data that became available. You can also stay in the same page and only alter its view to become personalized.
+
+In this entry we will look into Anonymous pages and Registration forms.
+
+# Anonymous pages
+
+So far, in [[Web Page Personalization]] and [[Updating Recipient Data]] we saw pages that are personalized. This means that a page is loaded, recipient ID is realized from the URL or a passed cookie. Data is then retrieved from the DB based on the requirements of the page, and personalized data is presented.
+
+There are other scenarios when we will want to use XMPL HTML tags and attributes that do not involve an initial load of a recipient. For example, we may want to start a page with login info, and only after login retrieve recipient data. We may want to create a registration form, in which initially there's no recipient, but only after they submit the data we may want to direct them to a personalized page (or not!). There are scenarios where we would like to use XMPL outside of a viewer = recipient paradigm.
+All these scenarios cannot use the regular personalization schema. 
+
+For this there is the Anonymous page controller. To set it up on a page use the same steps that you did with a personalized page described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup), but with two differences:
+
+1. For `ng-controller` the value should be `XMPAnonymusPage` (yes yes, i know it's a mistake. Good thing we are better at programming than we are at spelling).
+2. No need to access the page with an `rid` parameter at the url...as there's no **r**, meaning - a recipient.
+
+As an example you can review the registration sample [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html).
+
+Once you setup a page to be an anonymous page, it means that it does not initially load data. Still you can use all the personalization tags, where makes sense. For example, you can create a registration form, as we will soon, and use the same ADOR references as you did with an update form to indicate which fields should be used to create the initial values for a recipient.
+
+Later in this entry we will also review how to create a transition in the same page from an anonymous state, to a personalized state, once registration is complete.
+Using the library HTML tags and attributes only you can only perform such a transition in the registration form scenario, however, if you are willing to go a little deeper and learn how to use the library in programming, there are more scenarios that you can implement to make this transition.
+
+# Registration form
+
+A common paradigm of using anonymous pages, for which there's support in the XMPL HTML tags and attributes, is a registration page. As part of your site you can create a page that has a registration form. A page visitor can fill this form and in this way get added to your customers DB. You can later complete the experience with redirecting to a personalized page, or transition in the page itself. We'll look into both methods.
+
+But first, how to define such a form.
+Well, assuming that we got the `XMPAnonymusPage` controller value setup, it's quite simple. Consider the following example of such a form:    
+
+````html
+<form xmp-register xmp-success-url="index.html">
+    <ul>
+        <li>
+            First Name : <input type="text" xmp-write-ador="xmp.r['First Name']"  size="30">
+        </li>
+        <li>
+            Last Name : <input type="text" xmp-write-ador="xmp.r['Last Name']"  size="30">
+        </li>
+    </ul>
+    <input class="btn-primary" type="submit" value="save">
+</form>	 
+````
+
+If you looked into updating recipients data in [[Updating Recipient Data]] you'll note a striking resemblance to the form defined for update. The only difference is that instead of using `xmp-register` we used `xmp-update` (and there's the matter of the different page controller).
+
+All attributes from there follow here are well - the method of defining a redirect url for success, multiple buttons for defining different targets, usage of hidden fields. If you are not familiar with them, go read [[Updating Recipient Data]].
+
+We'll just note here that similarly, `xmp-write-ador` tags are used on input fields to associate ADORs to the values that the user places. Note that in this case however, there's no initial value retrieve as there's no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
+
+Due to the nature of the `XMPAnonymusPage` controller, then once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. the recipient ID is even stored in a cookie. 
+This means that if you now redirect to a personalized page (in the [example](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html#L23), to `index.html`) the redirected page will have the recipient ID data and will be able to become personalized.
+
+We can also use this fact to stay in the same page and continue as personalized. Just skip over the following header to learn more about this.
+
+# Transitioning an Anonymous page to Personalized page
+
+Say that you don't want to redirect the page to another URL. Rather you'd rather transition the page itself to become personalized once the registration form is submitted. It is possible to do that, as once a form is submitted, all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
+
+In [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) there is an example for such a page. It has a registration form, and once the registration form is complete, the page shows the new recipient data and allows the person to update it with an update form.
+
+To implement the "before" and "after" cases the page uses the AngularJS attribute 'ng-show' and the recipient ID existence, as saved in `xmp.recipientID`.
+
+So far we've only seen the `xmp` data structure used in ADOR reference, such as `xmp.r["First Name"]` which is used to refer to the `First Name` ADOR of a recipient. However, `xmp` has a little more than that. For example, you can get the recipient ID (if one is available) by referring to `xmp.recipientID`. Coupled with the AngularJS `ng-show` attribute we can either show or hide parts of the page based on whether `xmp.recipientID` exists or not.
+
+See the following example:
+
+```html
+<div class="section"  ng-show='!xmp.recipientID'>
+    <div class="section-title">Registration form</div>
+    <div class="section-content">
+        <form xmp-register xmp-success-url="index.html">
+            <ul>
+                <li>
+                    First Name : <input type="text" xmp-write-ador="xmp.r['First Name']"  size="30">
+                </li>
+                <li>
+                    Last Name : <input type="text" xmp-write-ador="xmp.r['Last Name']"  size="30">
+                </li>
+            </ul>
+            <input class="btn-primary" type="submit" value="save">
+        </form>
+   </div>	 
+</div>
+````
+
+
+The top `div` has `ng-show='!xmp.recipientID'`. This means that the content will be visible only if xmp.recipientID is null. This would be the initial case, where the page is still anonymous.
+
+To include content that should be shown once the page becomes personalized, use the opposite condition. For example, if you want to change the page to an update form after the registration form is submitted use the following code:
+
+```html
+<div class="section"  ng-show='xmp.recipientID'>
+    <div class="section-title">Update form</div>
+    <div class="section-content">
+        <form xmp-update xmp-success-url="index.html">
+            <ul>
+                <li>
+                    First Name : <input type="text" xmp-write-ador="xmp.r['First Name']"  size="30">
+                </li>
+                <li>
+                    Last Name : <input type="text" xmp-write-ador="xmp.r['Last Name']"  size="30">
+                </li>
+            </ul>
+            <input class="btn-primary" type="submit" value="save">
+        </form>
+   </div>	 
+</div>
+````
+
+Note that the changes are:
+
+1. `ng-show` now has `xmp.recipientID` and not `!xmp.recipientID` - this is so the content is shown where there is a recipient ID, which will happen only after registration form submit.
+2. the form has `xmp-update` - which makes it an update form.
+
+
+Check [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) to see both forms.

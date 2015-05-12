@@ -63,11 +63,39 @@ Let's look into the button attributes:
 4. `xmp-name` - name of link attachment. top title of the message
 5. `xmp-description` - detailed description of the link posted. Optional. If not provided will use scraping from the linked web page.
 6. `xmp-target-link` - URL to share. This is the web page that is shared. This should be an absolute URL, which the users from facebook can get to.
-7. `xmp-thumbnail` - Image to place in the message. Optional. If none exist will use scraping to find images to post.
+7. `xmp-thumbnail` - Image to place in the message (absolute URL). Optional. If none exist will use scraping to find images to post.
 
 All fields can use personalization values, with literal ADOR references to create a personalized message.
 
 You can also use an element version of this tag, where xmp-facebook-share appears as an element. See example [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L88).
 
+Note that as oppose to twitter share, then due to the part that identifies the posting party (the facebook app id), the button will function correctly only if the page is launched from the domain registered to the app id.
 
+Registering an app ID on facebook is a common facebook API practice. Here is the {official guide](https://developers.facebook.com/docs/apps/register). In the next entry we will provide a minimum guide to what you have to do for the XMPL button to work.
+
+# Registering a Facebook APP ID for XMPL
+
+We will assume that you or the company for which you develop the site have a facebook account. When this is so, continue with the following steps:
+
+1. Go to the developer applications area - [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) - you may need to perform some registration if this is the first time that you develop anything based on facebook, go through it. When done, go back to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/)
+2. Press the "Add a New App" button.
+3. A dialog will be opened asking you to choose the type of application. We're looking at a website here, so select "Website"
+4. New dialog comes up. Write a name for your new application that will describe it properly. For example: *XMPie Xbliffer*. Then press "Create New Facebook App ID".
+6. New dialog. Choose a category per what is best fitting your website. Keep the "Is this a testing app of another app?" button on "no". Then press "Create App ID". Facebooks does some work and the application is ready. You can tell facebook a bit about your application in the opened web page, and follow the quick start, or just press "Skip Quick Start" at the page top to get to the application details page.
+
+One more thing to do - register a domain to associate with the app ID. This should be the same domain from which you will launch the web.
+
+To do this you will start from the application web page, which you either got to when finished creating the new application, or by going to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) and selecting your application. The go to "Settings" tab by pressing the "Settings" tab on the left side tab list.
+
+The browser window should look like this:
+![](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/facebookRegistration.png)
+
+To register the domain:
+
+1. Go to the "App Domains" field
+2. Type in it the domain from which you'll launch the web site that has the sharing button. Note that you need to write only the DOMAN part of the url, and not all of it. 
+3. If you want to add more domains for your applications, do that here as well. You may uses multiple website and domains with the same application ID.
+4. When done, press "Save Changes".
+
+Done.
 

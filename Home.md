@@ -24,4 +24,5 @@ For more information:
 * [[Adding New Recipients Through Registration]]. creating registration forms
 * [[Refer a Friend]]. create pages that allow recipients to refer other persons to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage
+* [[Web Analytics]]. How to gather information about the users interaction with the site
 * [[XMPL Library Infrasracture]]. A discussion of the contents of the library

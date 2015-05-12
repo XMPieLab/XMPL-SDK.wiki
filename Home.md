@@ -23,4 +23,5 @@ For more information:
 * [[Updating Recipient Data]]. Various options of causing updates to recipient data
 * [[Adding New Recipients Through Registration]]. creating registration forms
 * [[Refer a Friend]]. create pages that allow recipients to refer other persons to your site
+* [[Social Media Tags]]. Add social media sharing to your webpage
 * [[XMPL Library Infrasracture]]. A discussion of the contents of the library

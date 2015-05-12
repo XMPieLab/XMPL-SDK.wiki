@@ -99,3 +99,6 @@ To register the domain:
 
 Done.
 
+# Next
+
+Time to gather information about what the users are doing in the website. What pages gets viewed, for how long, What buttons get clicked, and what links followed. More on that in [[Web Analytics]]

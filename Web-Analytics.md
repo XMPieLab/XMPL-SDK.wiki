@@ -47,3 +47,9 @@ Like other features on forms, it is OK to define overriding attributes for these
 
 # Tracking general activity on the page
 
+You can track `click` or `change` HTML events on various elements on the page.
+To do this add to the element that you want to track an `xmp-tracking-action` attribute. For example, consider the fire name input field in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L29):
+
+````html
+First Name : <input type="text" xmp-write-ador="xmp.r['First Name']"  size="30" xmp-tracking-action="first name edited">
+````

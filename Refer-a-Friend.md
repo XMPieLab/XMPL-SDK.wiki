@@ -84,3 +84,8 @@ This particular feature of the refer form allows you to *reuse* the refer form. 
 # Using in an Anonymous page
 
 Although most of the time you would use a reference form in a personalized page (using an `ng-controller` attribute with `XMPPersonalizedPage` value), you can definitely use it also in an anonymous page (using `XMPAnonymusPage` value). The usage method is identical.
+
+
+# Next
+
+Another method of adding more people into your campaign is by the means of social media, read [[Social Media Tags]] to learn how to add social media sharing to your web page with XMPL.

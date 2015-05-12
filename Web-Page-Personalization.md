@@ -38,7 +38,9 @@ The following lists the steps for setting up personalization:
     - xmp.min.js - XMPL library code
     - xmpcfg.js - defines connection info for XMPL
 
-In addition all content that uses ADORs will be surrounded by a single element (in this example - div, but in can also be the body, or some other element), that will have the attribute of `ng-controller`. In this case we are using `XMPPersonalizedPage` as the value of the controller, to note that this page loads recipient ADORs as it loads, according to the recipient ID marked at the page URL (`rid=XXXXX`)
+In addition all content that uses ADORs will be surrounded by a single element (in this example - div, but in can also be the body, or some other element), that will have the attribute of `ng-controller`. In this case we are using `XMPPersonalizedPage` as the value of the controller, to note that this page loads recipient ADORs as it loads, according to the recipient ID marked at the page URL (`rid=XXXXX`).
+
+Also, the `xmp-cloak` attribute is used. This will cause the page to appear blank until data is fetched. It is good practice to use it so the page would not flicker with the template elements prior to have the correct data.
 
 
 # Adding ADORs

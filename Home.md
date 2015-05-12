@@ -18,11 +18,13 @@ Use the following links to get started:
 * [[Getting Started]]. How to setup a website for using XMPL
 * [[Your First Personalized Page]]. How to create a simple personalized web page
 
-For more information:    
+To learn how to use the various library features use these links:    
 * [[Web Page Personalization]]. How to personalize a web page with ADORs
 * [[Updating Recipient Data]]. Various options of causing updates to recipient data
 * [[Adding New Recipients Through Registration]]. creating registration forms
 * [[Refer a Friend]]. create pages that allow recipients to refer other persons to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. How to gather information about the users interaction with the site
+
+Technical overviews of the library:
 * [[XMPL Library Infrasracture]]. A discussion of the contents of the library

@@ -7,7 +7,6 @@ In this entry we will look into the details of the controllers, to allow buildin
 1. The `xmp` data structure
 2. sharing `xmp` data with a parent controller
 3. using controllers with `ngView`
-4. `xmpReady` method
 
 
 # The `xmp` data structure
@@ -21,3 +20,13 @@ The full list of members of `xmp` is:
 1. `r` - recipient object. The member names are ADOR names, and they contain values (either for update or that were read, or that will be inserted for a new recipient)
 2. `referredRecipient` - referred recipient object. similar to `r`, but for a referred recipient. Normally used either in refer forms, or in elements that are shown post submit to acknowledge the reference.
 3. `recipientID` - recipient ID. In `XMPPersonalizedPage` it is initialized with the recipient ID realized from the URL, after the initial ADORs get succeeded. In `XMPAnonymusPage` it is initialized after a successful add of a recipient.
+4. `referredRecipientID` - referred recipient ID. in a page that uses the refer form, it will be populated with a referred recipient ID after submit is carried out. If the page is redirected from a page with a refer form, it will be a member through a value that got passed with a cookie.
+5. `ready` - a boolean flag that is set to false initially and is set to true after the recipient data and referred recipient data are retrieved, where relevant (in anonymous page there's no recipient data retrieve, and if no referred recipient data is used, no referred recipient data is retrieved). Use it to determine if data is available or not. (note that data that is provided as an async job, like uImage ADOR values, may still not be available at this point).
+6. `recipientReady` and `recipientFailed` - general status flags for determining whether the query to get the recipient data was finished, and whether it failed.
+7. `referredRecipientReady` and `referredRecipientFailed` - general status flags for determining whether the query to get the referred recipient data was finished, and whether it failed.
+8. `status.adorFailure` - general status that if true states there there was a failure to retrieve an ADOR - either from the initial retrieve or from async jobs (normally, uImage ADORs)
+9. `status.r` - an Object with keys for each ADOR retrieved. The value for each key is the current loading status of the ADOR. It can be `loading`, `loaded` or `failed`. This is useful for creating GUI that changes based on the loading status for ADORs that take time to load, like uImage ADORs.
+10. `status.referredRecipient` - same as `status.r` but for the referred recipient ADORs.
+
+For those of you who wish to use the `xmp` object in AngularJS programming, note that the `xmp` object is a member of the scope of the base XMPie controller. There is a useful method and event to use to run code after the recipient ID and referred recipient ID and their respective data retrieves are setup. The scope of the controller defines `xmpReady` which is a function that accepts a single callback, running it when the data is ready. 
+You can also subscribe to the controller scope `xmpReady` event. Note that the event is actually broadcast on the root scope of the page, so you can listen to a higher level.

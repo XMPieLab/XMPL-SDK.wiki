@@ -26,7 +26,7 @@ To learn how to use the various library features use these links:
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. How to gather information about the users interaction with the site
 * [[XMPL Controllers]]. Deeper look into the objects controlling the XMPL pages behavior, and how to utilize them for implementing more advanced behaviors
-* [[JavaScript Access]. How to access the XMPL services and controller data from your JavaScript code
+* [[JavaScript Access]]. How to access the XMPL services and controller data from your JavaScript code
 
 
 Technical overviews of the library:

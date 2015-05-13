@@ -25,6 +25,8 @@ To learn how to use the various library features use these links:
 * [[Refer a Friend]]. create pages that allow recipients to refer other persons to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. How to gather information about the users interaction with the site
+* [[XMPL Controllers]]. Deeper look into the objects controlling the XMPL pages behavior, and how to utilize them for implementing more advanced behaviors
+
 
 Technical overviews of the library:
 * [[XMPL Library Infrasracture]]. A discussion of the contents of the library

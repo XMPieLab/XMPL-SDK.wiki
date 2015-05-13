@@ -75,3 +75,33 @@ Use the `xmp-load-ador` attribute, with a value that is a list of comma separate
 
 In this example the `XMPPersonalizedPage` uses only the `MainImage` ADOR. The external controller (`ParentController`) uses `First Name` and `Last Name`. To get `XMPPersonalizedPage` to retrieve not just the `MainImage` ador the `xmp-load-ador` attribute is used. Its value is set to `xmp.r['First Name'],xmp.r['Last Name']` listing the two extra ADORs to load.
 
+# Using controllers with `ngView`
+
+The XMPL controllers `XMPPersonalizedPage` and `XMPAnonymusPage` can be used ONLY with `ng-controller` declaration. They cannot be used in conjunction with AngularJS ngView controllers. This is because both require the ability to access the HTML element, in order to scan ADOR references, and an ngView does not have an element (it may be more than one...in any case there is not element reference available).
+
+In this case use `XMPPersonalizedView` and `XMPAnonymusView` as controller names with matching functionality. These controllers are almost identical to the respective `ng-controller` controllers, only that they are especially adapted for `ng-view` usage where they scan the `ngView` area.
+
+You can see a usage example in the sample site with  [spa.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/spa.html) and [spa.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/spa.js).
+
+In [spa.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/spa.js) we see the controller references in the routing table:
+
+````javascript
+ $routeProvider
+    .when('/:recipientID/edit', {
+      controller:'XMPPersonalizedView',
+      templateUrl:'editSPA.html'
+    })
+    .when('/register/', {
+      controller:'XMPAnonymusView',
+      templateUrl:'registerSPA.html'
+    })
+    .when('/:recipientID', {
+      controller:'XMPPersonalizedView',
+      templateUrl:'viewSPA.html'
+    })
+    .otherwise({
+      redirectTo:'/register/'
+    });
+````
+
+The default and edit pages use the `XMPPersonalizedView` and the registration page uses `XMPAnonymusView` - much like their respective sample pages that use plan `ng-controllers`.

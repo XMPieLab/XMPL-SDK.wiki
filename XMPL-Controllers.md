@@ -7,4 +7,4 @@ In this entry we will look into the details of the controllers, to allow buildin
 1. The `xmp` data structure
 2. sharing `xmp` data with a parent controller
 3. using controllers with `ngView`
-4. xmpReady method
+4. `xmpReady` method

@@ -8,3 +8,16 @@ In this entry we will look into the details of the controllers, to allow buildin
 2. sharing `xmp` data with a parent controller
 3. using controllers with `ngView`
 4. `xmpReady` method
+
+
+# The `xmp` data structure
+
+In all expressions that involve getting or setting data for the recipient, or referred recipient, there reference to an ADOR starts with `xmp`. For example, `xmp.r["First Name"]` will be a reference to the `First Name` ADOR of the recipient.
+
+the `xmp` prefix is an actual member of the XMPL controller. `xmp.r` is simply a reference to the `r` member of `xmp` which contains ADOR values. If you read the [[Refer a Friend]] entry, then you also saw the `referredRecipient` member of `xmp` as well, which stored the ADOR values for the referred recipient. 
+
+The full list of members of `xmp` is: 
+
+1. `r` - recipient object. The member names are ADOR names, and they contain values (either for update or that were read, or that will be inserted for a new recipient)
+2. `referredRecipient` - referred recipient object. similar to `r`, but for a referred recipient. Normally used either in refer forms, or in elements that are shown post submit to acknowledge the reference.
+3. `recipientID` - recipient ID. In `XMPPersonalizedPage` it is initialized with the recipient ID realized from the URL, after the initial ADORs get succeeded. In `XMPAnonymusPage` it is initialized after a successful add of a recipient.

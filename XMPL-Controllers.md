@@ -30,3 +30,48 @@ The full list of members of `xmp` is:
 
 For those of you who wish to use the `xmp` object in AngularJS programming, note that the `xmp` object is a member of the scope of the base XMPie controller. There is a useful method and event to use to run code after the recipient ID and referred recipient ID and their respective data retrieves are setup. The scope of the controller defines `xmpReady` which is a function that accepts a single callback, running it when the data is ready. 
 You can also subscribe to the controller scope `xmpReady` event. Note that the event is actually broadcast on the root scope of the page, so you can listen to a higher level.
+
+
+# Sharing the `xmp` data structure
+
+If you program your own angularJS controller for the page, and want to share the `xmp` data structure of a child or neighboring XMPL controller, create a joint high level controller and create an `xmp` object (empty) on it. When the XMPL controller is initialized it will use this object instead of creating its own `xmp`. The data will then be available for sharing.
+
+As an example see [indexParentController.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/indexParentController.html).
+
+Note that this page defines its own controller in [sampleParent.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sampleParent.js#L7), and in it the xmp structure:
+
+````javascript
+var spaControllers = angular.module('sampleParentController', [])
+ .controller('ParentController', ['$scope',function ($scope) {
+
+  $scope.xmp = {};
+}]);
+````
+
+**Important!** Any ADOR that you want to use in the external parent that is not also used in the XMPL controller, you must declare for retrieving. The controller mechanism of XMPL knows to scan its internals for finding ADOR references, but it does not look outside of its scope.
+
+Use the `xmp-load-ador` attribute, with a value that is a list of comma separated ADOR names, on the XMPL controller, listing all ADORs that are used exclusively on the external controller. Like this:
+
+````html
+<div ng-controller="ParentController">
+    <div class="section">
+        <div class="section-title">Text ADOR in parent</div>
+            <div class="section-content">
+	        <div>{{xmp.r['First Name']}}</div>
+	        <div>hello {{xmp.r['First Name']}} {{xmp.r['Last Name']}}</div>
+    	    </div>
+        </div>
+        <div ng-controller="XMPPersonalizedPage" xmp-cloak
+	     xmp-load-ador="xmp.r['First Name'],xmp.r['Last Name']">
+            <div class="section">
+                <div class="section-title">Image ADOR in personalized controller</div>
+                <div class="section-content">
+                    <img xmp-image-asset="xmp.r['MainImage']"/>
+                </div>
+           </div>
+       </div>
+</div>
+````
+
+In this example the `XMPPersonalizedPage` uses only the `MainImage` ADOR. The external controller (`ParentController`) uses `First Name` and `Last Name`. To get `XMPPersonalizedPage` to retrieve not just the `MainImage` ador the `xmp-load-ador` attribute is used. Its value is set to `xmp.r['First Name'],xmp.r['Last Name']` listing the two extra ADORs to load.
+

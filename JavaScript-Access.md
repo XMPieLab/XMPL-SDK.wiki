@@ -9,7 +9,7 @@ The accessors work even if you didn't define an angular app or an XMPL controlle
 
 Let's see how this works
 
-# Access the XMPL services in a regular page
+# Access the XMPL services in a non XMPL page
 
 To get the services of XMPL, the `xmpResource` service, from plain JavaScript include just the `xmp.min.js` and use the `xmpResourceDriver` class. You can see an example of how to use it in [nonAngular.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/nonAngular.html#L22):
 

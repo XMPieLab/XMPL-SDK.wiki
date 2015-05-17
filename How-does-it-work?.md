@@ -1,0 +1,32 @@
+Let's go a little bit into how an XMPL page gets and updates its data and how do the HTML directives work.
+
+
+# The Data source
+The XMPL web page is showing data. If you are using one of the controllers of XMPL, and its directives, then the data is normally of a Recipient who is viewing the page.
+
+The data is stored together with other campaign materials on a uProduce server. A uProduce server is a source for campaign materials. It can be used to send emails, create PDF files, and provide ADORs data, where the ADORs are defined by the campaign plan.
+
+# XMPL Server and Rest Services
+
+The XMPL page access to uProduce server is mediated by an XMPL server, which provides a simple REST based access to the data. It mostly works through the Circle registration of this uProduce server, not directly, so make sure to register this server to Circle.
+
+The REST services provide all functionality that is available to an XMPL site. In fact, you can access the REST layer directly, independently of XMPL, which simply provides Javascript and HTML addons on top of it.
+
+# XMPL `xmpResource`
+
+The `xmpResource` object is an AngularJS service that implements multiple functions, matching the REST services. 
+The XMPL library controllers use it to access the remote XMPL server for all required data fetching and manipulation functionality.    
+If you are programming your own AngularJS application you can use it directly. 
+
+# XMPL controllers
+
+The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymusPage` are controllers to be used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` is meant to be defining a page that is loaded to show personalized information. `XMPAnonumusPage` is a page that is to be used to implement a registration form - initially not personalized, but allowing to create a new "person", and then later become personalized, to the just-registered person.
+
+To implement their functionality they use `xmpResource` for fetching and manipulating data.
+
+# XMPL directives
+
+The controllers make room for the usage of XMPL tags and attributes (directives).
+These are attributes that you can add to HTML elements to make them personalized (such as adding `xmp-image-asset` to an `img` tag to have it show a personalized image), as well as elements that take care of other personalization scenarios.
+
+The directives fetch their data from the controllers, in this way sharing it. When the controllers are loaded they scan the page for the XMPie attributes and know which data to fetch, so that these directives would provide the personalized functionality. The directives may also make calls to the controllers in order to implement some of the functionality (for example, an XMPL form attribute updating recipient data (`xmp-update`) is using the controller function to perform the actual update. In essence, the XMPL directives are simple helpers for accessing the controllers data and functionality, in a declarative manner.

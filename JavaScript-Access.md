@@ -100,3 +100,24 @@ $(document).ready(function()
 Depending on the desired usage, you will have to figure out what's best for you.
 
 Note that also in these cases you can determine to do `login` and whether to decipher the recipient ID based on the URL.
+
+# Access the XMPL controller
+
+Say you have an XMPL page, and you got some JavaScript code that should access this controller, for its precious `xmp` structure (see here for details - [XMPL Controllers](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Controllers#the-xmp-data-structure)).
+
+The XMPL library provides a driver to the controllers, and you should be able to initialize it with a controller. Here is how:
+
+````javascript
+new xmpControllerDriver(
+    $('[ng-controller="XMPPersonalizedPage"]')
+    ).xmp.recipientID
+````
+
+Simple! Just pass the jQuery object on which the controller is setup, and you can use two valuable members:
+
+1. `xmp` - the XMP data structure.
+2. `scope` - the controller AngularJS scope. you can use it to make *calls* to the controller methods.
+
+Important to note that you should run this type of code from $(document).ready or later, so that jQuery is already loaded and functional.
+You can find example of this usage in the JavaScript sample showing how to access on controller data from another - [sampleParent.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sampleParent.js#L51).
+

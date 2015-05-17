@@ -24,9 +24,13 @@ The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymusPage` are controlle
 
 To implement their functionality they use `xmpResource` for fetching and manipulating data.
 
-# XMPL directives
+# XMPL HTML directives
 
 The controllers make room for the usage of XMPL tags and attributes (directives).
 These are attributes that you can add to HTML elements to make them personalized (such as adding `xmp-image-asset` to an `img` tag to have it show a personalized image), as well as elements that take care of other personalization scenarios.
 
 The directives fetch their data from the controllers, in this way sharing it. When the controllers are loaded they scan the page for the XMPie attributes and know which data to fetch, so that these directives would provide the personalized functionality. The directives may also make calls to the controllers in order to implement some of the functionality (for example, an XMPL form attribute updating recipient data (`xmp-update`) is using the controller function to perform the actual update. In essence, the XMPL directives are simple helpers for accessing the controllers data and functionality, in a declarative manner.
+
+# The web page
+
+The page, defining a reference to a controller, and using the directives to declare the personalized areas, becomes therefore - personalized.

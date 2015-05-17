@@ -11,4 +11,48 @@ Let's see how this works
 
 # Access the XMPL services in a regular page
 
-Say you have an HTML page that you don't wish to connect to an XMPL controller, but do want to use the XMPL services (such as fetching ADORs). 
+To get the services of XMPL, the `xmpResource` service, from plain JavaScript use the `xmpResourceDriver` class. You can see an example of how to use it in [nonAngular.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/nonAngular.html#L22):
+
+````html
+<script>
+    var res = new xmpResourceDriver({configuration:xmpcfg},true,true);
+    res.ready(function(){
+    	res.getRecipientADORs(
+                res.recipientID,
+                null,
+                function(data){$('#txtArea').val(JSON.stringify(data))});
+    });
+....
+````	
+
+The first line creates a new instance of `xmpResourceDriver`. The first parameter is an object determining how to start up the underlying `xmpResource` object. In this case a `configuration` object is passed holding a reference to `xmpcfg` which looks like this (it's defined in another file):
+
+````javascript
+{
+    access: { 
+            accessToken: 'XXXXX', 
+            url: 'YYYY',
+        }
+}
+````
+
+The `url` part is the address of the XMPL server that this service should work with, and the token identifies the project. You can get such an xmpcfg object from the Circle project page. Fore more info - [Getting Started](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#2-download-configuration-file).
+
+Once you have an `xmpResource` object initialized like this you can use it as if it were an `xmpResource` object using the same interface. For example, the following grabs the ADORs values for 'Jane.Jones':
+
+````javascript
+res.getRecipientADORs('Jane.Jones',
+                      null,
+                      function(data){
+                          $('#txtArea').val(JSON.stringify(data))
+                      });
+````
+
+The 3rd parameter of the function is a callback that gets the recipient data returned for this recipient. It simply places it in the `txtArea` text area element as value.
+
+When using the services through JavaScript the same rules apply as to using `xmpResource`. The first call should be a login call. You can either make the call yourself (either call `login`, or call `getRecipientADORs` with login flavor), or let xmpResourceDriver do it for you. Simply pass `true` as the 2nd parameter:
+
+````javascript
+var res = new xmpResourceDriver({configuration:xmpcfg},true,true);
+````
+

@@ -11,7 +11,7 @@ Let's see how this works
 
 # Access the XMPL services in a regular page
 
-To get the services of XMPL, the `xmpResource` service, from plain JavaScript use the `xmpResourceDriver` class. You can see an example of how to use it in [nonAngular.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/nonAngular.html#L22):
+To get the services of XMPL, the `xmpResource` service, from plain JavaScript include just the `xmp.min.js` and use the `xmpResourceDriver` class. You can see an example of how to use it in [nonAngular.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/nonAngular.html#L22):
 
 ````html
 <script>
@@ -56,3 +56,47 @@ When using the services through JavaScript the same rules apply as to using `xmp
 var res = new xmpResourceDriver({configuration:xmpcfg},true,true);
 ````
 
+Passing `true` as the 2nd parameter executes `login`.
+In this example the 3rd parameter is also used, passing `true`. In this case the `login` service will also decipher the recipient ID from the URL. Use it if you are using a similar method to the XMPL controllers, looking at the URL for source of fetching the recipient ID. Per the earlier example you can tell that this is not mandatory, and you can use other means to determine the recipient ID.
+
+If you do, however, ask `login` to decipher the recipient ID, it will be later available with as a member named `recipientID`.
+
+Note that whether you run login or not, calls to the `xmpResourceDriver` after initialization should be made AFTER  it is ready. This is normally not immediately so after the instance is created (Normally because the document needs to be ready, or the login call needs to be made). To overcome this, put the code in a callback to its `ready` function, like this:
+
+````javascript
+var res = new xmpResourceDriver({configuration:xmpcfg},true,true);
+
+res.ready(function(){
+    // do something with res.
+});
+````
+
+Not sure that it got through, so noting clearly - to do all this you don't have to go through all the page setup normally done for XMPL pages. Simply include the library javascript, and have a project setup in circle (so you'll have the xmpcfg configuration) and that's it. No `ng-app`, no `ng-controller`.
+
+# Access the XMPL services in an XMPL page
+
+Now, let's move to a case where you have an XMPL page and you want to access the services from your plain JavaScript code (non-angular). In this case there's a bit of hupla to follow. You will be using the same `xmpResourceDriver` class, but the initialization is slightly different, as you will want to share the `xmpResource` instance of the XMPL page. Add this code to your JavaScript code:
+
+````javascript
+xmpApp.run(['$injector',function($injector)
+{
+   var res =  new xmpResourceDriver({injector:$injector})
+}]);
+````
+
+The `run` method is a handler of AngularJS applications that is executed when the application starts. It passes and `injector` object to the driver instead of the configuration file. Through the `injector` object the `xmpResourceDriver` will ask for the instance of `xmpResource` of the application.
+
+For AngularJS programmers - if you have your own application module, and not using the default one for XMPL, use it instead.
+
+If you are not sure how to get the application object then passing the element on which you placed the `ng-app` directive is just as good, and you can do it on the `$(document).ready` jQuery handler, like this:
+
+````javascript
+$(document).ready(function()
+{
+  new xmpResourceDriver({element:$('[ng-app]')}).ready(/*..do something with it..*/);
+....
+````
+
+Depending on the desired usage, you will have to figure out what's best for you.
+
+Note that also in these cases you can determine to do `login` and whether to decipher the recipient ID based on the URL.

@@ -30,7 +30,7 @@ Finally, we will add some images and preset texts that we can later use in the w
 1. In the "Library" window select the "Assets" tab. The dialog box shows the asset sources list, which is now Empty. Click "New" to create a new asset source.
 2. Select an asset source of type "Local" and provide it with a name, such as "Assets". Click "Save".
 3. The list will now have a single "Assets" asset source. Select it by clicking its name.
-4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files populating the asset source files list.
+4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder, and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files populating the asset source files list.
 
 You have finished creating a project and a campaign.
 
@@ -42,7 +42,7 @@ To download the file do the following:
 
 1. Open the Library window for the project by clicking the "Library" button in the project's "Build" tab.
 2. Select the "Website" tab in the "Library" window.
-3. Next to "Configuration file" there's an arrow. Click it to download the configuration file.
+3. Click the arrow next to the "Configuration file" to download it.
 ![Download configuration](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/downloadConfiguration.png)
 4. Save the file to your website root folder as "xmpcfg.js"
 

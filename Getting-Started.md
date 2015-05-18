@@ -16,8 +16,8 @@ Use the following steps to create a new project with the sample campaign data.
 2. Save the project (File -> Save).
 3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
 4. A dialog opens. Click the "2G Production" option.
-5. The dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
-6. The next step provides an easy starter for a campaign. Choose "Upload the Plan File" to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
+5. The next dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
+6. In the next step choose "Easy start", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
 
 We now have a campaign set up on uProduce, with a basic plan. Now let's add to it a recipient list to be used as data source.
 

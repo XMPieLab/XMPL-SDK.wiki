@@ -85,7 +85,7 @@ Create an 'index.html' file and paste into it the following code:
 Save it, and double-click it to load it in your default web browser. 
 At first, you will see nothing. You will have to add a Recipient ID to the file URL in order to see some personalized data.    
 
-In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press <Enter>. 
+In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press Enter. 
 The web page should now look like this:    
 ![HelloWorld](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/HelloWorld.png)
 
@@ -95,7 +95,7 @@ You can see other personalized pages by providing a different recipient ID. Try 
 **Congratulations!** 
 You've created a personalized webpage.
 
-# 5. A little Bit of Extra, Starting up and HTTP Server
+# 5. Installing the HTTP Server (for viewing advanced samples)
 Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install it on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
 This entry will provide instructions how to install it:
 

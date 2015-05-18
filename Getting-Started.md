@@ -17,30 +17,30 @@ Use the following steps to create a new project with the sample campaign data.
 3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
 4. A dialog opens. Click the "2G Production" option.
 5. The next dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
-6. In the next step choose "Easy start", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
+6. In the next step choose "Upload the Plan File", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
 
 We now have a campaign set up on uProduce, with a basic plan. Now let's add to it a recipient list to be used as a data source.
 
 1. If you just loaded the plan, the current window should be the "Library", if it s not, open it via Build -> Library.
-2. To add a recipient data source, select "Data Source" from the window menu, and "New Data Source".38. Browse for the "Sample Recipients.xlsx" file from the "Sample Campaign" folder, and Save. The data source is now loaded. We'll adapt it for web site usages, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so click "Adapt for Web".
+2. To add a recipient data source, select "Data Source" from the window menu, and "New Data Source".38. Browse and select the "Sample Recipients.xlsx" file from the "Sample Campaign" folder. The data source is now loaded. We'll adapt it for web site usages, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so click "Adapt for Web".
 3. In the opened dialog box choose "Next". The next step will ask you to specify the format of a recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. Back in the Library window click "Save".
 
-Last thing, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (normally, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
+Finally, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (normally, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
 
 1. In the "Library" window select the "Assets" tab. The dialog box shows the assets sources list, which is now Empty. Click "New" to create a new asset source.
-2. Select an asset source of type "Local" and provide it with a name, say "Assets". Click "Save".
+2. Select an asset source of type "Local" and provide it with a name, such as "Assets". Click "Save".
 3. The list will now have a single "Assets" asset source. Select it by clicking its name.
 4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files now populating the asset source files list.
 
 You have finished creating a project and a campaign.
 
-# 2. Download Configuration File
+# 2. Download the Configuration File
 
-After setting up the data for the Circle project, we need to download a configuration file. The file includes javascript code that defines an object that has the project connection information. The XMPL HTML tags infrastructure uses it to connect to the projec data.
+After setting up the data for the Circle project, we need to download a configuration file. The file includes javascript code that defines an object that has the project connection information. The XMPL HTML tags infrastructure uses it to connect to the project data.
 
 To download the file do the following:
 
-1. Open the Library window for the project by clicking the "Library" button in the project "Build" tab.
+1. Open the Library window for the project by clicking the "Library" button in the project's "Build" tab.
 2. Select the "Website" tab in the "Library" window.
 3. Next to "Configuration file" there's an arrow. Click it to download the configuration file.
 ![Download configuration](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/downloadConfiguration.png)
@@ -48,15 +48,15 @@ To download the file do the following:
 
 The XMPL library will use the configuration information in this file to connect the webpage to the project data, for fetching and updating variable data.
 
-# 3. Set up a local website folder
+# 3. Set up a Local Website Folder
 
-Now we are ready to create our first web site.     
+Now we are ready to create our first website.
 Create a folder on your computer, and copy the "xmpcfg.js" file from the previous step into this folder.
 
-We will need the XMPL library code and some other relevant resources.  In the [SDK Materials](https://github.com/XMPieLab/XMPL-SDK/zipball/master) you will find a "Getting Started Site" folder. In it there is a "deps" folder. copy it to the website folder.   
+We will need the XMPL library code and some other relevant resources. In the [SDK Materials](https://github.com/XMPieLab/XMPL-SDK/zipball/master) you will find a "Getting Started Site" folder. In it there is a "deps" folder. Copy it to the website folder.   
 "deps" folder contain jQuery and the XMPL library in "jQuery" and "xmp" folders respectively. 
 
-# 4. Create your first web page
+# 4. Create your First Webpage
 
 Create an 'index.html' file and paste into it the following code:
 
@@ -82,26 +82,26 @@ Create an 'index.html' file and paste into it the following code:
 </html>
 ````
 
-Save it, and dbl click, to load it in your default web browser. 
+Save it, and double-click to load it in your default web browser. 
 At first, you will see nothing. You will have to add a Recipient ID to the file URL in order to see some personalized data.    
 
-In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press enter. 
-The web page should look like this now:    
+In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press Enter. 
+The web page should now look like this:    
 ![HelloWorld](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/HelloWorld.png)
 
 You can see other personalized pages by providing a different recipient ID. Try for example
 "index.html?rid=Mike.McAndrews" or "index.html?rid=Gina.Green"
 
 **Success!** 
-We got a personalized web page.
+You've created a personalized webpage.
 
-# 5. A little bit of extra, Starting up and HTTP server
-Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through dbl click, but rather install in on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
+# 5. A little Bit of Extra, Starting up and HTTP Server
+Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
 This entry will provide instructions to install it:
 
 1. Install NodeJS - If you don't have node, go to [https://nodejs.org/](https://nodejs.org/), download the installer and install it.
-2. Install http server - Open terminal/command prompt. type `npm install http-server -g`. enter. This should install the site
-3. To run the sample site via http-server, use the terminal to get to the sample site folder, and type `http-server`. The site should now be available from the browser via `http://localhost:8080`. To stop the server when done playing with the sample press `ctrl-c`.
+2. Install http server - Open terminal/command prompt. type `npm install http-server -g`. enter. This should install the site.
+3. To run the sample site via http-server, use the terminal to get to the sample site folder, and type `http-server`. The site should now be available from the browser via `http://localhost:8080`. To stop the server when it has finished playing the sample, press <Ctrl-c>.
 
 
 # Next

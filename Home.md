@@ -1,6 +1,6 @@
 Welcome to XMPL SDK.   
 
-XMPL is a Javascript library that adds personalization to your HTML page. Use the library's custom tags and attributes to add such features as variable text and images. Show or hide various areas of the page based on the offer that you wish to make for the target recipient. You can also change the font, color or any other style aspects with style variables.
+XMPL is a Javascript library that adds personalization to your HTML page. Use the library's custom tags and attributes to add features such as variable text and images. Show or hide various areas of the page based on the offer that you wish to make for the target recipient. You can also change the font, color or any other style aspects with style variables.
 
 Additional features that the library supports include:
 

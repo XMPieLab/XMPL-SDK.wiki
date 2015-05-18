@@ -1,25 +1,25 @@
-The following track will go through the basics of creating a personalized web page with XMPL.
+The following track will go through the basics of creating a personalized webpage with XMPL.
 The example here uses the materials from the SDK contents, downloadable through [this link](https://github.com/XMPieLab/uCreateXMJS-SDK/zipball/master).
 
 # Prerequisite
-As a prerequisite you should have an XMPie Circle account and an XMPL server connected to it.
-The XMPie Circle account will be used to setup a campaign on your uProduce server, and the XMPL server will be used to communicate that campaign information with the website.
+As a prerequisite, you should have an XMPie Circle account and an XMPL server connected to it.
+The XMPie Circle account will be used to set up a campaign on your uProduce server, and the XMPL server will be used to communicate that campaign information with the website.
 
-# 1. Setup Personalized Data 
+# 1. Set up Personalized Data 
 
-We'll begin with setting up a project of Circle. The project will be tied to a uProduce server on which it will define a campaign to hold the project recipients list and project assets (variable images and preset texts).
+We'll begin with setting up a Circle project. The project will be tied to a uProduce server on which it will define a campaign to hold the project recipient list and project assets (variable images and preset texts).
 
 The [SDK Materials](https://github.com/XMPieLab/XMPL-SDK/zipball/master) contain sample campaign data in "Sample Campaign" that you can use as an example campaign.   
-Use the following steps to create a new Project with the sample campaign data.
+Use the following steps to create a new project with the sample campaign data.
 
-1. Login to [Circle](https://eu2.xmcircle.com/CampaignFlow/) and create a new project (File->New).
+1. Log in to [Circle](https://eu2.xmcircle.com/CampaignFlow/) and create a new project (File->New).
 2. Save it (File->Save).
-3. After the Project is saved move to the "Build" Tab and Press "Connect" button to connect to campaign data
+3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
 4. A dialog opens. Click the "2G Production" option.
-5. The dialog asks for uProduce Connection. Select a uProduce system and account to host the project data on. Press Next.
-6. The next step provides an easy starter for a campaign. Choose "Upload the Plan File" to start a project with a plan. Browse the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and press OK.
+5. The dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
+6. The next step provides an easy starter for a campaign. Choose "Upload the Plan File" to start a project with a plan. Browse the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
 
-We now have a campaign setup on uProduce, with a basic plan. Now let's add a recipient list to it to be used as data source.
+We now have a campaign set up on uProduce, with a basic plan. Now let's add to it a recipient list to be used as data source.
 
 1. If you just loaded the plan, the current window should be "Library", if it's not, open it via Build->Library.
 2. To add a recipients data source select "Data Source" from the window menu, and "New Data Source".38. Browse for the "Sample Recipients.xlsx" file from the "Sample Campaign" folder, and Save. The data source is now loaded. We'll adapt it for web site usages, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do this press now "Adapt for Web".

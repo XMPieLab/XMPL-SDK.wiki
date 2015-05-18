@@ -17,20 +17,20 @@ Use the following steps to create a new project with the sample campaign data.
 3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
 4. A dialog opens. Click the "2G Production" option.
 5. The next dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
-6. In the next step choose "Upload the Plan File", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder and click OK.
+6. In the next step choose "Upload the Plan File", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder, and click OK.
 
 We now have a campaign set up on uProduce, with a basic plan. Now let's add to it a recipient list to be used as a data source.
 
 1. If you just loaded the plan, the current window should be the "Library", if it s not, open it via Build -> Library.
-2. To add a recipient data source, select "Data Source" from the window menu, and "New Data Source".38. Browse and select the "Sample Recipients.xlsx" file from the "Sample Campaign" folder. The data source is now loaded. We'll adapt it for web site usages, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so click "Adapt for Web".
-3. In the opened dialog box choose "Next". The next step will ask you to specify the format of a recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. Back in the Library window click "Save".
+2. To add a recipient data source, select "Data Source" from the window menu, and "New Data Source". Browse and select the "Sample Recipients.xlsx" file from the "Sample Campaign" folder. The data source is now loaded. We'll adapt it for web site usage, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so, click "Adapt for Web".
+3. In the open dialog box choose "Next". The next step will ask you to specify the format of a recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. In the Library window click "Save".
 
 Finally, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (normally, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
 
-1. In the "Library" window select the "Assets" tab. The dialog box shows the assets sources list, which is now Empty. Click "New" to create a new asset source.
+1. In the "Library" window select the "Assets" tab. The dialog box shows the asset sources list, which is now Empty. Click "New" to create a new asset source.
 2. Select an asset source of type "Local" and provide it with a name, such as "Assets". Click "Save".
 3. The list will now have a single "Assets" asset source. Select it by clicking its name.
-4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files now populating the asset source files list.
+4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files populating the asset source files list.
 
 You have finished creating a project and a campaign.
 

@@ -19,7 +19,7 @@ Use the following links to get started:
 * [[Your First Personalized Page]]. How to create a simple personalized webpage
 
 To learn how to use the various library features use these links:    
-* [[Web Page Personalization]]. How to personalize a web page with ADORs
+* [[Web Page Personalization]]. How to personalize a webpage with ADORs
 * [[Updating Recipient Data]]. Various options for causing updates to recipient data
 * [[Adding New Recipients Through Registration]]. Creating registration forms
 * [[Refer a Friend]]. Create pages that allow recipients to refer other persons to your site

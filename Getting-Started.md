@@ -1,5 +1,5 @@
 The following will take you through the basics of creating a personalized webpage with XMPL.
-The example here uses the materials from the SDK contents, downloadable through [this link](https://github.com/XMPieLab/uCreateXMJS-SDK/zipball/master).
+The example here uses the materials from the SDK contents, downloadable from [this link](https://github.com/XMPieLab/uCreateXMJS-SDK/zipball/master).
 
 # Prerequisite
 As a prerequisite, you should have an XMPie Circle account and an XMPL server connected to it.

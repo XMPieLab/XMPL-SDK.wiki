@@ -96,10 +96,10 @@ You can see other personalized pages by providing a different recipient ID. Try 
 You've created a personalized webpage.
 
 # 5. A little Bit of Extra, Starting up and HTTP Server
-Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
-This entry will provide instructions to install it:
+Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install it on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
+This entry will provide instructions how to install it:
 
-1. Install NodeJS - If you don't have node, go to [https://nodejs.org/](https://nodejs.org/), download the installer and install it.
+1. Install NodeJS - If you don't have a node, go to [https://nodejs.org/](https://nodejs.org/), download the installer and install it.
 2. Install http server - Open terminal/command prompt. type `npm install http-server -g`. enter. This should install the site.
 3. To run the sample site via http-server, use the terminal to get to the sample site folder, and type `http-server`. The site should now be available from the browser via `http://localhost:8080`. To stop the server when it has finished playing the sample, press <Ctrl-c>.
 

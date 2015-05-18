@@ -48,7 +48,7 @@ To download the file do the following:
 
 The XMPL library will use the configuration information in this file to connect the webpage to the project data, for fetching and updating variable data.
 
-# 3. Set up a Local Website Folder
+# 3. Set Up a Local Website Folder
 
 Now we are ready to create our first website.
 Create a folder on your computer, and copy the "xmpcfg.js" file from the previous step into this folder.
@@ -82,17 +82,17 @@ Create an 'index.html' file and paste into it the following code:
 </html>
 ````
 
-Save it, and double-click to load it in your default web browser. 
+Save it, and double-click it to load it in your default web browser. 
 At first, you will see nothing. You will have to add a Recipient ID to the file URL in order to see some personalized data.    
 
-In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press Enter. 
+In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press <Enter>. 
 The web page should now look like this:    
 ![HelloWorld](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/HelloWorld.png)
 
 You can see other personalized pages by providing a different recipient ID. Try for example
 "index.html?rid=Mike.McAndrews" or "index.html?rid=Gina.Green"
 
-**Success!** 
+**Congratulations!** 
 You've created a personalized webpage.
 
 # 5. A little Bit of Extra, Starting up and HTTP Server

@@ -5,13 +5,13 @@ Let's turn to the page source.
 
 # The HTML tag
 
-The html tag for the webpage looks like this:
+The HTML tag for the webpage looks like this:
 
 ````html
 <html lang="en" ng-app="xmp.app">
 ````
 
-The html tag attribute 'ng-app' ties the page to the XMPie angular application 'xmp.app', allowing for the rest of the page to use the XMPie HTML tags. 
+The HTML tag attribute 'ng-app' ties the page to the XMPie angular application 'xmp.app', allowing for the rest of the page to use the XMPie HTML tags. 
 
 For those familiar with AngularJS, 'xmp.app' is an application tying together the directives, controllers and services that the XMPie infrastructure provides. 
 
@@ -71,7 +71,7 @@ Actual personalization occurs in the contents of the topmost div:
 
 Note the `{{xmp.r['First Name']}}` `{{xmp.r['Last Name']}}`. This form of writing retrieves the literal value of the respective ADOR for the recipient, in this example `First Name` and `Last Name`. As a result we will see `hello Jane Jones`, for example, if the recipient id is `Jane.Jones`.
 
-You can use this form (`{{xmp.r['ADOR_NAME']}}`) with any ADOR to retrieve its literal value regardless of the ADOR type. It is most expected though, to be used with Text ADORs. It is perfectly OK to use it not just as html text, but also as attribute values.
+You can use this form (`{{xmp.r['ADOR_NAME']}}`) with any ADOR to retrieve its literal value regardless of the ADOR type. It is most expected though, to be used with Text ADORs. It is perfectly OK to use it not just as HTML text, but also as attribute values.
 
 the `xmp.r` prefix means that the ADOR value is read from the recipient data. Sometimes when we will look at recipient reference scenarios we'll see that values can be taken also from the referred recipient using another prefix.
 

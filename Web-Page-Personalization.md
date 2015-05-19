@@ -1,4 +1,4 @@
-Assuming that you have a project set up with a plan, that plan would define a list of ADORs. These ADORs are the variables that can be used in a webpage in order to personalize it.    
+Assuming you have a project set up with a plan, that plan would define a list of ADORs. These ADORs are the variables that can be used in a webpage in order to personalize it.    
 In this section we will review all ADOR types that can be placed in a webpage, and how to place them.
 
 As an example we will use the [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html) webpage of the SDK **"Sample Site"** . If you want to install it, follow the steps in [[Getting Started]] using the **"Sample Campaign"** materials as the project materials and the SDK **"Sample Site"** folder as the site folder.

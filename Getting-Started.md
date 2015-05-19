@@ -97,7 +97,7 @@ You can see other personalized pages by providing a different recipient ID. Try 
 **Congratulations!** 
 You've created a personalized webpage.
 
-# 5. Installing the HTTP Server (for navigation between pages)
+# 5. Install the HTTP Server (for navigation between pages)
 Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install it on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
 This entry will provide instructions how to install it:
 

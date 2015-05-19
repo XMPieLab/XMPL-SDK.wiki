@@ -12,7 +12,7 @@ We'll begin with setting up a Circle project. The project will be tied to a uPro
 The [SDK Materials](https://github.com/XMPieLab/XMPL-SDK/zipball/master) folder contains sample campaign data in the "Sample Campaign" folder that you can use as an example campaign.   
 Use the following steps to create a new project with the sample campaign data.
 
-1. Log in to [Circle](https://eu2.xmcircle.com/CampaignFlow/) and create a new project (File -> New).
+1. Log in to [Circle](https://eu2.xmcircle.com/CampaignFlow/) and create a new project (File>New).
 2. Save the project (File -> Save).
 3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
 4. A dialog opens. Click the "2G Production" option.

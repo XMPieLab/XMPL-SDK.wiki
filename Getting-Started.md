@@ -13,17 +13,19 @@ The [SDK Materials](https://github.com/XMPieLab/XMPL-SDK/zipball/master) folder 
 Use the following steps to create a new project with the sample campaign data.
 
 1. Log in to [Circle](https://eu2.xmcircle.com/CampaignFlow/) and create a new project (File>New).
-2. Save the project (File -> Save).
-3. After the project is saved, go to the "Build" tab and click the "Connect" button to connect to campaign data.
-4. A dialog opens. Click the "2G Production" option.
-5. The next dialog asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
-6. In the next step choose "Upload the Plan File", and then upload the plan file to start a project with a plan. Browse to the "Sample Campaign Logic.plan" file from the "Sample Campaign" folder, and click OK.
+2. Save the project (File>Save).
+3. Go to the "Build" tab and click the "Connect" button to connect to campaign data.
+4. A dialog box opens. Click the "2G Production" option.
+5. The next dialog box asks for a uProduce connection. Select a uProduce system and account to host the project data on, and click Next.
+6. In the next step choose "Upload the Plan File", and then upload the plan file to start a project with a plan. In the "Sample Campaign" folder browse to the "Sample Campaign Logic.plan" file, and click OK.
 
 We now have a campaign set up on uProduce, with a basic plan. Now let's add to it a recipient list to be used as a data source.
 
-1. If you just loaded the plan, the current window should be the "Library", if it s not, open it via Build -> Library.
-2. To add a recipient data source, select "Data Source" from the window menu, and "New Data Source". Browse and select the "Sample Recipients.xlsx" file from the "Sample Campaign" folder. The data source is now loaded. We'll adapt it for web site usage, which will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so, click "Adapt for Web".
-3. In the open dialog box choose "Next". The next step will ask you to specify the format of a recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. In the Library window click "Save".
+1. If you just loaded the plan, the current window should be the "Library", if it s not, open it (Build>Library).
+2. To add a recipient data source, select "Data Source" from the window menu, and then "New Data Source". Browse and select the "Sample Recipients.xlsx" file from the "Sample Campaign" folder. The data source is now loaded. 
+3. We'll now adapt it for web site usage. This will provide all recipients rows with a recipient ID, and convert the text ADORs to values that may be updated in forms. To do so, click "Adapt for Web".
+3. In the dialog box choose "Next". The next step will ask you to specify the format of the recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. 
+4. In the Library window click "Save".
 
 Finally, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (normally, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
 

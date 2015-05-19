@@ -1,4 +1,4 @@
-Assuming you have a project set up with a plan, that plan would define a list of ADORs. These ADORs are the variables that can be used in a webpage in order to personalize it.    
+Assuming you have a project set up with a plan, that plan defines a list of ADORs. These ADORs are the variables that can be used in a webpage in order to personalize it.    
 In this section we will review all ADOR types that can be placed in a webpage, and how to place them.
 
 As an example we will use the [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html) webpage of the SDK **"Sample Site"** . If you want to install it, follow the steps in [[Getting Started]] using the **"Sample Campaign"** materials as the project materials and the SDK **"Sample Site"** folder as the site folder.
@@ -83,11 +83,11 @@ You can define text files in uProduce as assets, to provide variable text, as an
 <div xmp-text-asset="xmp.r['Introduction']"></div>
 ````
 
-In this example the value of `Introduction` ADOR is a reference to a text file asset. When used with `xmp-text-asset`, the file is fetched and its content (either text or HTML) is used as the contents of the tag using the attribute.
+In this example the value of `Introduction` ADOR is a reference to a text file asset. When used with `xmp-text-asset`, the file is fetched and its content (either text or HTML) is used as the content of the tag using the attribute.
 
 ## Variable Style
 
-Using variable style you can determine a different appearance (e.g, color, font) for content. Define a collection of classes and for each recipient have the ADOR value match one of the classes. Then to set up particular elements to be affected by variable style use the `xmp-class` attribute as follows:
+Using variable style you can determine a different appearance (e.g, color, font) for content. Define a collection of classes and for each recipient have the ADOR value match one of the classes. Then, to set up particular elements to be affected by variable style, use the `xmp-class` attribute as follows:
 
 ````html
 <div xmp-class="xmp.r['Theme']">what's up?</div>
@@ -111,13 +111,13 @@ With visibility ADORs you can turn on and off content in the webpage, according 
 
 ## Variable Links
 
-Variable links can be simply implemented as literal ADOR placements (`{{XXXX}}`) on the `href` attribute, or alternatively use an `xmp-href` attribute with reference to a link ADOR. For example:
+Variable links can be simply implemented as literal ADOR placements (`{{XXXX}}`) on the `href` attribute. Alternatively, use an `xmp-href` attribute with reference to a link ADOR. For example:
 
 ````html
 <a xmp-href="{{xmp.r['Blog']}}">users blog</a>
 ````
 
-The benefit of using `xmp-href` is equivalent to using `ng-href`, and is that they manipulate the `href` attribute to be set to a value only when the literal value is non null.
+The benefit of using `xmp-href` is equivalent to using `ng-href`, and is that both manipulate the `href` attribute to be set to a value only when the literal value is non null.
 
 ## Variable Table
 
@@ -133,11 +133,11 @@ You can use a table ADOR in a webpage as a source for a multi-item list with `xm
 ````
 
 The value of `xmp.r['Courses']` is an array of objects, where each contains `Name` and `Hours` property. This is per the definition of the `Courses` ADOR in the project plan.   
-The result of the HTML definition is that for each row in the `Courses` ADOR value for this recipient there will be an `li` tag created (list item), which will contain two spans - one showing the `Name` ADOR value for this row, and the other showing the `Hours` ADOR value. Note that for the `span` containing `Name` ADOR value there's a class attribute which value is set by the `Theme` ADOR value, which is a plan non-table style ADOR.
+The result of the HTML definition is that for each row in the `Courses` ADOR value for this recipient there will be an `li` tag created (list item), which will contain two spans - one showing the `Name` ADOR value for this row, and the other showing the `Hours` ADOR value. Note that for the `span` containing `Name` ADOR value there is a class attribute whose value is set by the `Theme` ADOR value, which is a plan non-table style ADOR.
 
-To refer to the table columns, the `item` prefix is used instead of `xmp.r`, which is used for the recipient value. This is achieved by using `item` in the `xmp-repeat` attribute of the `li` item which formulates the repeat functionality.
+To refer to the table columns, the `item` prefix is used instead of `xmp.r`, which is used for the recipient value. This is achieved by using `item` in the `xmp-repeat` attribute of the `li` item, which formulates the repeat functionality.
 
 # Summary
 
-We learned how to use the various ADOR types in a a webpage. 
+We have learned how to use the various ADOR types in a a webpage. 
 Next we will learn how to update recipient data in [[Updating Recipient Data]].

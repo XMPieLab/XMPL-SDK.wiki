@@ -27,12 +27,12 @@ We now have a campaign set up on uProduce, with a basic plan. Now let's add to i
 3. In the dialog box choose "Next". The next step will ask you to specify the format of the recipient ID. We'll use `[[First Name]].[[Last Name]]` (copy this into the text box). Click "Finish" to finalize the data source adaptation. 
 4. In the Library window click "Save".
 
-Finally, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (normally, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
+Finally, we will add some images and preset texts that we can later use in the webpage. When you define assets in uProduce, you can later show a different image or text (usually, an offering) to each recipient, based on what rule you have in the plan, or what is preset in the data.
 
 1. In the "Library" window select the "Assets" tab. The dialog box shows the asset sources list, which is now Empty. Click "New" to create a new asset source.
 2. Select an asset source of type "Local" and provide it with a name, such as "Assets". Click "Save".
 3. The list will now have a single "Assets" asset source. Select it by clicking its name.
-4. Click the "Upload" button to upload some assets to the asset source. Browse for "uProduce Assets.zip" file from the "Sample Campaign" folder, and click the "Save" button to upload the assets to the campaign. When done, you will see a list of image and text files populating the asset source files list.
+4. Click the "Upload" button to upload some assets to the asset source. Browse to the "uProduce Assets.zip" file in the "Sample Campaign" folder, and click the "Save" button to upload the assets to the campaign. When you are done, you will see a list of image and text files populating the asset source files list.
 
 You have finished creating a project and a campaign.
 
@@ -97,7 +97,7 @@ You can see other personalized pages by providing a different recipient ID. Try 
 **Congratulations!** 
 You've created a personalized webpage.
 
-# 5. Installing the HTTP Server (for viewing advanced samples)
+# 5. Installing the HTTP Server (for navigation between pages)
 Some of the examples in this SDK show links that redirect to other personalized pages. The recipient ID is passed then through cookies. For this to work you will have to run the site not through double-clicking, but rather install it on an http server (of your choice) and browse to the site URL. A simple method to achieve this is to use the `http-server` of nodeJS.
 This entry will provide instructions how to install it:
 

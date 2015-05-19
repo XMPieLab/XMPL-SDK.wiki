@@ -1,13 +1,13 @@
-Assuming that you have a Project setup with a Plan, that Plan would define a list of ADORs. These ADORs are the variables that can be used in a web page in order to personalize it.    
-In this section we will review all ADOR types that can be placed in a web page, and how to place them.
+Assuming that you have a project set up with a plan, that plan would define a list of ADORs. These ADORs are the variables that can be used in a webpage in order to personalize it.    
+In this section we will review all ADOR types that can be placed in a webpage, and how to place them.
 
-As an example we will use the [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html) web page of the SDK **"Sample Site"** . If you want to install it, follow the steps of [[Getting Started]] with the **"Sample Campaign"** materials as the project materials and the SDK **"Sample Site"** folder as the site folder.
+As an example we will use the [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html) webpage of the SDK **"Sample Site"** . If you want to install it, follow the steps in [[Getting Started]] using the **"Sample Campaign"** materials as the project materials and the SDK **"Sample Site"** folder as the site folder.
 
 # Setup
 
-To setup a web page for personalization there are initial items to take care of. we'll quickly review them here, for more info go to [[Your First Personalized Page]].
+To set up a webpage for personalization, there are initial items that need to be taken care of. We'll quickly review them here. For more information, go to [[Your First Personalized Page]].
 
-A setup web page looks like this:
+A webpage that has been set up looks like this:
 
 ````html
 <!doctype html>
@@ -31,16 +31,16 @@ A setup web page looks like this:
 
 The following lists the steps for setting up personalization:
 
-1. in the `html` tag there's `ng-app` attribute. It should be setup with the value of `xmp.app`
-2. in `head` there's a link to the `xmp.css` file. It is required for styling some elements of the XMPL library
-3. in `body` at the bottom there are script references
+1. In the `html` tag there is an `ng-app` attribute. It should be set up with the value of `xmp.app`
+2. In `head` there is a link to the `xmp.css` file. It is required for styling some elements of the XMPL library.
+3. In `body` at the bottom there are script references
     - jQuery - required for XMPL 
     - xmp.min.js - XMPL library code
     - xmpcfg.js - defines connection info for XMPL
 
-In addition all content that uses ADORs will be surrounded by a single element (in this example - div, but in can also be the body, or some other element), that will have the attribute of `ng-controller`. In this case we are using `XMPPersonalizedPage` as the value of the controller, to note that this page loads recipient ADORs as it loads, according to the recipient ID marked at the page URL (`rid=XXXXX`).
+In addition, all content that uses ADORs should be surrounded by a single element (in this example a div, but it can also be the body or some other element), that has the attribute of `ng-controller`. In this case we are using `XMPPersonalizedPage` as the value of the controller, to note that this page loads recipient ADORs as it loads, according to the recipient ID marked at the page URL (`rid=XXXXX`).
 
-Also, the `xmp-cloak` attribute is used. This will cause the page to appear blank until data is fetched. It is good practice to use it so the page would not flicker with the template elements prior to have the correct data.
+Also, the `xmp-cloak` attribute is used. This causes the page to appear blank until data is fetched. It is good practice to use it so the page doesn't flicker with the template elements prior to having the correct data.
 
 
 # Adding ADORs
@@ -49,20 +49,20 @@ All personalized information should be placed in tags inside the main tag contai
 
 ## Variable Text
 
-To place the text of an ADOR simply refer to it from inside curly brackets:
+To place the text of an ADOR, simply refer to it from inside curly brackets:
 
 ````html
 <div>{{xmp.r['First Name']}}</div>
 <div>hello {{xmp.r['First Name']}} {{xmp.r['Last Name']}}</div>
 ````
 
-In the first div the text is completely set by the value of `First Name` ADOR. Note that the ADOR name is written as a key inside an `xmp.r` object. The `xmp.r` object contains all values retrieved for the recipient. With `xmp.r[XXXXX]` we're simply taking the `XXXXX` ador value for the recipient.
+In the first div the text is completely set by the value of `First Name` ADOR. Note that the ADOR name is written as a key inside an `xmp.r` object. The `xmp.r` object contains all values retrieved for the recipient. With `xmp.r[XXXXX]` we're simply taking the `XXXXX` ADOR value for the recipient.
 
-Note that you can do this for ALL adors, not just text ADORs. In addition, you can do it not only as part of an ADOR text, but also as the value of an attribute. 
+Note that you can do this for all ADORs, not just text ADORs. In addition, you can do it not only as part of an ADOR text, but also as the value of an attribute. 
 
 ## Variable Images
 
-Variable images can either come from the uProduce server, as assets, or reside on the web site. Consider the following HTML snippet:
+Variable images can either come from the uProduce server, as assets, or reside on the website. Consider the following HTML snippet:
 
 ````html
 <!-- fetching an asset from the server -->

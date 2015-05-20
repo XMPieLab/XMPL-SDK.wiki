@@ -2,20 +2,20 @@ In this entry we will look into the options for updating recipient data with XMP
 
 Two methods are available:    
 
-1. Using Forms to update data with user input
+1. Using forms to update data with user input
 2. Automatically updating data on page load
 
-As an example form a form using XMPL you can look into [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html). To set it up and run it use the same steps described in the [[Getting Started]] page.
+As an example of a form using XMPL you can look into [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html). To set it up and run it use the same steps described in the [[Getting Started]] page.
 
 # Setup
 
-Setup for web page that carries out updates is done in the same manner as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup) to setup the required javascript and css includes, and the write the basic attributes.
+Setup for a webpage that carries out updates is done in the same manner as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup) to set up the required javascript and css includes, and the write the basic attributes.
 
-Something that is different, though, is in the plan project. You should make sure to create write ADORs that can be associated to the elements that you wish to update. As an example you can review the SDK Sample Campaign Plan.
+Something that is different, though, is in the plan project. You should make sure to create write ADORs that can be associated with the elements that you wish to update. As an example you can review the SDK Sample Campaign plan.
 
-# Updating data through forms
+# Updating Data through Forms
 
-One option to update user data, is by providing the interactive means of a form. You can define an HTML form, let the user type in whatever data you want them to update, and use the XMPL tags to both associate write ADORs to these values, and make sure that they get submitted to the server. Consider the following example:
+One option to update user data is by providing the interactive means of a form. You can define an HTML form, let the user type in whatever data you want them to update, and use the XMPL tags to both associate write ADORs to these values, and make sure that they get submitted to the server. Consider the following example:
 
 ````html
 <form xmp-update xmp-success-url="index.html">
@@ -33,8 +33,8 @@ One option to update user data, is by providing the interactive means of a form.
 
 The form tag has two attributes:    
 
-1. `xmp-update` - marks the form for updating ADORs. When the form is submitted on a submit button click, all ADORs that are associated to it (via xmp-write-ador attribute in elements inside it) are collected with their respective form values and sent to the server to update the recipient data.
-2. `xmp-success-url` - provide the URL to navigate to after the form is successfully submitted. You may omit this attribute to remain in the same page after submit.
+1. `xmp-update` - marks the form for updating ADORs. When the form is submitted on a submit button click, all ADORs that are associated with it (via xmp-write-ador attribute in elements inside it) are collected with their respective form values and sent to the server to update the recipient data.
+2. `xmp-success-url` - provides the URL to navigate to after the form is successfully submitted. You may omit this attribute to remain in the same page after submit.
 
 Input tags may be used to implement user input. To create a tie between an input field and the matching ADOR add the `xmp-write-ador` attribute to the input element, and as its value provide an ADOR reference. For example,the following is a field setting the `First Name` ADOR:
 

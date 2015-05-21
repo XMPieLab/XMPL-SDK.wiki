@@ -20,7 +20,7 @@ If you are programming your own AngularJS application you can use it directly.
 
 # XMPL controllers
 
-The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymusPage` are controllers to be used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` is meant to be defining a page that is loaded to show personalized information. `XMPAnonumusPage` is a page that is to be used to implement a registration form - initially not personalized, but allowing to create a new "person", and then later become personalized, to the just-registered person.
+The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymousPage` are controllers to be used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` is meant to be defining a page that is loaded to show personalized information. `XMPAnonymousPage` is a page that is to be used to implement a registration form - initially not personalized, but allowing to create a new "person", and then later become personalized, to the just-registered person.
 
 To implement their functionality they use `xmpResource` for fetching and manipulating data.
 

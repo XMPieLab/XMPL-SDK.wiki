@@ -58,13 +58,13 @@ We can also use this fact to stay in the same page and continue as personalized.
 
 # Transitioning an Anonymous page to Personalized page
 
-Say that you don't want to redirect the page to another URL. Rather you'd rather transition the page itself to become personalized once the registration form is submitted. It is possible to do that, as once a form is submitted, all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
+Say that you don't want to redirect the page to another URL. You prefer to transition the page to become personalized once the registration form is submitted. It is possible to so as once a form is submitted all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
 
-In [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) there is an example for such a page. It has a registration form, and once the registration form is complete, the page shows the new recipient data and allows the person to update it with an update form.
+In [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) there is an example of such a page. It has a registration form, and once the registration form is complete, the page shows the new recipient data and allows the person to update it with an update form.
 
 To implement the "before" and "after" cases the page uses the AngularJS attribute 'ng-show' and the recipient ID existence, as saved in `xmp.recipientID`.
 
-So far we've only seen the `xmp` data structure used in ADOR reference, such as `xmp.r["First Name"]` which is used to refer to the `First Name` ADOR of a recipient. However, `xmp` has a little more than that. For example, you can get the recipient ID (if one is available) by referring to `xmp.recipientID`. Coupled with the AngularJS `ng-show` attribute we can either show or hide parts of the page based on whether `xmp.recipientID` exists or not.
+So far we've only seen the `xmp` data structure used in ADOR reference, such as `xmp.r["First Name"]` which is used to refer to the `First Name` ADOR of a recipient. However, `xmp` has a little more than that. For example, you can get the recipient ID (if one is available) by referring to `xmp.recipientID`. Coupled with the AngularJS `ng-show` attribute, we can either show or hide parts of the page based on whether `xmp.recipientID` exists or not.
 
 See the following example:
 
@@ -90,7 +90,7 @@ See the following example:
 
 The top `div` has `ng-show='!xmp.recipientID'`. This means that the content will be visible only if xmp.recipientID is null. This would be the initial case, where the page is still anonymous.
 
-To include content that should be shown once the page becomes personalized, use the opposite condition. For example, if you want to change the page to an update form after the registration form is submitted use the following code:
+To include content that should be shown once the page becomes personalized, use the opposite condition. For example, if you want to change the page to an update form after the registration form is submitted, use the following code:
 
 ```html
 <div class="section"  ng-show='xmp.recipientID'>
@@ -116,7 +116,7 @@ Note that the changes are:
 1. `ng-show` now has `xmp.recipientID` and not `!xmp.recipientID` - this is so the content is shown where there is a recipient ID, which will happen only after registration form submit.
 2. the form has `xmp-update` - which makes it an update form.
 
-Check [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) to see the end result of using both forms.
+To see the end result of using both forms refer to [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html).
 
 
 # Next

@@ -36,13 +36,13 @@ The form tag has two attributes:
 1. `xmp-update` - marks the form for updating ADORs. When the form is submitted upon a submit button click, all ADORs that are associated with it (via the xmp-write-ador attribute in the contained elements) are collected with their respective form values and sent to the server to update the recipient data.
 2. `xmp-success-url` - provides the URL to navigate to after the form is successfully submitted. You may omit this attribute to remain in the same page after the form is submitted.
 
-Input tags may be used to implement user input. To create a tie between an input field and the matching ADOR, add the `xmp-write-ador` attribute to the input element, and as its value provide an ADOR reference. For example, the following is a field setting the `First Name` ADOR:
+Input tags may be used to implement user input. To create a tie between an input field and the matching ADOR, add the `xmp-write-ador` attribute to the input element, and as its value provide an ADOR reference. For example, the following is a field that sets the `First Name` ADOR:
 
 ````html
 <input type="text" xmp-write-ador="xmp.r['First Name']">
 ````
 
-Note that when you place an ADOR reference using `xmp-write-ador` then a two-way connection is created. This means that when the page loads, if the ADOR has also a "read" expression, the field is populated with its value.
+Note that when you place an ADOR reference using `xmp-write-ador`, then a two-way connection is created. This means that when the page loads, if the ADOR has also a "read" expression, the field is populated with its value.
 If you want the field to be initially empty, use an ADOR that has only a write expression.
 
 Finally, to submit the form use a plain submit button. There is no need to provide any special attribute to the submit button for it to submit the form when clicked. 

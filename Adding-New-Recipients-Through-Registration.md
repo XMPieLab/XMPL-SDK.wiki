@@ -1,29 +1,30 @@
 One method of adding new recipients to your database is by providing a registration page through which new viewers can register themselves and become recipients.
 
-The XMPL library allows you to define pages that start off as anonymous pages, lacking personalization, and define in them registration forms. When a user submits a registration form the page can redirect to a personalized page per the initial data provided by the user and what calculated data that became available. You can also stay in the same page and only alter its view to become personalized.
+The XMPL library allows you to define pages that start off as anonymous pages, lacking personalization, and define in them registration forms. When a user submits a registration form the page can redirect to a personalized page per the initial data provided by the user and the calculated data that became available. You can also stay in the same page and only alter its view to become personalized.
 
 In this entry we will look into anonymous pages and registration forms.
 
-# Anonymous pages
+# Anonymous Pages
 
-So far, in [[Web Page Personalization]] and [[Updating Recipient Data]] we saw pages that are personalized. This means that a page is loaded, recipient ID is realized from the URL or a passed cookie. Data is then retrieved from the DB based on the requirements of the page, and personalized data is presented.
+So far, in [[Web Page Personalization]] and [[Updating Recipient Data]] we saw pages that are personalized. This means that when a page loads recipient ID is realized from the URL or a passed cookie. Data is then retrieved from the database based on the requirements of the page, and personalized data is presented.
 
-There are other scenarios when we will want to use XMPL HTML tags and attributes that do not involve an initial load of a recipient. For example, we may want to start a page with login info, and only after login retrieve recipient data. We may want to create a registration form, in which initially there is no recipient, but only after they submit the data we may want to direct them to a personalized page (or not!). There are scenarios where we would like to use XMPL outside of a viewer = recipient paradigm.
+There are other scenarios where we will want to use XMPL HTML tags and attributes that do not involve an initial loading of a recipient. For example, we may want to start a page with login info, and only after login retrieve recipient data. We may want to create a registration form in which initially there is no recipient, but only after the user submits the data we may want to direct him to a personalized page (or not). There are scenarios where we would want to use XMPL outside of a viewer = recipient paradigm.
 All these scenarios cannot use the regular personalization schema. 
 
-For this there is the Anonymous page controller. To set it up on a page use the same steps that you did with a personalized page described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup), but with two differences:
+For these cases we have the Anonymous page controller. To set it up on a page use the same steps used with a personalized page, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup), but with two differences:
 
 1. For `ng-controller` the value should be `XMPAnonymusPage` (yes yes, i know it's a mistake. Good thing we are better at programming than we are at spelling).
-2. No need to access the page with an `rid` parameter at the url...as there's no **r**, meaning - a recipient.
+2. No need to access the page with a `rid` parameter at the URL...as there's no **r**, meaning - a recipient.
 
 As an example you can review the registration sample [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html).
 
-Once you setup a page to be an anonymous page, it means that it does not initially load data. Still you can use all the personalization tags, where makes sense. For example, you can create a registration form, as we will soon, and use the same ADOR references as you did with an update form to indicate which fields should be used to create the initial values for a recipient.
+Once you set up a page to be an anonymous page, it means that it does not initially load data. You can still use all the personalization tags, wherever it makes sense. For example, you can create a registration form, as we will soon, and use the same ADOR references as you did with an update form, to indicate which fields should be used to create the initial values for a recipient.
 
-Later in this entry we will also review how to create a transition in the same page from an anonymous state, to a personalized state, once registration is complete.
-Using the library HTML tags and attributes only you can only perform such a transition in the registration form scenario, however, if you are willing to go a little deeper and learn how to use the library in programming, there are more scenarios that you can implement to make this transition.
+Later in this entry we will also review how to create a transition in the same page from an anonymous state to a personalized state, once registration is complete.
 
-# Registration form
+Using the library HTML tags and attributes only you can perform such a transition in the registration form scenario, however, if you are willing to go a little deeper and learn how to use the library in programming, there are more scenarios that you can implement to make this transition.
+
+# Registration Form
 
 A common paradigm of using anonymous pages, for which there's support in the XMPL HTML tags and attributes, is a registration page. As part of your site you can create a page that has a registration form. A page visitor can fill this form and in this way get added to your customers DB. You can later complete the experience with redirecting to a personalized page, or transition in the page itself. We'll look into both methods.
 

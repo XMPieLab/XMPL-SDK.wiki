@@ -83,7 +83,7 @@ This particular feature of the refer form allows you to *reuse* the refer form. 
 
 # Using in an Anonymous page
 
-Although most of the time you would use a reference form in a personalized page (using an `ng-controller` attribute with `XMPPersonalizedPage` value), you can definitely use it also in an anonymous page (using `XMPAnonymusPage` value). The usage method is identical.
+Although most of the time you would use a reference form in a personalized page (using an `ng-controller` attribute with `XMPPersonalizedPage` value), you can definitely use it also in an anonymous page (using `XMPAnonymousPage` value). The usage method is identical.
 
 
 # Next

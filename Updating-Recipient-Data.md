@@ -47,14 +47,14 @@ If you want the field to be initially empty, use an ADOR that has only a write e
 
 Finally, to submit the form use a plain submit button. There is no need to provide any special attribute to the submit button for it to submit the form when clicked. 
 
-Note for AngularJS programmers. Behind the scenes `xmp-write-ador` gets translated to a simple `ng-model`. Apart from what is written in the **"Hidden Fields and Initial Values"** section below, the behavior of `xmp-write-ador` and `ng-model` is identical. Make sure to use `xmp-write-ador` though, so that it gets collected by the form to be saved to the server (`ng-model`s are being ignored).
+Note for AngularJS programmers. Behind the scenes, `xmp-write-ador` is translated to a simple `ng-model`. Apart from what is written in the **"Hidden Fields and Initial Values"** section below, the behavior of `xmp-write-ador` and `ng-model` is identical. Even so, make sure to use `xmp-write-ador` so that it is collected by the form to be saved on the server (`ng-model`s are being ignored).
 
 ## Hidden Fields and Initial Values
 
 Sometimes you will want to automatically set values if a form is submitted. This behavior is common with regular forms, and for this purpose hidden input fields are normally used.
 
 XMPL acts on this practice and allows you to use hidden input fields.
-Normally for these kinds of practices you will want to provide a set value, instead of relying on an existing ADOR value in the database. To do this set the `value` attribute to the desired value. Consider the following example:
+Normally for these kinds of practices you will want to provide a set value, instead of relying on an existing ADOR value in the database. To do this, set the `value` attribute to the desired value. Consider the following example:
 
 ````html
 <input type="hidden" xmp-write-ador="xmp.r['Update Form Submitted']" 
@@ -70,13 +70,13 @@ This usage goes beyond just hidden fields. You can use the `value` attribute to 
 It is possible to place other attributes on an update form:
 
 1. `xmp-failure-url` - redirect to the URL provided as a value in case of form fails to submit
-2. `xmp-success-track-action` and `xmp-failure-track-action` - attributes providing the action name to track in case of success or failure to the submit the form.
+2. `xmp-success-track-action` and `xmp-failure-track-action` - attributes providing the action name to track in case of success or failure to submit the form.
 3. `xmp-success-js` and `xmp-failure-js` - javascript code (normally function calls) to run in case of success or failure to submit the form.
 4. `xmp-success-ng` and `xmp-failure-ng` - For AngularJS programmers. javascript code, evaluated under the Angular scope, to run in case of success or failure to submit the form.
 
 ## Submit Button Overrides
 
-When submitting a form you may want to carry out different activities based on the user's choices. One method to do so is to have multiple submit buttons, where each executes a slightly different action. For example, consider a form in an online shop where there are two buttons, one for submitting and continuing to browse products, and one for immediate checkout. You can implement this by having two submit buttons, and using the XMPL ability to provide overrides to form activities, as can be seen in this example:
+When submitting a form you may want to carry out different activities based on the user's choices. One method to do so is to have multiple submit buttons, where each executes a slightly different action. For example, consider a form in an online shop where there are two buttons, one for submitting and continuing to browse products, and the other for immediate checkout. You can implement this by having two submit buttons, and using the XMPL ability to provide overrides to form activities, as can be seen in this example:
 
 ````html
 <input type="submit" value="Add to cart" 
@@ -85,7 +85,7 @@ When submitting a form you may want to carry out different activities based on t
                      xmp-success-url="checkout.html">
 ````
 
-Note that we achieve this by adding an `xmp-success-url` with different values for each of the submit buttons.     Based on the button that the user clicks when submitting the form, the attribute will override the respective form attribute (or, if there is no default, use it as the value) and act upon it.
+We achieve this by adding an `xmp-success-url` with different values for each of the submit buttons. Based on the button that the user clicks when submitting the form, the attribute will override the respective form attribute (or, if there is no default, use it as the value) and act upon it.
 
 This can be done with any of the `xmp-update` form attributes. You can provide defaults by defining the attribute on the form.
 

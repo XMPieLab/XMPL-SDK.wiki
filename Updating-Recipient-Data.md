@@ -9,7 +9,7 @@ As an example of a form using XMPL you can look into [**"update.html"**](https:/
 
 # Setup
 
-Setting up a webpage that carries out updates is done in the same way as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup) to set up the required javascript and css, and the write the basic attributes.
+Setting up a webpage that carries out updates is done in the same way as any other personalization page. Use the steps described in [Web Page Personalization](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup) to set up the required javascript and css references, and to write the basic attributes.
 
 The project plan is an exception. You should make sure to create write ADORs that can be associated with the elements that you wish to update. As an example you can review the SDK Sample Campaign plan.
 
@@ -63,7 +63,7 @@ Normally for these kinds of practices you will want to provide a set value, inst
 
 In this example we have an input field that if placed inside a form will cause the ADOR `Update Form Submitted` to have the value of `true`, if the form is submitted.
 
-This usage goes beyond just hidden fields. You can use the `value` attribute to preset and `xmp-write-ador`, though other than just this limited case of automatic fields, it is better to avoid this practice and initialize the DB with the correct initial value (for example, it is recommended to set up the DB with the right values if you want a simple initial value for a null field; just have the initial value the actual value when a record is created, instead of having a null).
+This usage goes beyond just hidden fields. You can use the `value` attribute to preset any `xmp-write-ador`, although other than just this limited case of implementing automatic fields, it is better to avoid this practice and initialize the database with the correct initial value. For example, it is recommended to set up the database with the right values if you want a simple initial value for a null field. Set an actual non-null value when a record is created.
 
 ## Other Attributes
 

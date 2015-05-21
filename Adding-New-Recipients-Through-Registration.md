@@ -13,7 +13,7 @@ All these scenarios cannot use the regular personalization schema.
 
 For these cases we have the Anonymous page controller. To set it up on a page use the same steps used with a personalized page, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Page-Personalization#setup), but with two differences:
 
-1. For `ng-controller` the value should be `XMPAnonymusPage` (yes yes, i know it's a mistake. Good thing we are better at programming than we are at spelling).
+1. For `ng-controller` the value should be `XMPAnonymousPage`.
 2. No need to access the page with a `rid` parameter at the URL...as there's no **r**, meaning - a recipient.
 
 As an example you can review the registration sample [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html).
@@ -29,7 +29,7 @@ Using the library HTML tags and attributes only you can perform such a transitio
 A common paradigm for using anonymous pages for which there is support in the XMPL HTML tags and attributes is a registration page. As part of your site you can create a page that has a registration form. A page visitor can fill this form and in this way be added to your customers database. You can later complete the experience with redirecting to a personalized page, or transition in the page itself. We will look into both methods.
 
 We will start with defining such a form.
-Well, assuming that we have the `XMPAnonymusPage` controller value set up, it's quite simple. Consider the following example of such a form:    
+Well, assuming that we have the `XMPAnonymousPage` controller value set up, it's quite simple. Consider the following example of such a form:    
 
 ````html
 <form xmp-register xmp-success-url="index.html">
@@ -51,7 +51,7 @@ All attributes from the update form follow here are well: the method of defining
 
 Similarly, `xmp-write-ador` tags are used on input fields to associate ADORs with the values that the user places. Note that in this case however, there is no initial value to retrieve as there is no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
 
-Due to the nature of the `XMPAnonymusPage` controller, once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. the recipient ID is even stored in a cookie. 
+Due to the nature of the `XMPAnonymousPage` controller, once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. the recipient ID is even stored in a cookie. 
 This means that if you now redirect to a personalized page (in the [example](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html#L23), to `index.html`), the redirected page will have the recipient ID data and will be able to become personalized.
 
 We can also use this fact to stay in the same page and continue as personalized. Continue to the following section to learn more about this.

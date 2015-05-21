@@ -47,14 +47,14 @@ Well, assuming that we have the `XMPAnonymusPage` controller value set up, it's 
 
 If you look into updating recipient data in [[Updating Recipient Data]], you will see a striking resemblance to the update form. The only difference is that instead of using `xmp-register` we used `xmp-update` (and there is the matter of the different page controller).
 
-All attributes from there follow here are well: the method of defining a redirect URL for success, multiple buttons for defining different targets, and usage of hidden fields. If you are not familiar with them, refer to [[Updating Recipient Data]].
+All attributes from the update form follow here are well: the method of defining a redirect URL for success, multiple buttons for defining different targets, and the usage of hidden fields. If you are not familiar with them, refer to [[Updating Recipient Data]].
 
-We'll just note here that similarly, `xmp-write-ador` tags are used on input fields to associate ADORs to the values that the user places. Note that in this case however, there's no initial value retrieve as there's no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
+Similarly, `xmp-write-ador` tags are used on input fields to associate ADORs with the values that the user places. Note that in this case however, there is no initial value to retrieve as there is no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
 
-Due to the nature of the `XMPAnonymusPage` controller, then once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. the recipient ID is even stored in a cookie. 
-This means that if you now redirect to a personalized page (in the [example](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html#L23), to `index.html`) the redirected page will have the recipient ID data and will be able to become personalized.
+Due to the nature of the `XMPAnonymusPage` controller, once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. the recipient ID is even stored in a cookie. 
+This means that if you now redirect to a personalized page (in the [example](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html#L23), to `index.html`), the redirected page will have the recipient ID data and will be able to become personalized.
 
-We can also use this fact to stay in the same page and continue as personalized. Just skip over the following header to learn more about this.
+We can also use this fact to stay in the same page and continue as personalized. Continue to the following section to learn more about this.
 
 # Transitioning an Anonymous page to Personalized page
 

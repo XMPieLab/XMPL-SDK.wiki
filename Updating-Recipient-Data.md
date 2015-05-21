@@ -47,7 +47,7 @@ If you want the field to be initially empty, use an ADOR that has only a write e
 
 Finally, to submit the form use a plain submit button. There is no need to provide any special attribute to the submit button for it to submit the form when clicked. 
 
-Note for AngularJS programmers. Behind the scenes `xmp-write-ador` gets translated to a simple `ng-model`. Apart from what is written later in **"Hidden fields and initial values"**, the behavior of `xmp-write-ador` and `ng-model` is the same. Make sure to use `xmp-write-ador` though, so that it gets collected by the form to be saved to the server (`ng-model`s are being ignored).
+Note for AngularJS programmers. Behind the scenes `xmp-write-ador` gets translated to a simple `ng-model`. Apart from what is written in the **"Hidden Fields and Initial Values"** section below, the behavior of `xmp-write-ador` and `ng-model` is identical. Make sure to use `xmp-write-ador` though, so that it gets collected by the form to be saved to the server (`ng-model`s are being ignored).
 
 ## Hidden Fields and Initial Values
 

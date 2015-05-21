@@ -123,4 +123,4 @@ When providing redirect instructions, you DO NOT have to place the `rid` paramet
 
 
 # Next
-Now after learning how to update the data on existing recipients you may want to learn how to create registration forms to add new recipients. Go to [[Adding New Recipients Through Registration]] to learn more.
+After learning how to update the data of existing recipients you may want to learn how to create registration forms to add new recipients. Go to [[Adding New Recipients Through Registration]] to learn more.

@@ -91,20 +91,20 @@ This can be done with any of the `xmp-update` form attributes. You can provide d
 
 # Automatically Updating Values
 
-Another method of updating recipient values is to automatically set some values upon page load. This is normally used to track page visits, or ensure users went through a certain step in a wizard.
+Another method of updating recipient values is to automatically set some values upon page load. This is normally used to track page visits, or to ensure users went through a certain step in a wizard.
 
-To do this place an `xmp-update-on-page-load` tag. For example:
+To do so, place an `xmp-update-on-page-load` tag. For example:
 
 ````html
 <xmp-update-on-page-load xmp-ador="xmp.r['Visited']" 
                          xmp-value="1"/>
 ````
 
-The above code will make sure that the ADOR `Visited` is set to `1` when the page loads.
+The above code ensures that the ADOR `Visited` is set to `1` when the page loads.
 
-`xmp-ador` attribute is used for providing the attribute reference, and `xmp-value` provides the value.
+The `xmp-ador` attribute is used to provide the attribute reference, and `xmp-value` provides the value.
 
-Note that for a personalizaed page, `xmp-update-on-page-load` is considered after the data is loaded. This allows you to use expressions. For example, to convert the indication to a counter, do the following:
+Note that for a personalizaed page, `xmp-update-on-page-load` is considered after the data is loaded. This allows you to use expressions. For example, to convert the indication to a counter do the following:
 
 ````html
 <xmp-update-on-page-load xmp-ador="xmp.r['Visited']" 
@@ -117,9 +117,9 @@ This should increment `Visited` on every load (make sure to preset it to 0 in th
 
 Normally you would want to get to updating a recipient input not as a first page. You will also want to redirect to another page after submitting a form.
 
-Note that when providing redirect instructions you DO NOT have to place the `rid` parameter in the URL as you did in the initial landing page. XMPL passes the recipient ID through cookies, so at least for the same session redirects will have the recipient ID available for them. Therefore, there is no need for `update.html?rid=XXXX` if coming from `index.html?rid=XXXX`.
+When providing redirect instructions, you DO NOT have to place the `rid` parameter in the URL as you did in the initial landing page. XMPL passes the recipient ID through cookies, so at least for the same session redirects will have the recipient ID available for them. Therefore, there is no need for `update.html?rid=XXXX` if it comes from `index.html?rid=XXXX`.
 
-**important!** for this to work you must set up the page and run it through an http server. Use the instructions in [Getting Started](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#5-install-the-http-server-for-navigation-between-pages) to achieve this.
+**important!** For this to work you must set up the page and run it through an http server. Use the instructions in [Getting Started](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#5-install-the-http-server-for-navigation-between-pages) to achieve this.
 
 
 # Next

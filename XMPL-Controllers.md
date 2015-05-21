@@ -1,4 +1,4 @@
-Web pages that contain XMPL tags always use the `ng-controller` attribute at the top most element. The value may be `XMPPersonalizedPage` for a page that is intended to start off as a personalized page, or `XMPAnonymusPage` for anonymous (!) pages, normally user registration forms, that are initially non-personalized but may become personalized afterwards.
+Web pages that contain XMPL tags always use the `ng-controller` attribute at the top most element. The value may be `XMPPersonalizedPage` for a page that is intended to start off as a personalized page, or `XMPAnonymousPage` for anonymous (!) pages, normally user registration forms, that are initially non-personalized but may become personalized afterwards.
 
 With either of the values the page behavior becomes controlled by a controller (a plain AngularJS controller) of either of the types. For example, on page load The `XMPPersonalizedPage` controller scans the page HTML tags for XMPie ADOR references and retrieves the recipient data for these ADORs. The recipient identity is determined through the browser URL, which should have the recipient ID as a parameter. It defines activities such as Updating recipient data, events tracking and adding referred recipients, that the HTML tags and attributes (in AngularJS - directives) referred to. For example, the `update` form submit behavior calls the controller method for performing the actual recipient update. The controllers also hold the recipient data as well as the referred recipient data. When you are using `xmp.r` or `xmp.referredRecipient` in ADOR references you are actually using that data structure. Sharing the data at the controller, instead of at each individual directive, allow for a single retrieve to be performed. 
 
@@ -19,7 +19,7 @@ The full list of members of `xmp` is:
 
 1. `r` - recipient object. The member names are ADOR names, and they contain values (either for update or that were read, or that will be inserted for a new recipient)
 2. `referredRecipient` - referred recipient object. similar to `r`, but for a referred recipient. Normally used either in refer forms, or in elements that are shown post submit to acknowledge the reference.
-3. `recipientID` - recipient ID. In `XMPPersonalizedPage` it is initialized with the recipient ID realized from the URL, after the initial ADORs get succeeded. In `XMPAnonymusPage` it is initialized after a successful add of a recipient.
+3. `recipientID` - recipient ID. In `XMPPersonalizedPage` it is initialized with the recipient ID realized from the URL, after the initial ADORs get succeeded. In `XMPAnonymousPage` it is initialized after a successful add of a recipient.
 4. `referredRecipientID` - referred recipient ID. in a page that uses the refer form, it will be populated with a referred recipient ID after submit is carried out. If the page is redirected from a page with a refer form, it will be a member through a value that got passed with a cookie.
 5. `ready` - a boolean flag that is set to false initially and is set to true after the recipient data and referred recipient data are retrieved, where relevant (in anonymous page there's no recipient data retrieve, and if no referred recipient data is used, no referred recipient data is retrieved). Use it to determine if data is available or not. (note that data that is provided as an async job, like uImage ADOR values, may still not be available at this point).
 6. `recipientReady` and `recipientFailed` - general status flags for determining whether the query to get the recipient data was finished, and whether it failed.
@@ -77,9 +77,9 @@ In this example the `XMPPersonalizedPage` uses only the `MainImage` ADOR. The ex
 
 # Using controllers with `ngView`
 
-The XMPL controllers `XMPPersonalizedPage` and `XMPAnonymusPage` can be used ONLY with `ng-controller` declaration. They cannot be used in conjunction with AngularJS ngView controllers. This is because both require the ability to access the HTML element, in order to scan ADOR references, and an ngView does not have an element (it may be more than one...in any case there is not element reference available).
+The XMPL controllers `XMPPersonalizedPage` and `XMPAnonymousPage` can be used ONLY with `ng-controller` declaration. They cannot be used in conjunction with AngularJS ngView controllers. This is because both require the ability to access the HTML element, in order to scan ADOR references, and an ngView does not have an element (it may be more than one...in any case there is not element reference available).
 
-In this case use `XMPPersonalizedView` and `XMPAnonymusView` as controller names with matching functionality. These controllers are almost identical to the respective `ng-controller` controllers, only that they are especially adapted for `ng-view` usage where they scan the `ngView` area.
+In this case use `XMPPersonalizedView` and `XMPAnonymousView` as controller names with matching functionality. These controllers are almost identical to the respective `ng-controller` controllers, only that they are especially adapted for `ng-view` usage where they scan the `ngView` area.
 
 You can see a usage example in the sample site with  [spa.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/spa.html) and [spa.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/spa.js).
 
@@ -92,7 +92,7 @@ In [spa.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sp
       templateUrl:'editSPA.html'
     })
     .when('/register/', {
-      controller:'XMPAnonymusView',
+      controller:'XMPAnonymousView',
       templateUrl:'registerSPA.html'
     })
     .when('/:recipientID', {
@@ -104,4 +104,4 @@ In [spa.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sp
     });
 ````
 
-The default and edit pages use the `XMPPersonalizedView` and the registration page uses `XMPAnonymusView` - much like their respective sample pages that use plan `ng-controllers`.
+The default and edit pages use the `XMPPersonalizedView` and the registration page uses `XMPAnonymousView` - much like their respective sample pages that use plan `ng-controllers`.

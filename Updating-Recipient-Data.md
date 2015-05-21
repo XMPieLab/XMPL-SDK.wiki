@@ -115,7 +115,7 @@ This should increment `Visited` on every load (make sure to preset it to 0 in th
 
 # Recipient ID on Pages Redirect
 
-Normally you would want to get to updating a recipient input not as a first page. You will also want to redirect to another page after submitting a form.
+Normally you would want to update a recipient input not as a first page. You will also want to redirect to another page after submitting a form.
 
 When providing redirect instructions, you DO NOT have to place the `rid` parameter in the URL as you did in the initial landing page. XMPL passes the recipient ID through cookies, so at least for the same session redirects will have the recipient ID available for them. Therefore, there is no need for `update.html?rid=XXXX` if it comes from `index.html?rid=XXXX`.
 

@@ -26,10 +26,10 @@ Using the library HTML tags and attributes only you can perform such a transitio
 
 # Registration Form
 
-A common paradigm of using anonymous pages, for which there's support in the XMPL HTML tags and attributes, is a registration page. As part of your site you can create a page that has a registration form. A page visitor can fill this form and in this way get added to your customers DB. You can later complete the experience with redirecting to a personalized page, or transition in the page itself. We'll look into both methods.
+A common paradigm for using anonymous pages for which there is support in the XMPL HTML tags and attributes is a registration page. As part of your site you can create a page that has a registration form. A page visitor can fill this form and in this way be added to your customers database. You can later complete the experience with redirecting to a personalized page, or transition in the page itself. We will look into both methods.
 
-But first, how to define such a form.
-Well, assuming that we got the `XMPAnonymusPage` controller value setup, it's quite simple. Consider the following example of such a form:    
+We will start with defining such a form.
+Well, assuming that we have the `XMPAnonymusPage` controller value set up, it's quite simple. Consider the following example of such a form:    
 
 ````html
 <form xmp-register xmp-success-url="index.html">
@@ -45,9 +45,9 @@ Well, assuming that we got the `XMPAnonymusPage` controller value setup, it's qu
 </form>	 
 ````
 
-If you looked into updating recipients data in [[Updating Recipient Data]] you'll note a striking resemblance to the form defined for update. The only difference is that instead of using `xmp-register` we used `xmp-update` (and there's the matter of the different page controller).
+If you look into updating recipient data in [[Updating Recipient Data]], you will see a striking resemblance to the update form. The only difference is that instead of using `xmp-register` we used `xmp-update` (and there is the matter of the different page controller).
 
-All attributes from there follow here are well - the method of defining a redirect url for success, multiple buttons for defining different targets, usage of hidden fields. If you are not familiar with them, go read [[Updating Recipient Data]].
+All attributes from there follow here are well: the method of defining a redirect URL for success, multiple buttons for defining different targets, and usage of hidden fields. If you are not familiar with them, refer to [[Updating Recipient Data]].
 
 We'll just note here that similarly, `xmp-write-ador` tags are used on input fields to associate ADORs to the values that the user places. Note that in this case however, there's no initial value retrieve as there's no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
 

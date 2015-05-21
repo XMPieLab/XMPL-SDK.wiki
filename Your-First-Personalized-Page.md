@@ -52,7 +52,7 @@ The topmost div element contains the attribute `ng-controller` with `XMPPersonal
 The definition of `ng-controller` is mandatory for using the library. The library defines 2 possible values:
 
 - `XMPPersonalizedPage` - for personalized webpages where the personalization content is set up by the URL, which contains the recipient ID.
-- `XMPAnonymusPage` - for pages that may not contain personalization initially, but may at a later stage. An example to this is a registration page, where the webpage viewer is not initially a recipient, but only becomes one once the registration form is submitted.
+- `XMPAnonymousPage` - for pages that may not contain personalization initially, but may at a later stage. An example to this is a registration page, where the webpage viewer is not initially a recipient, but only becomes one once the registration form is submitted.
 
 In this example we are using `XMPPersoanlizedPage`, and in accordance the URL for accessing the webpage would be  `index.html?rid=XXXXX`, where XXXXX stands for a recipient ID, e.g. `index.html?rid=Jane.Jones`
 

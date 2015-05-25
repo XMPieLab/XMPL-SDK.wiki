@@ -121,4 +121,4 @@ To see the end result of using both forms, refer to [registerAndUpdate.html](htt
 
 # Next
 
-There is another paradigm for adding recipients that is supported by XMPL HTML tags and attributes. It is carried out by one recipient referring another. We will look into it in [[Refer a Friend]].
+There is another paradigm for adding recipients that is supported by XMPL HTML tags and attributes. It is carried out by a recipient referring a friend. We will look into it in [[Refer a Friend]].

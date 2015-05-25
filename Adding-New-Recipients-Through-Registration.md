@@ -51,14 +51,14 @@ All attributes from the update form follow here are well: the method of defining
 
 Similarly, `xmp-write-ador` tags are used on input fields to associate ADORs with the values that the user places. In this case however, there is no initial value to retrieve as there is no recipient. Instead, once the form is submitted, the values and ADORs are collected and a request to add a new recipient based on these values is sent to the server. 
 
-Due to the nature of the `XMPAnonymousPage` controller, once you add a recipient through the form submit, the data of the recipient is retrieved as well as its newly created recipient ID. The recipient ID is even stored in a cookie. 
+Due to the nature of the `XMPAnonymousPage` controller, once you add a recipient through the form's submit option, the data of the recipient is retrieved as well as its newly created recipient ID. The recipient ID is stored in a cookie. 
 This means that if you now redirect to a personalized page (in the [example](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/register.html#L23), to `index.html`), the redirected page will have the recipient ID data and will be able to become personalized.
 
-We can also use this fact to stay in the same page and continue as personalized. Continue to the following section to learn more about this.
+We can also use the above to stay in the same page and continue as a personalized page. Refer to the following section to learn more about this.
 
-# Transitioning an Anonymous page to Personalized page
+# Transitioning an Anonymous page to a Personalized page
 
-Say that you don't want to redirect the page to another URL. You prefer to transition the page to become personalized once the registration form is submitted. It is possible to so as once a form is submitted all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
+Let's assume that you don't want to redirect the page to another URL. You prefer to transition the page to become personalized once the registration form is submitted. It is possible to so as once a form is submitted all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
 
 In [registerAndUpdate.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/registerAndUpdate.html) there is an example of such a page. It has a registration form, and once the registration form is complete, the page shows the new recipient data and allows the person to update it with an update form.
 

@@ -46,7 +46,7 @@ To download the file do the following:
 2. Select the "Website" tab in the "Library" window.
 3. Click the arrow next to the "Configuration file" to download it.
 ![Download configuration](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/downloadConfiguration.png)
-4. Save the file to your website root folder as "xmpcfg.js"
+4. Save the file as "xmpcfg.js". You will later copy it to your website root folder.
 
 The XMPL library will use the configuration information in this file to connect the webpage to the project data, for fetching and updating variable data.
 

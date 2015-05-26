@@ -53,25 +53,25 @@ Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%
 ></button>
 ````
 
-When the user clicks this button a dialog appears and asks to share. The behind the scenes XMPL tag uses the Facebook feed dialog method. There's a good page in Facebook explaining this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
+When the user clicks this button a dialog appears asking to share. The behind the scenes XMPL tags use the Facebook feed dialog method. Facebook provides a thorough explanation of this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
 
 Let's look into the button attributes:
 
-1. `xmp-facebook-share` - the basic attribute making this a facebook feed post button
-2. `xmp-appID` - the posting application ID. This will be an ID issued by facebook for the posting entity application. We will go through creating one later.
-3. `xmp-caption` - title to appear below the link (defined with `xmp-target-link`). should describe the link. This tag is optional an will be filled with the URL link if not provided
-4. `xmp-name` - name of link attachment. top title of the message
-5. `xmp-description` - detailed description of the link posted. Optional. If not provided will use scraping from the linked web page.
-6. `xmp-target-link` - URL to share. This is the web page that is shared. This should be an absolute URL, which the users from facebook can get to.
-7. `xmp-thumbnail` - Image to place in the message (absolute URL). Optional. If none exist will use scraping to find images to post.
+1. `xmp-facebook-share` - the basic attribute making this a Facebook feed post button.
+2. `xmp-appID` - the posting application ID. This will be an ID issued by Facebook for the posting entity application. We will go through creating one later.
+3. `xmp-caption` - the title to appear below the link (defined with `xmp-target-link`). It should describe the link. This tag is optional and if not provided will be filled with the URL link.
+4. `xmp-name` - the name of link attachment. It is the top title of the message.
+5. `xmp-description` - detailed description of the link posted. Optional. If it is not provided, we will use scraping from the linked webpage.
+6. `xmp-target-link` - the URL to be shared. This is the webpage that is shared. This should be an absolute URL, which the Facebook users can reach.
+7. `xmp-thumbnail` - the image to place in the message (absolute URL). Optional. If none exists we will use scraping to find images to post.
 
 All fields can use personalization values, with literal ADOR references to create a personalized message.
 
-You can also use an element version of this tag, where xmp-facebook-share appears as an element. See example [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L88).
+You can also use an element version of this tag, where xmp-facebook-share appears as an element. See the example [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L88).
 
-Note that as oppose to twitter share, then due to the part that identifies the posting party (the facebook app id), the button will function correctly only if the page is launched from the domain registered to the app id.
+Note that as opposed to Twitter share, due to the part that identifies the posting party (the Facebook App ID), the button will function correctly only if the page is launched from the domain registered to the App ID.
 
-Registering an app ID on facebook is a common facebook API practice. Here is the {official guide](https://developers.facebook.com/docs/apps/register). In the next entry we will provide a minimum guide to what you have to do for the XMPL button to work.
+Registering an App ID on Facebook is a common Facebook API practice. Here is the {official guide](https://developers.facebook.com/docs/apps/register). In the next entry we will provide a quick guide to what you have to do for the XMPL button to work.
 
 # Registering a Facebook APP ID for XMPL
 

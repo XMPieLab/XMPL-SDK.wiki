@@ -1,4 +1,4 @@
-You can add buttons to your webpage to share information on the recipient's Facebook feed, or on their Twitter account. The user will click the button, then will usually be asked to log in to the respective account (Facebook or Twitter), and then a message will be posted in their name.   
+You can add buttons to your webpage to share information on the recipient's Facebook feed, or on their Twitter account. The user will click the button, then will usually be asked to log on to the respective account (Facebook or Twitter), and then a message will be posted in their name.   
 
 You can do this either directly with the Facebook or Twitter JavaScript infrastructures, or rely on XMPL tags build for this purpose. 
 
@@ -7,7 +7,7 @@ The basic [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sa
 
 # Sharing through Twitter
 
-Sharing through Twitter is very simple. You can set the message and ask to refer to a URL. Normally the URL will lead someone to the company site or campaign. You can *defo* personalize the message based on the recipient data.
+Sharing through Twitter is very simple. You can set the message and ask to refer to a URL. Usually the URL will lead to the company site or campaign. You can *defo* personalize the message based on the recipient data.
 
 Consider the following example from [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L99):
 
@@ -38,7 +38,7 @@ The result is identical.
 
 # Posting on Facebook Feed
 
-XMPL provides a tag for the recipient to post a preset message on their Facebook feed. It is *almost* as simple as creating a Twitter share, other than Facebook requiring the posting 3rd party (namely, our website) to identify itself. This requires registration at Facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
+XMPL provides a tag for the recipient to post a preset message on their Facebook feed. It is *almost* as simple as creating a Twitter share, other than Facebook requiring the posting 3rd party (namely, our website) to identify itself. This requires Facebook registration *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
 
 Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L76):
 
@@ -59,12 +59,12 @@ When the user clicks this button a dialog appears asking to share. The behind th
 Let's look into the button attributes:
 
 1. `xmp-facebook-share` - the basic attribute making this a Facebook feed post button.
-2. `xmp-appID` - the posting application ID. This will be an ID issued by Facebook for the posting entity application. We will go through creating one later.
+2. `xmp-appID` - the posting application ID. This will be an ID issued by Facebook for the posting entity application. We will create one later.
 3. `xmp-caption` - the title to appear below the link (defined with `xmp-target-link`). It should describe the link. This tag is optional and if not provided will be filled with the URL link.
-4. `xmp-name` - the name of link attachment. It is the top title of the message.
-5. `xmp-description` - detailed description of the link posted. Optional. If it is not provided, we will use scraping from the linked webpage.
+4. `xmp-name` - the name of the link attachment. It is the top title of the message.
+5. `xmp-description` - detailed description of the posted link. It is optional. If it is not provided, we will use scraping from the linked webpage.
 6. `xmp-target-link` - the URL to be shared. This is the webpage that is shared. This should be an absolute URL, which the Facebook users can reach.
-7. `xmp-thumbnail` - the image to place in the message (absolute URL). Optional. If none exists we will use scraping to find images to post.
+7. `xmp-thumbnail` - the image to place in the message (absolute URL). It is optional. If none exists, we will use scraping to find images to post.
 
 All fields can use personalization values, with literal ADOR references to create a personalized message.
 
@@ -72,7 +72,8 @@ You can also use an element version of this tag, where xmp-facebook-share appear
 
 Note that as opposed to Twitter share, due to the part that identifies the posting party (the Facebook App ID), the button will function correctly only if the page is launched from the domain registered to the App ID.
 
-Registering an App ID on Facebook is a common Facebook API practice. Here is the {official guide](https://developers.facebook.com/docs/apps/register). In the next entry we will provide a quick guide to what you have to do for the XMPL button to work.
+Registering an App ID on Facebook is a common Facebook API practice. Here is the {official guide](https://developers.facebook.com/docs/apps/register). 
+In the next entry we will provide a quick guide to what you have to do for the XMPL button to work.
 
 # Registering a Facebook APP ID for XMPL
 

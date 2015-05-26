@@ -56,7 +56,7 @@ This means that if you now redirect to a personalized page (in the [example](htt
 
 We can also use the above to stay in the same page and continue as a personalized page. Refer to the following section to learn more about this.
 
-# Transitioning an Anonymous page to a Personalized Page
+# Transitioning an Anonymous Page to a Personalized Page
 
 Let's assume that you don't want to redirect the page to another URL. You prefer to transition the page to become personalized once the registration form is submitted. It is possible to do so since once a form is submitted, all ADORs used in the page (even if currently hidden) are retrieved for the newly created recipient, as well as its fresh recipient ID.
 

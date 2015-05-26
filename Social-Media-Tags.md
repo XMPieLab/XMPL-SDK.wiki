@@ -1,6 +1,6 @@
-You can add buttons to your webpage to share information on the recipient's Facebook feed, or on their Twitter account. The user will click the button, then will usually be asked to log on to the respective account (Facebook or Twitter), and then a message will be posted in their name.   
+You can add buttons to your webpage to share information on the recipient's Facebook feed, or on their Twitter account. The user will click the button, will then be usually asked to log on to the respective account (Facebook or Twitter), and then a message will be posted in the user's name.   
 
-You can do this either directly with the Facebook or Twitter JavaScript infrastructures, or rely on XMPL tags build for this purpose. 
+You can do this either directly with the Facebook or Twitter JavaScript infrastructures, or rely on XMPL tags. 
 
 The following entry provides details about these tags.
 The basic [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L67) contains examples for using the share tags.

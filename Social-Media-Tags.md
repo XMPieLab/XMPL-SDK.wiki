@@ -53,7 +53,7 @@ Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%
 ></button>
 ````
 
-When the user clicks this button a dialog will come up and ask to share. The behind the scenes XMPL tag uses the Facebook feed dialog method. There's a good page in Facebook explaining this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
+When the user clicks this button a dialog appears and asks to share. The behind the scenes XMPL tag uses the Facebook feed dialog method. There's a good page in Facebook explaining this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
 
 Let's look into the button attributes:
 

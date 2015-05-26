@@ -37,7 +37,7 @@ The result is identical.
 
 # Posting on Facebook Feed
 
-XMPL provide a tag for the recipient to post a preset message on their facebook feed. It is *almost* as simple as creating a twitter share, other than facebook requiring the posting 3rd party (namely - our website) to identify itself. This requires registration at facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
+XMPL provides a tag for the recipient to post a preset message on their Facebook feed. It is *almost* as simple as creating a twitter share, other than facebook requiring the posting 3rd party (namely - our website) to identify itself. This requires registration at facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
 
 Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L76):
 

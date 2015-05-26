@@ -21,7 +21,7 @@ The anchor element has three attributes forming the Twitter sharing functionalit
 
 1. `xmp-twitter-share` - the basic attribute making this element a Twitter sharing element.
 2. `xmp-url` - the URL to put in the message for reference. It will appear as a link in the tweet.
-3. `xmp-shared-text` - the shared tweet message. Note how personalized data is used, with the regular ADOR literal references.
+3. `xmp-shared-text` - the shared tweet message. Notice how personalized data is used, with the regular ADOR literal references.
 
 You can also use `xmp-twitter-share` as an element, instead of an attribute:
 
@@ -37,7 +37,7 @@ The result is identical.
 
 # Posting on Facebook Feed
 
-XMPL provides a tag for the recipient to post a preset message on their Facebook feed. It is *almost* as simple as creating a twitter share, other than facebook requiring the posting 3rd party (namely - our website) to identify itself. This requires registration at facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
+XMPL provides a tag for the recipient to post a preset message on their Facebook feed. It is *almost* as simple as creating a Twitter share, other than Facebook requiring the posting 3rd party (namely, our website) to identify itself. This requires registration at Facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
 
 Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L76):
 
@@ -53,7 +53,7 @@ Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%
 ></button>
 ````
 
-When the user presses this button a dialog will come up and ask to share. The behind the scenes XMPL tag uses the facebook feed dialog method. There's a good page in facebook explainin about this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
+When the user clicks this button a dialog will come up and ask to share. The behind the scenes XMPL tag uses the Facebook feed dialog method. There's a good page in Facebook explaining this [here](https://developers.facebook.com/docs/sharing/reference/feed-dialog/v2.3).
 
 Let's look into the button attributes:
 

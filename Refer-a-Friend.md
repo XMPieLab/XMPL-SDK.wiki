@@ -1,10 +1,10 @@
 XMPL provides the ability to extend your recipient base by creating pages that allow an existing recipient to recommend the company, site or product to a friend.
      
-You do this by creating a "refer" form in a webpage. The refer form functionality is similar to the update and registration forms, however instead of current recipient's fields the target referred recipient fields are edited, and once the form is submitted a referred recipient is added. Once submit occurred and the referred recipient is added to the database the page may redirect to another page, possibly thanking the recipient for recommending the site to the referred person, or stay in the same page, for transitioning to a thank you text and/or recommending the site to another person.      
+You do this by creating a "refer" form in a webpage. The refer form functionality is similar to the update and registration forms, however instead of the current recipient's fields the target referred recipient fields are edited, and once the form is submitted the referred recipient is added. Once the form is submitted and the referred recipient is added to the database, the page may redirect to another page, possibly thanking the recipient for recommending the site to the referred person, or stay in the same page, for transitioning to a thank you text and/or recommending the site to another person.      
 
 XMPL isolates the recipient data from the referred recipient data, so you can use both in the same page. Using the fields of the referred recipient, for both the initial addition stage, and the later thank-you-for-reference stage is *very* similar to using the regular recipient fields, including the ability to use all types of ADORs.
 
-The following section discusses the creation of "refer" forms and what you can do with them.    
+The following section discusses the creation of "refer" forms and what can be done with them.    
 To see an example of a refer form, refer to the SDK [**"refer.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/refer.html).
 
 # Set Up a Refer Form
@@ -38,9 +38,9 @@ The following is an example of a simple refer form:
 
 The form tag contains the following attributes:    
 1. `xmp-refer` - marks this form as a refer form. When submitted, the values in the form together with their respective ADOR references are collected and a new referred recipient is created.
-2. `xmp-success-url` - similarly to other forms, the `xmp-success-url` attribute can be used to define a redirection URL once the form is submitted. The attribute is optional.
+2. `xmp-success-url` - similarly to other forms, the `xmp-success-url` attribute can be used to define a redirection URL once the form is submitted. This attribute is optional.
 
-All other attributes that are common for XMPL forms are available. You can find explanations about them in the [Update Recipient Data entry](https://github.com/XMPieLab/XMPL-SDK/wiki/Updating-Recipient-Data#other-attributes)
+All other attributes that are common for XMPL forms are available. You can find explanations about them in the the following sections: [Update Recipient Data entry](https://github.com/XMPieLab/XMPL-SDK/wiki/Updating-Recipient-Data#other-attributes)
 
 Similarly to other forms, the association between ADORs and form fields is carried out using `xmp-write-ador`, however there is a critical difference. Note that the reference to a referred recipient uses `xmp.referredRecipient[XXXXX]` instead of `xmp.r[XXXXX]`. This is because we want to affect the *referred recipient* data, and not the *viewing recipient* data. This isolation allows us to use both entities in the same page, as we will see later in defining reference thank you pages.    
 Other than this, ADOR usage is the same. The name of the ADOR should be provided, and it should refer to a write ADOR in the plan.

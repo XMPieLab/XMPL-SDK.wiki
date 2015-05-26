@@ -40,24 +40,24 @@ The form tag contains the following attributes:
 1. `xmp-refer` - marks this form as a refer form. When submitted, the values in the form together with their respective ADOR references are collected and a new referred recipient is created.
 2. `xmp-success-url` - similarly to other forms, the `xmp-success-url` attribute can be used to define a redirection URL once the form is submitted. This attribute is optional.
 
-All other attributes that are common for XMPL forms are available. You can find explanations about them in the the following sections: [Update Recipient Data entry](https://github.com/XMPieLab/XMPL-SDK/wiki/Updating-Recipient-Data#other-attributes)
+All other attributes that are common for XMPL forms are available here. You can find explanations about them in the the following page: [Update Recipient Data entry](https://github.com/XMPieLab/XMPL-SDK/wiki/Updating-Recipient-Data#other-attributes)
 
-Similarly to other forms, the association between ADORs and form fields is carried out using `xmp-write-ador`, however there is a critical difference. Note that the reference to a referred recipient uses `xmp.referredRecipient[XXXXX]` instead of `xmp.r[XXXXX]`. This is because we want to affect the *referred recipient* data, and not the *viewing recipient* data. This isolation allows us to use both entities in the same page, as we will see later in defining reference thank you pages.    
+Similarly to other forms, the association between ADORs and form fields is carried out using `xmp-write-ador`, however there is a critical difference. The reference to a referred recipient uses `xmp.referredRecipient[XXXXX]` instead of `xmp.r[XXXXX]`. This is because we want to affect the *referred recipient* data, and not the *viewing recipient* data. This isolation allows us to use both entities in the same page, as we will see later when defining reference thank you pages.    
 Other than this, ADOR usage is the same. The name of the ADOR should be provided, and it should refer to a write ADOR in the plan.
 
 # Post Submit Behavior
 
-Once submitted, using a plain submit button, the XMPL infrastructure sends a recipient addition request to the XMPL server. It is very similar to how registration works, however data that is retrieved from the registration addition request about the referred recipient, is saved in `xmp.referredRecipient`. In addition, the referred recipient ID is saved in `xmp.referredRecipientID` (as opposed to the recipient ID which is stored in `xmp.recipientID`).
+Once the form is submitted, using a plain submit button, the XMPL infrastructure sends a recipient addition request to the XMPL server. It is very similar to how registration works, however data that is retrieved from the registration addition request about the referred recipient is saved in `xmp.referredRecipient`. In addition, the referred recipient ID is saved in `xmp.referredRecipientID` (as opposed to the recipient ID which is stored in `xmp.recipientID`).
 
 At this point you can either choose to stay in the same page, transitioning to a "thank you" phase and/or allow to refer another recipient, or just navigate to another personalized or non-personalized page.
 
 # Redirecting to a Thank You Page
 
-Note that when navigating to another page after submitting the form, the referred recipient ID is saved in a cookie and transferred to the next page. This means that if the next page contains any references to the referred recipient ADORs, they will be loaded with data once the page loads, in a similar manner to how the recipient data is loaded in a personalized page.
+When navigating to another page after submitting the form, the referred recipient ID is saved in a cookie and transferred to the next page. This means that if the next page contains any references to the referred recipient ADORs, they will be loaded with data once the page loads, in a similar manner to how the recipient data is loaded in a personalized page.
 
 This allows you to create a thank you page. You can see an example in [referThankYou.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/referThankYou.html).
 
-The following is an extract from this page. Important! this page is redirected from the [refer.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/refer.html) page and does not contain any form whatsoever:
+The following is an extract from this page. It is important to note that this page is redirected from the [refer.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/refer.html) page and does not contain any form whatsoever:
 
 ````html
 <div class="section-title">
@@ -73,7 +73,7 @@ This works because when the XMPL (specifically, the `XMPPersonalizedPage` contro
 
 # Transitioning to "Thank You" in the Same Page
 
-You can choose to stay in the same page by not providing the `xmp-success-url`. If you want to transition the page to a stage that is aware of the referred recipient data post-submit use a similar method to the one used in registration post submit decsribed [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Adding-New-Recipients-Through-Registration#transitioning-an-anonymous-page-to-personalized-page).
+You can choose to stay in the same page by not providing the `xmp-success-url`. If you want to transition the page to a stage that is aware of the referred recipient data post-submit, use a similar method to the one used in registration post submit decsribed [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Adding-New-Recipients-Through-Registration#transitioning-an-Anonymous-Page-to-a-Personalized-page).
 
 Do do this condition the different areas using `ng-show` attribute, which parameter should be `xmp.referredRecipientID`. The referred recipient ID becomes available only after submit, and so can control the different areas visibility.
 

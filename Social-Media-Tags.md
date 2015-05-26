@@ -1,12 +1,12 @@
-You can add buttons to your web page to share information on the recipient facebook feed, or on their twitter account. The user will press the button, then normally will be asked to login to the respective account (facebook or twitter). Then a message will be posted in their name.   
-You can do this either directly with the facebook or twitter JavaScript infrastructures, or rely on XMPL tags build for this purpose. 
+You can add buttons to your webpage to share information on the recipient's Facebook feed, or on their Twitter account. The user will click the button, then will usually be asked to log in to the respective account (Facebook or Twitter), and then a message will be posted in their name.   
+You can do this either directly with the Facebook or Twitter JavaScript infrastructures, or rely on XMPL tags build for this purpose. 
 
 The following entry provides details about these tags.
-The basic [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L67) contains example for using the share tags.
+The basic [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L67) contains examples for using the share tags.
 
-# Sharing through twitter
+# Sharing through Twitter
 
-Sharing through twitter is very simple. You can to set the message and can ask to refer to a url. Normally that URL would lead someone to the company site or campaign. You can *defo* personalize the message based on the recipient data.
+Sharing through Twitter is very simple. You can set the message and ask to refer to a URL. Normally the URL will lead someone to the company site or campaign. You can *defo* personalize the message based on the recipient data.
 
 Consider the following example from [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L99):
 
@@ -17,13 +17,13 @@ Consider the following example from [**"index.html"**](https://github.com/XMPieL
    Tweet</a>
 ````
 
-The anchor element has three attributes forming the twitter sharing functionality.
+The anchor element has three attributes forming the Twitter sharing functionality:
 
-1. `xmp-twitter-share` - the basic attribute making this element a twitter sharing element
-2. `xmp-url` - the url to put in the message for reference. It will appear as link in the tweet.
+1. `xmp-twitter-share` - the basic attribute making this element a Twitter sharing element.
+2. `xmp-url` - the URL to put in the message for reference. It will appear as a link in the tweet.
 3. `xmp-shared-text` - the shared tweet message. Note how personalized data is used, with the regular ADOR literal references.
 
-You can also use `xmp-twitter-share` as an element, instead of an attribute, like this:
+You can also use `xmp-twitter-share` as an element, instead of an attribute:
 
 ````html
 <xmp-twitter-share 
@@ -32,10 +32,10 @@ You can also use `xmp-twitter-share` as an element, instead of an attribute, lik
 />
 ````
 
-The result is exactly the same.
+The result is identical.
 
 
-# Posting on facebook feed
+# Posting on Facebook Feed
 
 XMPL provide a tag for the recipient to post a preset message on their facebook feed. It is *almost* as simple as creating a twitter share, other than facebook requiring the posting 3rd party (namely - our website) to identify itself. This requires registration at facebook *and* launching the share from a particular registered domain. We'll discuss this later. First let's look at the HTML to add.
 

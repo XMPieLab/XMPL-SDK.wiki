@@ -75,7 +75,7 @@ Registering an App ID on Facebook is a common Facebook API practice. Here is the
 
 # Registering a Facebook APP ID for XMPL
 
-We will assume that you or the company for which you develop the site have a facebook account. When this is so, continue with the following steps:
+Let's assume that you or the company for which you develop the site have a Facebook account. When this is so, continue with the following steps:
 
 1. Go to the developer applications area - [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) - you may need to perform some registration if this is the first time that you develop anything based on facebook, go through it. When done, go back to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/)
 2. Press the "Add a New App" button.

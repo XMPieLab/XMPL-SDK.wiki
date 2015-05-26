@@ -74,21 +74,21 @@ Note that as opposed to Twitter share, due to the part that identifies the posti
 
 Registering an App ID on Facebook is a common Facebook API practice. Here is the official guide https://developers.facebook.com/docs/apps/register. 
 
-In the next entry we will provide a quick guide to what you have to do for the XMPL button to work.
+In the next entry we will provide a quick guide for making the XMPL button work.
 
 # Registering a Facebook APP ID for XMPL
 
 Let's assume that you or the company for which you develop the site have a Facebook account. You can continue with the following steps:
 
-1. Go to the developer applications area - [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) - you may need to registrter if this is the first time that you develop anything based on Facebook. When you are done, return to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/)
+1. Go to the developer applications area at [https://developers.facebook.com/apps/].(https://developers.facebook.com/apps/). You may need to register if this is the first time that you develop anything based on Facebook. When you are done, return to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/).
 2. Click the "Add a New App" button.
 3. A dialog box will open asking you to choose the type of application. We are looking at a website here, so select "Website"
 4. In the dialog box, enter a descriptive name for your new application. For example: *XMPie Xbliffer*. Then click "Create New Facebook App ID".
-6. Choose a category according to what best fits your website. Keep the "Is this a testing app of another app?" button on "no". Then click "Create App ID". After a few moments the application is ready. You can provide Facebook some information about your application in the opened webpage, and follow the quick start, or just click "Skip Quick Start" at the top to get to the application details page.
+6. Choose a category according to what best fits your website. Keep the "Is this a testing app of another app?" button to "no". Then click "Create App ID". After a few moments the application is ready. You can provide Facebook some information about your application in the opened webpage, and follow the quick start, or just click "Skip Quick Start" at the top to get to the application details page.
 
-One more thing you must do is register a domain to associate with the App ID. This should be the same domain from which you will launch the web.
+One more thing you must do is register a domain to associate with the App ID. This should be the same domain from which you will launch the website.
 
-To do this you start from the application webpage, which you either received to when you finished creating the new application, or by going to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) and selecting your application. Then go to "Settings" tab by clicking the "Settings" tab on the left side tab list.
+To do this start from the application webpage, which you either received when you finished creating the new application, or by going to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) and selecting your application. Then click the "Settings" tab on the left side tab list.
 
 The browser window should look like this:
 ![](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/facebookRegistration.png)
@@ -96,11 +96,11 @@ The browser window should look like this:
 To register the domain:
 
 1. Go to the "App Domains" field.
-2. Type in it the domain from which you will launch the website that has the sharing button. Note that you need to write only the DOMAIN part of the URL, and not all of it. 
-3. If you want you can add more domains for your applications. You may use multiple websites and domains with the same application ID.
+2. In it type the domain from which you will launch the website that has the sharing button. Note that you need to write only the DOMAIN part of the URL, and not all of it. 
+3. It is possible to add more domains to your applications. You may use multiple websites and domains with the same application ID.
 4. When you are done, click "Save Changes".
 
 
 # Next
 
-It is now time to gather information about what the users are doing in the website, which pages are viewed, for how long, what buttons are clicked, and what links followed. For detailed information go to [[Web Analytics]].
+It is now time to gather information about what the users are doing in the website, which pages are viewed, for how long, what buttons are clicked, and what links are followed. For detailed information go to [[Web Analytics]].

@@ -73,7 +73,6 @@ You can also use an element version of this tag, where xmp-facebook-share appear
 Note that as opposed to Twitter share, due to the part that identifies the posting party (the Facebook App ID), the button will function correctly only if the page is launched from the domain registered to the App ID.
 
 Registering an App ID on Facebook is a common Facebook API practice. Here is the official guide https://developers.facebook.com/docs/apps/register. 
-{official guide](https://developers.facebook.com/docs/apps/register).
 
 In the next entry we will provide a quick guide to what you have to do for the XMPL button to work.
 

@@ -1,5 +1,7 @@
 We have an exciting campaign, with flashing graphics and astounding interactivity, and of course it is personalized.    
-We now need to know how it works - how many people reached the important pages and what did they do on these pages; perhaps user behavior is differs based on the age group, perhaps certain users want to get a specific type of offering, while others a different one. 
+
+We now need to know how it works. For example, how many people reached the important pages and what did they do on these pages; does user behavior differ according to age group, do certain users want to receive a specific type of offering, while others a different one. 
+
 We can perform such analysis using the XMPie's Marketing Console application, and the ability of XMPL-based sites to gather information.
 
 Performing analytics with XMPie marketing console is great because you can use all the information from the users database. This means both presenting it in reports, as well as making queries based on it. All because we have the recipients data available *in addition* to the web site behavior data.

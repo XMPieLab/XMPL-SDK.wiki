@@ -1,24 +1,25 @@
 We have an exciting campaign, with flashing graphics and astounding interactivity, and of course it is personalized.    
 
-We now need to know how it works. For example, how many people reached the important pages and what did they do on these pages; does user behavior differ according to age group, do certain users want to receive a specific type of offering, while others a different one. 
+We now need to analyze it. For example, how many people reached the important pages and what did they do on these pages; does user behavior differ according to age group; do certain users want to receive a specific type of offering, while others a different one. 
 
 We can perform such analysis using the XMPie's Marketing Console application, and the ability of XMPL-based sites to gather information.
 
-Performing analytics with XMPie marketing console is great because you can use all the information from the users database. This means both presenting it in reports, as well as making queries based on it. All because we have the recipients data available *in addition* to the web site behavior data.
+Performing analysis with XMPie's Marketing Console is very useful because you can use all the information from the user database. This means both presenting it in reports as well as making queries based on it. This is a result of having the recipients data available *in addition* to the website behavior data.
 
-In this entry we will discuss how to gather the web site behavior data, so that you can make interesting reports.
+In this entry we will discuss how to gather the website behavior data in order to generate interesting reports.
+
 The options for tracking are as follows:
 
-1. Track page entry and leaving.
-2. Track success and failure to submit updates, registration and referral forms.
-3. Track interaction with various elements of the page.
+1. Track page entry and exit.
+2. Track success and failure to submit update, registration and referral forms.
+3. Track interaction with various page elements.
 
 An example page that utilized most of the tracking options is [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html).
 
-# The basics
+# The Basics
 
-To setup tracking on an XMPL page you must start with defining an `xmp-tracking-page-name` on the top level XMPL element. This would be the one on which you defined the `ng-controller` attribute with either `XMPPersonalizedPage` or `XMPAnonymousPage`.     
-The value of `xmp-tracking-page-name` should be a meaningful name for this page. It is perfectly OK to use the web page name file name, if there is such one. A logical name that would let you know its functionality in later report would be better.
+To set up tracking on an XMPL page you must start with defining an `xmp-tracking-page-name` on the top level XMPL element. This would be the one for which you defined the `ng-controller` attribute with either `XMPPersonalizedPage` or `XMPAnonymousPage`.     
+The value of `xmp-tracking-page-name` should be a meaningful name for this page. You can use the webpage file name, or any logical name that would let you know its functionality in a report.
 
 For example, in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L11) the name "recipient update" is used:
 
@@ -28,24 +29,24 @@ For example, in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/ma
      xmp-cloak>
 ````
 
-When you define a tracking page name, then this name will be used as the page name parameter for all tracking activity that goes on the page.
+When you define a tracking page name, this name will be used as the page name parameter for all tracking activity that occurs on the page.
 
-Also, defining such a name automatically triggers tracking of page entry and page leave events, using "Page Load" and "Page Leave" as default action names respectively. Action names are provide a method to decipher one activity from another.
+In addition, defining a name automatically triggers tracking of page entry and page exit events, using "Page Load" and "Page Leave" as default action names respectively. Action names provide a method for deciphering one activity from another.
 
-# Track action success and failure
+# Track Action Success and Failure
 
 You can define an alternative action name for "Page Load" event by defining an `xmp-success-track-action` attribute, with the value of the alternative action name.
 
-The same attribute if defined on one of the support form types - update, register, refer - will cause a success of the form submit to be tracked as an event with the action name that is the value of the form. Like this:
+The same attribute if defined on one of the support form types - update, register, refer - will cause a success of the form being submitted to be tracked as an event with the action name that is the value of the form. For example:
 
 ````html
 <form xmp-update xmp-success-track-action="update">
 ````
 Success in updating with the update form will trigger tracking an `update` activity.
 
-You can also track failure for the form submits, or the page load, using an `xmp-failure-track-action` with a relevant action name that represent that failure, like `update failure`.
+You can also track failure for the form submits, or the page load, using an `xmp-failure-track-action` with a relevant action name that represents that failure, such as `update failure`.
 
-Like other features on forms, it is OK to define overriding attributes for these properties on multiple submit buttons if such exists. This will cause different activity name to be tracked based on the submit button clicked.
+Like other features on forms, it is fine to define overriding attributes for these properties on multiple submit buttons, if such exists. This will cause different activity names to be tracked based on the which submit button is clicked.
 
 # Tracking general activity on the page
 

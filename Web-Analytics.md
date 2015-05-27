@@ -51,7 +51,7 @@ Like other features on forms, it is fine to define overriding attributes for the
 # Tracking General Activity on the Page
 
 You can track `click` or `change` HTML events on various elements on the page.
-To do this add to the element that you want to track an `xmp-tracking-action` attribute. For example, consider the fire name input field in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L29):
+To do this add to the element that you want to track an `xmp-tracking-action` attribute. For example, consider the file name input field in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L29):
 
 ````html
 <input type="text" 
@@ -60,13 +60,13 @@ To do this add to the element that you want to track an `xmp-tracking-action` at
        xmp-tracking-action="first name edited">
 ````
 
-when the user finishes to type in this field and moves to another field, or to another area on the page, an HTML `change` event is triggered. This will trigger an event tracking by XMPL, where the name of the action is per the value of the `xmp-tracking-action` attribute, in this case - `first name edited`.
+when the user finishes to type in this field and moves to another field, or to another area on the page, an HTML `change` event is triggered. This will trigger an XMPL track event, where the name of the action is per the value of the `xmp-tracking-action` attribute, in this case - `first name edited`.
 
-On any input element which is not of the types - `image`, `submit`, `button` or `reset` - the event triggering tracking would be the HTML change event. Same goes if you place `xmp-tracking-action` on a `select` or `option` element. on an anchor (`a`) element it would be the `mouseup` event. For all other cases - the `click` event.
+On any input element which is not of type `image`, `submit`, `button` or `reset`, the event triggering tracking would be the HTML change event. The same would be if you place an `xmp-tracking-action` on a `select` or `option` element. On an anchor (`a`) element, it would be the `mouseup` event. For all other cases, the `click` event.
 
 When used like in the example, the value (e.g. `first name edited`) denotes the action name for the tracking event.
 
-You can also use this parameter to determine the event type that will be registered for tracking, and some extra parameters. You do this by setting the value of the `xmp-tracking-action` attribute to one, two or three strings separated by a comma (,). For example:
+You can also use this parameter to determine the event type that will be registered for tracking, and some additional parameters. You do this by setting the value of the `xmp-tracking-action` attribute to one, two or three strings separated by a comma (,). For example:
 
 ````html
 <input type="text" 
@@ -75,8 +75,8 @@ You can also use this parameter to determine the event type that will be registe
        xmp-tracking-action="first name edited,value edited,hello world">
 ````
 
-The value for the `xmp-tracking-action` has 3 parameters now separated by a comma:
+The value for the `xmp-tracking-action` has 3 parameters separated by a comma:
 
-1. The first parameter has the action name for tracking.  It is a logical name for the action. If omitted (attribute has an empty value), XMPL uses a logical name for the element, such as `Checkbox` if the element is a checkbox, or `Textbox` if the element is a text box.
-2. The second parameter defines the event type name. This is a generic logical name for the type of event that occurred. If omitted than the default event name is `Performed Action`, unless the element on which the attribute is placed is an anchor (`a` element) in which case the name would be `Navigated`.
-3. The third parameter is another optional parameter that provides a miscellaneous parameter. Something to help you further separate different activities in the page. If omitted, null is passed for this parameter tracking action.
+1. The first parameter has the action name for tracking. It is a logical name for the action. If omitted (attribute has an empty value), XMPL uses a logical name for the element, such as `Checkbox` if the element is a checkbox, or `Textbox` if the element is a text box.
+2. The second parameter defines the event type name. This is a generic logical name for the type of event that occurred. If omitted than the default event name is `Performed Action`, unless the element on which the attribute is placed is an anchor (`a` element), in which case the name would be `Navigated`.
+3. The third parameter is another optional parameter that provides a miscellaneous parameter. It can help you further separate different activities in the page. If omitted, null is passed for this parameter tracking action.

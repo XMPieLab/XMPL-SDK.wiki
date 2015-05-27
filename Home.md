@@ -6,7 +6,7 @@ Additional features that the library supports include:
 
 * Update recipient data through update forms
 * Add new recipients to your database via registration and referral forms
-* Update to the data based on recipient behavior
+* Update the data based on recipient behavior
 * Use XMPie's tracking infrastructure through tracking tags
 * Post on Facebook or share via Twitter
 

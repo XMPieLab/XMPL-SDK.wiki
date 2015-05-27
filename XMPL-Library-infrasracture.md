@@ -2,11 +2,11 @@ This entry discusses two elements of a personalized site that are required for i
 * the XMPL library
 * the xmpcfg.js configuration file
 
-There's a little bit of AngularJS talk here, if you don't get it, no worries, simply skip. AngularJS details are given to those who are familiar with this system and may want to use some elements of it independently.
+There's a little bit of AngularJS talk here. It is perfectly fine if you don't understand it. AngularJS details are given to those who are familiar with this system and may want to use some of its elements independently.
 
-# XMPL library
+# XMPL Library
 
-The XMPL library is comprised of the following files.
+The XMPL library is comprised of the following files:
 
 1. **xmp.min.js / xmp.clean.min.js** - a Javascript file defining the custom HTML tags and attributes, as well as page controllers and services to be used by the library. The *.clean.* version of the file does not include AngularJS source code, in case that you are using angular independently in your site.
 2. **xmp.css** - a stylesheet definition file setting up appearance for some of the tags defined by xmp.min.js.
@@ -58,4 +58,3 @@ myApp.config(['xmpResourceProvider', function(inProvider) {
 ````
 
 This will setup default configuration for xmpResource service. While you can still call the various service methods with a different access data, know that this will serve as default in the case that you don't. The XMPie controllers defined in `xmp.controllers` assume that `xmpResoruce` is pre-configured and don't pass additional access data when using its methods.
-

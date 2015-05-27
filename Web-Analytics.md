@@ -2,11 +2,11 @@ We have an exciting campaign, with flashing graphics and astounding interactivit
 
 We now need to analyze it. For example, we want to learn how many people reached the important pages and what did they do on them; does user behavior differ according to age group; do certain users want to receive a specific type of offering, while others a different one. 
 
-We can perform such analysis using the XMPie's Marketing Console application, and the ability of XMPL-based sites to gather information.
+We can perform such analysis using XMPie's Marketing Console application, and the ability of XMPL-based sites to gather information.
 
-Performing analysis with XMPie's Marketing Console is very useful because you can use all the information from the user database. This means both presenting it in reports as well as making queries based on it. This is a result of having the recipients data available *in addition* to the website behavior data.
+Performing analysis with XMPie's Marketing Console is very useful because you can use all the information from the user database. This means presenting it in reports as well as making queries based on it. This is a result of having the recipient data available *in addition* to the website behavior data.
 
-In this entry we will discuss how to gather the website behavior data in order to generate interesting reports.
+In this entry we will discuss how to gather website behavior data in order to generate interesting reports.
 
 The options for tracking are as follows:
 

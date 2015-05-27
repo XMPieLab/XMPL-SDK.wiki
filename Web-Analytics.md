@@ -48,7 +48,7 @@ You can also track failure for the form submits, or the page load, using an `xmp
 
 Like other features on forms, it is fine to define overriding attributes for these properties on multiple submit buttons, if such exists. This will cause different activity names to be tracked based on the which submit button is clicked.
 
-# Tracking general activity on the page
+# Tracking General Activity on the Page
 
 You can track `click` or `change` HTML events on various elements on the page.
 To do this add to the element that you want to track an `xmp-tracking-action` attribute. For example, consider the fire name input field in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L29):

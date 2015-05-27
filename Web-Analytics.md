@@ -18,8 +18,8 @@ An example page that utilized most of the tracking options is [**"update.html"**
 
 # The Basics
 
-To set up tracking on an XMPL page you must start with defining an `xmp-tracking-page-name` on the top level XMPL element. This would be the one for which you defined the `ng-controller` attribute with either `XMPPersonalizedPage` or `XMPAnonymousPage`.     
-The value of `xmp-tracking-page-name` should be a meaningful name for this page. You can use the webpage file name, or any logical name that would let you know its functionality in a report.
+To set up tracking for an XMPL page you must start with defining an `xmp-tracking-page-name` for the top level XMPL element. This would be the element for which you defined the `ng-controller` attribute with either `XMPPersonalizedPage` or `XMPAnonymousPage`.     
+The value of `xmp-tracking-page-name` should be a meaningful name. You can use the webpage file name, or any logical name that would indicate its functionality in a report.
 
 For example, in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L11) the name "recipient update" is used:
 
@@ -29,9 +29,9 @@ For example, in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/ma
      xmp-cloak>
 ````
 
-When you define a tracking page name, this name will be used as the page name parameter for all tracking activity that occurs on the page.
+The tracking page name will be used as the page name parameter for all tracking activity that occurs on the page.
 
-In addition, defining a name automatically triggers tracking of page entry and page exit events, using "Page Load" and "Page Leave" as default action names respectively. Action names provide a method for deciphering one activity from another.
+In addition, defining a name automatically triggers tracking of page entry and page exit events, using "Page Load" and "Page Leave" as default action names. Action names provide a method for deciphering one activity from another.
 
 # Track Action Success and Failure
 

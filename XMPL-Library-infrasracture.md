@@ -30,7 +30,7 @@ If you are familiar with AngularJS, you may define your own application. If doin
 
 # The xmpcfg.js File
 
-The file downloaded from a Circle Project contains a javascript definition of the connection data to the Circle Project (and through it to the uProduce campaign supporting it). A typical xmpcfg.js file looks like this:
+The file downloaded from a Circle project contains a javascript definition of the connection data to the Circle project (and through it to the uProduce campaign supporting it). A typical xmpcfg.js file looks like this:
 
 ````javascript
 var xmpcfg = {
@@ -41,13 +41,13 @@ var xmpcfg = {
 };
 ````
 
-(other keys may be defined under `access`, they are irrelevant to the functionality of the library).
+(Other keys may be defined under `access`, they are irrelevant to the functionality of the library).
 
-The file defines an xmpcfg object with a single 'access' key. In it there are two keys - 
-* `accessToken` - Essentially, this is an identifier of the Circle Project for the XMPL Server to use in order to identify this project/campaign out of the available projects/campaigns.
-* `url` - The URL of the XMPL server to use for this web page
+The file defines an xmpcfg object with a single 'access' key. In it there are two keys: 
+* `accessToken` - An identifier of the Circle project for the XMPL server to use in order to identify this project/campaign out of the available projects/campaigns.
+* `url` - The URL of the XMPL server to use for this webpage.
 
-For AngularJS users, especially if you define your own `ng-app` application, know that you should use this data (or the likes of it) to connect to the XMPL server. This data may be pre-configured on the `xmpResource` service using a `.config` statement:
+For AngularJS users, especially if you define your own `ng-app` application, you should use this data (or the likes of it) to connect to the XMPL server. This data may be preconfigured on the `xmpResource` service using a `.config` statement:
 
 ````javascript
 myApp.config(['xmpResourceProvider', function(inProvider) {
@@ -57,4 +57,4 @@ myApp.config(['xmpResourceProvider', function(inProvider) {
 }])
 ````
 
-This will setup default configuration for xmpResource service. While you can still call the various service methods with a different access data, know that this will serve as default in the case that you don't. The XMPie controllers defined in `xmp.controllers` assume that `xmpResoruce` is pre-configured and don't pass additional access data when using its methods.
+This will set up default configuration for xmpResource service. While you can still call the various service methods with different access data, you should know that this will serve as default in the case that you don't. The XMPie controllers defined in `xmp.controllers` assume that `xmpResoruce` is pre-configured and don't pass additional access data when using its methods.

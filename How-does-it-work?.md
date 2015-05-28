@@ -1,7 +1,7 @@
 Let's go a little bit into how an XMPL page gets and updates its data and how do the HTML directives work.
 
 
-# The Data source
+# The Data Source
 The XMPL web page is showing data. If you are using one of the controllers of XMPL, and its directives, then the data is normally of a Recipient who is viewing the page.
 
 The data is stored together with other campaign materials on a uProduce server. A uProduce server is a source for campaign materials. It can be used to send emails, create PDF files, and provide ADORs data, where the ADORs are defined by the campaign plan.

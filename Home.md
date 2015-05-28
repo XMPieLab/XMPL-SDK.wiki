@@ -21,7 +21,7 @@ Use the following links to get started:
 To learn how to use the various library features use these links:    
 * [[Web Page Personalization]]. How to personalize a webpage with ADORs
 * [[Updating Recipient Data]]. Various options for causing updates to recipient data
-* [[Adding New Recipients Through Registration]]. Creating registration forms
+* [[Adding New Recipients through Registration]]. Creating registration forms
 * [[Refer a Friend]]. Create pages that allow recipients to refer other persons to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. How to gather information about user interaction with the site

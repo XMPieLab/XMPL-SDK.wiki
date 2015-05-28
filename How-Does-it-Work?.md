@@ -33,4 +33,4 @@ The directives fetch their data from the controllers, thus sharing it. When the 
 
 # The Webpage
 
-The page, defining a reference to a controller, and using the directives to declare the personalized areas, therefore becomes personalized.
+The page, which defines a reference to a controller and uses the directives to declare the personalized areas, thus becomes personalized.

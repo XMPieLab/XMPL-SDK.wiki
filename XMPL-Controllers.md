@@ -1,23 +1,23 @@
-Web pages that contain XMPL tags always use the `ng-controller` attribute at the top most element. The value may be `XMPPersonalizedPage` for a page that is intended to start off as a personalized page, or `XMPAnonymousPage` for anonymous (!) pages, normally user registration forms, that are initially non-personalized but may become personalized afterwards.
+Webpages that contain XMPL tags always use the `ng-controller` attribute at the top most element. The value may be `XMPPersonalizedPage` for a page that is intended to start off as a personalized page, or `XMPAnonymousPage` for anonymous pages, normally user registration forms, that are initially non-personalized but may become personalized at a later stage.
 
-With either of the values the page behavior becomes controlled by a controller (a plain AngularJS controller) of either of the types. For example, on page load The `XMPPersonalizedPage` controller scans the page HTML tags for XMPie ADOR references and retrieves the recipient data for these ADORs. The recipient identity is determined through the browser URL, which should have the recipient ID as a parameter. It defines activities such as Updating recipient data, events tracking and adding referred recipients, that the HTML tags and attributes (in AngularJS - directives) referred to. For example, the `update` form submit behavior calls the controller method for performing the actual recipient update. The controllers also hold the recipient data as well as the referred recipient data. When you are using `xmp.r` or `xmp.referredRecipient` in ADOR references you are actually using that data structure. Sharing the data at the controller, instead of at each individual directive, allow for a single retrieve to be performed. 
+With either of the values the page behavior becomes controlled by a controller (a plain AngularJS controller) of either of the types. For example, on page load The `XMPPersonalizedPage` controller scans the page's HTML tags for XMPie ADOR references and retrieves the recipient data for these ADORs. The recipient identity is determined through the browser URL, which should have the recipient ID as a parameter. It defines activities such as updating recipient data, event tracking and adding referred recipients, that the HTML tags and attributes (in AngularJS - directives) referred to. For example, the `update` form submit behavior calls the controller method for performing the actual recipient update. The controllers also hold the recipient data as well as the referred recipient data. When you are using `xmp.r` or `xmp.referredRecipient` in ADOR references, you are actually using that data structure. Sharing the data at the controller, instead of at each individual directive, allows for a single retrieval to be performed. 
 
-In this entry we will look into the details of the controllers, to allow building some advanced behaviors. Topics:
+In this entry we will look into the details of the controllers, to allow you to build some advanced behaviors. Topics included:
 
 1. The `xmp` data structure
-2. sharing `xmp` data with a parent controller
-3. using controllers with `ngView`
+2. Sharing `xmp` data with a parent controller
+3. Using controllers with `ngView`
 
 
-# The `xmp` data structure
+# The `xmp` Data Structure
 
-In all expressions that involve getting or setting data for the recipient, or referred recipient, there reference to an ADOR starts with `xmp`. For example, `xmp.r["First Name"]` will be a reference to the `First Name` ADOR of the recipient.
+In all expressions that involve getting or setting data for the recipient, or referred recipient, the reference to an ADOR starts with `xmp`. For example, `xmp.r["First Name"]` will be a reference to the `First Name` ADOR of the recipient.
 
-the `xmp` prefix is an actual member of the XMPL controller. `xmp.r` is simply a reference to the `r` member of `xmp` which contains ADOR values. If you read the [[Refer a Friend]] entry, then you also saw the `referredRecipient` member of `xmp` as well, which stored the ADOR values for the referred recipient. 
+the `xmp` prefix is an actual member of the XMPL controller. `xmp.r` is simply a reference to the `r` member of `xmp` which contains ADOR values. If you read the [[Refer a Friend]] entry, you also saw the `referredRecipient` member of `xmp`, which stored the ADOR values for the referred recipient. 
 
-The full list of members of `xmp` is: 
+Here is the full list of `xmp` members: 
 
-1. `r` - recipient object. The member names are ADOR names, and they contain values (either for update or that were read, or that will be inserted for a new recipient)
+1. `r` - recipient object. The member names are ADOR names, and they contain values (either for update or values that were read or will be inserted for a new recipient).
 2. `referredRecipient` - referred recipient object. similar to `r`, but for a referred recipient. Normally used either in refer forms, or in elements that are shown post submit to acknowledge the reference.
 3. `recipientID` - recipient ID. In `XMPPersonalizedPage` it is initialized with the recipient ID realized from the URL, after the initial ADORs get succeeded. In `XMPAnonymousPage` it is initialized after a successful add of a recipient.
 4. `referredRecipientID` - referred recipient ID. in a page that uses the refer form, it will be populated with a referred recipient ID after submit is carried out. If the page is redirected from a page with a refer form, it will be a member through a value that got passed with a cookie.
@@ -32,7 +32,7 @@ For those of you who wish to use the `xmp` object in AngularJS programming, note
 You can also subscribe to the controller scope `xmpReady` event. Note that the event is actually broadcast on the root scope of the page, so you can listen to a higher level.
 
 
-# Sharing the `xmp` data structure
+# Sharing the `xmp` Data Structure
 
 If you program your own angularJS controller for the page, and want to share the `xmp` data structure of a child or neighboring XMPL controller, create a joint high level controller and create an `xmp` object (empty) on it. When the XMPL controller is initialized it will use this object instead of creating its own `xmp`. The data will then be available for sharing.
 
@@ -75,7 +75,7 @@ Use the `xmp-load-ador` attribute, with a value that is a list of comma separate
 
 In this example the `XMPPersonalizedPage` uses only the `MainImage` ADOR. The external controller (`ParentController`) uses `First Name` and `Last Name`. To get `XMPPersonalizedPage` to retrieve not just the `MainImage` ador the `xmp-load-ador` attribute is used. Its value is set to `xmp.r['First Name'],xmp.r['Last Name']` listing the two extra ADORs to load.
 
-# Using controllers with `ngView`
+# Using Controllers with `ngView`
 
 The XMPL controllers `XMPPersonalizedPage` and `XMPAnonymousPage` can be used ONLY with `ng-controller` declaration. They cannot be used in conjunction with AngularJS ngView controllers. This is because both require the ability to access the HTML element, in order to scan ADOR references, and an ngView does not have an element (it may be more than one...in any case there is not element reference available).
 

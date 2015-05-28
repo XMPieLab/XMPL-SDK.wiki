@@ -8,9 +8,9 @@ The data is stored together with other campaign materials on a uProduce server. 
 
 # XMPL Server and Rest Services
 
-The XMPL page access to the uProduce server is mediated by an XMPL server, which provides a simple REST based access to the data. It mostly works through the Circle registration of this uProduce server, not directly, so make sure to register this server to Circle.
+The XMPL page access to the uProduce server is mediated by an XMPL server, which provides a simple REST-based access to the data. It mostly works through the Circle registration of this uProduce server, not directly, so make sure to register this server to Circle.
 
-The REST services provide all functionality that is available to an XMPL site. In fact, you can access the REST layer directly, independently of XMPL, which simply provides Javascript and HTML addons on top of it.
+The REST services provide all functionality that is available to an XMPL site. In fact, you can access the REST layer directly, independently of XMPL, which simply provides Javascript and HTML add-ons on top of it.
 
 # XMPL `xmpResource`
 
@@ -20,17 +20,17 @@ If you are programming your own AngularJS application you can use it directly.
 
 # XMPL Controllers
 
-The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymousPage` are controllers to be used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` is meant to be defining a page that is loaded to show personalized information. `XMPAnonymousPage` is a page that is to be used to implement a registration form - initially not personalized, but allowing to create a new "person", and then later become personalized, to the just-registered person.
+The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymousPage` - are controllers that are used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` defines a page that when loaded shows personalized information. `XMPAnonymousPage` is a page that is used to implement a registration form which allows to create a new recipient. Initially it is not personalized, and later it becomes personalized to the newly-registered recipient.
 
-To implement their functionality they use `xmpResource` for fetching and manipulating data.
+To implement their functionality the controllers use `xmpResource` for fetching and manipulating data.
 
 # XMPL HTML Directives
 
 The controllers make room for the usage of XMPL tags and attributes (directives).
 These are attributes that you can add to HTML elements to make them personalized (such as adding `xmp-image-asset` to an `img` tag to have it show a personalized image), as well as elements that take care of other personalization scenarios.
 
-The directives fetch their data from the controllers, in this way sharing it. When the controllers are loaded they scan the page for the XMPie attributes and know which data to fetch, so that these directives would provide the personalized functionality. The directives may also make calls to the controllers in order to implement some of the functionality (for example, an XMPL form attribute updating recipient data (`xmp-update`) is using the controller function to perform the actual update. In essence, the XMPL directives are simple helpers for accessing the controllers data and functionality, in a declarative manner.
+The directives fetch their data from the controllers, in this way sharing it. When the controllers are loaded they scan the page for the XMPie attributes and know which data to fetch, so that these directives would provide the personalized functionality. The directives may also make calls to the controllers in order to implement some of the functionality (for example, an XMPL form attribute updating recipient data (`xmp-update`) uses the controller function to perform the actual update. In essence, the XMPL directives are simple helpers for accessing the controller data and functionality, in a declarative manner.
 
 # The Webpage
 
-The page, defining a reference to a controller, and using the directives to declare the personalized areas, becomes therefore - personalized.
+The page, defining a reference to a controller, and using the directives to declare the personalized areas, therefore becomes personalized.

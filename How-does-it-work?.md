@@ -18,19 +18,19 @@ The `xmpResource` object is an AngularJS service that implements multiple functi
 The XMPL library controllers use it to access the remote XMPL server for all required data fetching and manipulation functionality.    
 If you are programming your own AngularJS application you can use it directly. 
 
-# XMPL controllers
+# XMPL Controllers
 
 The XMPL controllers - `XMPPersonalizedPage` and `XMPAnonymousPage` are controllers to be used with an `ng-cotroller` that implement generic page behaviors. The `XMPPersonalizedPage` is meant to be defining a page that is loaded to show personalized information. `XMPAnonymousPage` is a page that is to be used to implement a registration form - initially not personalized, but allowing to create a new "person", and then later become personalized, to the just-registered person.
 
 To implement their functionality they use `xmpResource` for fetching and manipulating data.
 
-# XMPL HTML directives
+# XMPL HTML Directives
 
 The controllers make room for the usage of XMPL tags and attributes (directives).
 These are attributes that you can add to HTML elements to make them personalized (such as adding `xmp-image-asset` to an `img` tag to have it show a personalized image), as well as elements that take care of other personalization scenarios.
 
 The directives fetch their data from the controllers, in this way sharing it. When the controllers are loaded they scan the page for the XMPie attributes and know which data to fetch, so that these directives would provide the personalized functionality. The directives may also make calls to the controllers in order to implement some of the functionality (for example, an XMPL form attribute updating recipient data (`xmp-update`) is using the controller function to perform the actual update. In essence, the XMPL directives are simple helpers for accessing the controllers data and functionality, in a declarative manner.
 
-# The web page
+# The Webpage
 
 The page, defining a reference to a controller, and using the directives to declare the personalized areas, becomes therefore - personalized.

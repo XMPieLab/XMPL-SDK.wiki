@@ -102,7 +102,7 @@ Some of the examples in this SDK show links that redirect to other personalized 
 This entry will provide instructions how to install it:
 
 1. Install NodeJS - If you don't have a node, go to [https://nodejs.org/](https://nodejs.org/), download the installer and install it.
-2. Install http server - Open terminal/command prompt. type `npm install http-server -g`. enter. This should install the site.
+2. Install http server - Open terminal/command prompt.     type `npm install http-server -g`. enter. This should install the site.
 3. To run the sample site via http-server, use the terminal/command prompt to get to the sample site folder, and type `http-server`. The site should now be available from the browser via `http://localhost:8080`. To stop the server when it has finished playing the sample, press Ctrl-c.
 
 

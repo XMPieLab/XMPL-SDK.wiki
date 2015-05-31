@@ -64,7 +64,7 @@ Create an 'index.html' file and paste into it the following code:
 
 ````html
 <!doctype html>
-<html lang="en" **ng-app="xmp.app"**>
+<html lang="en" ng-app="xmp.app">
 <head>
 	<meta charset="utf-8">
 	<title>Sample Recipient Page</title>

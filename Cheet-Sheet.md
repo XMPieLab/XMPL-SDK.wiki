@@ -2,7 +2,9 @@
 [Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
 Copy the **deps** folder to your library.
 # Download config file
-From Circle following: Build > Library > Website > Download Configuration file
+1. Download the configuration file: **Build > Library > Website > Configuration file**
+1. Copy it to the root folder of your site.
+
 # Header
 To the head tag add:
 ````html
@@ -38,7 +40,7 @@ Using website images:
 
 
 #### Style:
-The ADOR value is the class name:
+When the ADOR value is the class name:
 ````html
 <span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
 ````
@@ -48,11 +50,11 @@ Use of expression to determine the class name:
 <span xmp-class="xmp.r.Gender=='F'?'Female':'Male'"> Your Text Here </span>
 ````
 
-#### Visibility:
+#### Visibility
 ````html
 ````
 
-#### Table:
+#### Table
 ````html
 ````
 

@@ -20,8 +20,8 @@ To the head tag add:
 # Body
 Wrap the personalized section with a div (or body) tag.
 ````html
-<div ng-app="xmp.app" ng-controller="XMPPersonalizedPage" xmp-tracking-page-name="Landing" 
-xmp-cloak >
+<div ng-app="xmp.app" ng-controller="XMPPersonalizedPage" 
+xmp-cloak xmp-tracking-page-name="Landing">
 :
 </div>
 ````

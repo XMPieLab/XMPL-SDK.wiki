@@ -14,14 +14,41 @@ To the head tag add:
     <script src="./xmpcfg.js"></script>
 </head>
 ````
-Add <html lang="en" ng-app="xmp.app">
-Add <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
-Add <script>…</script>
-Add <div ng-controller="XMPPersonalizedPage" xmp-cloak> where you need personalization
-Text ADOR: Add {{xmp.r.MyAdor}} 
-Image ADOR with Asset: Add <img xmp-image-asset=”xmp.r.MyAdor”/>  
-Image ADOR w/o Asset  <img ng-src=”xmp.r.MyAdor”/>
-Style:
-Visibility:
-Update:
-Refer:
+# Body
+Add a div (or body) tag.
+````html
+<div ng-app="xmp.app" ng-controller="XMPPersonalizedPage" xmp-cloak>
+````
+# ADORs
+## Text ADOR
+````html
+{{xmp.r.MyAdor}} 
+````
+
+## Image ADOR
+Using assets:
+````html
+<img xmp-image-asset=”xmp.r.MyAdor”/>  
+````
+
+Using website images:
+````html
+<img ng-src=”xmp.r.MyAdor”/>
+````
+
+
+## Style:
+````html
+````
+
+## Visibility:
+````html
+````
+
+## Update:
+````html
+````
+
+## Refer:
+````html
+````

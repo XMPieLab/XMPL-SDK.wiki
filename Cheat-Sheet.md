@@ -34,12 +34,12 @@ xmp-cloak xmp-tracking-page-name="Landing">
 #### Image 
 Using assets:
 ````html
-<img xmp-image-asset=”xmp.r.MyAdor”/>  
+<img xmp-image-asset="xmp.r.MyAdor"/>  
 ````
 
 Using website images:
 ````html
-<img ng-src=”xmp.r.MyAdor”/>
+<img ng-src="xmp.r.MyAdor"/>
 ````
 
 

@@ -52,7 +52,11 @@ Use of expression to determine the class name:
 ````
 
 #### Visibility 
+Show a tag only if the expression is true:
 ````html
+<div xmp-show="xmp.r.Model!='Discovery'">
+:
+</div>
 ````
 
 #### Table ADOR

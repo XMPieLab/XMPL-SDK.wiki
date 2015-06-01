@@ -20,12 +20,12 @@ Add a div (or body) tag.
 <div ng-app="xmp.app" ng-controller="XMPPersonalizedPage" xmp-cloak>
 ````
 # ADORs
-## Text ADOR
+#### Text ADOR
 ````html
 {{xmp.r.MyAdor}} 
 ````
 
-## Image ADOR
+#### Image ADOR
 Using assets:
 ````html
 <img xmp-image-asset=”xmp.r.MyAdor”/>  
@@ -37,18 +37,35 @@ Using website images:
 ````
 
 
-## Style:
+#### Style:
+The ADOR value is the class name:
+````html
+<span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
+````
+
+Use of expression to determine the class name:
+````html
+<span xmp-class="xmp.r.Gender=='F'?'Female':'Male'"> Your Text Here </span>
+````
+
+#### Visibility:
 ````html
 ````
 
-## Visibility:
+#### Table:
 ````html
 ````
 
-## Update:
+# Update
+````html
+	<form xmp-update >
+		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
+		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+	</form> 
+````
+# Self Registration
 ````html
 ````
-
-## Refer:
+# Refer a Friend
 ````html
 ````

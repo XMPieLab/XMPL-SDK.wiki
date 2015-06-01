@@ -51,7 +51,7 @@ When the ADOR value is the class name:
 
 Use of expression to determine the class name:
 ````html
-<span xmp-class="xmp.r.Gender=='F'?'FemaleText':'MaleText'"> Your Text Here </span>
+<span xmp-class="xmp.r.Gender=='F'?'FemaleTxt':'MaleTxt'"> Your Text Here </span>
 ````
 
 #### Visibility 

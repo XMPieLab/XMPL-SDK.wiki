@@ -1,6 +1,7 @@
 # Download library 
-[Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
-Copy the **deps** folder to your library.
+1. [Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
+1. Copy the **deps** folder to your website.
+
 # Download config file
 1. Download the configuration file: **Build > Library > Website > Configuration file**
 1. Copy it to the root folder of your site.

@@ -22,18 +22,50 @@ The value of the attribute should be either one of the following:
 
 # Customizing the email touchpoints
 
-In addition to just indicating the email touchpoint that you want sent, you can also define other properties of the email, using other attributes on top of `xmp-clicked-triggered-email` or `xmp-success-triggered-email`. For example, using the attribute `xmp-from` on the same node you can determine the from email address of the email.  
+In addition to just indicating the email touchpoint that you want sent, you can also define other properties of the email, using other attributes on top of `xmp-clicked-triggered-email` or `xmp-success-triggered-email`. For example, using the attribute `xmp-from` on the same node you can determine the from email address of the email. 
+What attributes that you will not define will take their defaults from the touchpoint definition.    
 The following provides a full list of the attributes that you can use:
 
-'xmpSubject',
-					    	'xmpFrom',
-					    	'xmpFromName',
-						    'xmpReplyTo',
-					    	'xmpTo',
-					    	'xmpToName',
-					    	'xmpCc',
-					    	'xmpCcName',
-					    	'xmpBcc',
-					    	'xmpBccName'
+- `xmp-subject` - email subject
+- `xmp-from` - from email address
+- `xmp-from-name` - from display name
+- `xmp-reply-to` - reply to email address
+- `xmp-to` - to email address
+- `xmp-to-name` - to display name
+- `xmp-cc` - cc email address
+- `xmp-cc-name` - cc display name
+- `xmp-bcc` - bcc email address
+- `xmp-bcc-name` - bcc display name
 
-All attributes can use expressions....
+You can provide values to these attribute that are either constants like `me@example.com`, or expressions that rely on the `xmp` data structure data, like `update for  {{xmp.recipientID}} successful` for xmp-subject, or `{{xmp.r["First Name"]}}` for `xmp-to-name`.
+
+# Shared email configurations
+
+If you are triggering email sending from multiple areas in the page, and would like to share common configurations, you can define `xmp-email` elements and use their IDs instead of an email touchpoint. You can see an example usage [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L28).
+
+The `xmp-email` element can have all the attributes discussed in the earlier entry about customization attributes. In addition it MUST have two other attributes:
+
+- `id` - The configuration ID. This will be used instead of a touchpoint ID as the value of `xmp-success-triggered-email` or `xmp-clicked-triggered-email` to denote that the email should be sent according to this configuration.
+- `xmp-touchpoint` - touchpoint ID to use for sending emails.
+
+The following is an example definition of `xmp-email`:
+
+````html
+<xmp-email id="update"
+       xmp-touchpoint="E4"
+	   xmp-subject="update for  {{xmp.recipientID}} successful"
+	   xmp-to="admin@xmpie_service.com"
+/>
+````
+
+The configuration uses touchpoint `E4`, and defines customization for the subject of the email and to target email address. It's ID is `update`. This email is intended to be sent to the site administrator when a new person registers.
+
+Usage for this configuration is defined in the registration form (you can see it [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L14)):
+
+````html
+ <form xmp-update xmp-success-triggered-email="update" xmp-success-url="index.html">
+````
+
+`xmp-success-triggered-email` used `update` as its value which means that the sent email will be according to the configuration defined in the email configuration with `update` id.
+
+Note that you use the same attribute to define reference to email configuration or to a touchpoint ID. The way this works is that first the email configurations are checked for the referred ID. If there's no match it will be assumed that this is a touchpoint ID.

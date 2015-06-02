@@ -52,7 +52,7 @@ When the ADOR value is the class name:
 ````html
 <span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
 ````
-In this case also make sure to add all possible ADOR values as class definitions in your site CSS.
+In this case also make sure to add all possible ADOR values as class definitions in your site css.
 
 Use of expression to determine the class name:
 ````html

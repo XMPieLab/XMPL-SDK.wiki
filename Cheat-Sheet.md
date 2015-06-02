@@ -1,10 +1,10 @@
 # Download library 
 1. [Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
-1. Copy the **deps** folder to your website.
+1. Copy the **deps** folder (located in the Sample Site folder) to your website root folder.
 
 # Download config file
 1. Download the configuration file: **Build > Library > Website > Configuration file**
-1. Copy it to the root folder of your site.
+1. Copy it to the root folder of your website.
 
 # Header
 To the head tag add:
@@ -17,13 +17,13 @@ To the head tag add:
     <script src="./xmpcfg.js"></script>
 </head>
 ````
-# Body
-Wrap the personalized section with a div (or body) tag.
+# Body or div
+Wrap the personalized section with a body or div tag.
 ````html
-<div ng-app="xmp.app" ng-controller="XMPPersonalizedPage" 
+<body ng-app="xmp.app" ng-controller="XMPPersonalizedPage" 
 xmp-cloak xmp-tracking-page-name="Landing">
 :
-</div>
+</body>
 ````
 # ADORs
 #### Text 

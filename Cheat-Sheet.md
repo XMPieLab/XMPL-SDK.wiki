@@ -2,7 +2,6 @@ This page is intended for developers who are familiar with the XMPL language. Th
 # Download the Library 
 1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
 2. Extract it and place it where you keep site dependencies. A `deps` folder under the site root folder would be a good choice.
-3. Download [jQuery](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Sample%20Site/deps/jquery/jquery-1.10.2.min.js) and place it also where you keep site dependencies. `deps/jquery`, would be a good choice. 
 
 # Download the Config File
 1. In Circle, open the project that you wish to connect to.
@@ -14,7 +13,7 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 ````html
 <head>
     <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
-    <script src="./deps/jquery/jquery-1.10.2.min.js"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     <script src="./deps/xmp/js/xmp.min.js"></script>
     <script src="./xmpcfg.js"></script>
 </head>

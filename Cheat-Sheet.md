@@ -1,4 +1,4 @@
-This page is intended for developers who are already familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow and as a source for copying and pasting of code snippets.
+This page is intended for developers who are already familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow and as a source for code snippets which can be easily copy and pasted.
 # Download Library 
 1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
 2. Extract it and place it where you keep site dependencies. A `deps` folder under the Site root folder is a good choice.

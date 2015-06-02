@@ -83,14 +83,16 @@ Show a tag only if the expression is true:
 ````html
 	<form xmp-update>
 		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
-		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+		<input class="btn-primary" type="submit" 
+                       value="save" xmp-success-url="thanks.html">
 	</form> 
 ````
 # Self Registration
 ````html
 	<form xmp-register>
 		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
-		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+		<input class="btn-primary" type="submit" 
+                       value="save" xmp-success-url="thanks.html">
 	</form> 
 ````
 # Refer a Friend
@@ -98,6 +100,7 @@ Show a tag only if the expression is true:
 ````html
 	<form xmp-refer>
 		First Name: <input type="text" xmp-write-ador="xmp.referredRecipient.Fname">
-		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+		<input class="btn-primary" type="submit" 
+                       value="save" xmp-success-url="thanks.html">
 	</form> 
 ````

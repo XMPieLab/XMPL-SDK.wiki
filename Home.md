@@ -29,6 +29,7 @@ To learn how to use the various library features, use these links:
 * [[Web Analytics]]. How to gather information about user interaction with the site
 * [[XMPL Controllers]]. A deeper look into the objects controlling the XMPL page behavior, and how to utilize them for implementing more advanced behaviors
 * [[JavaScript Access]]. How to access the XMPL services and controller data from your JavaScript code
+* [[PDF on demand]]. Add automatically generated personalized PDFs to your web page
 
 
 Technical overviews of the library:

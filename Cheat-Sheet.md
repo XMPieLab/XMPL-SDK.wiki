@@ -56,7 +56,9 @@ In this case also make sure to add all possible ADOR values as class definitions
 
 Use of expression to determine the class name:
 ````html
-<span xmp-class="{'gold':xmp.r.Membership=='Gold', 'plain':xmp.r.Membership!='Gold'}"> Your Text Here </span>
+<span 
+xmp-class="{'gold':xmp.r.Membership=='Gold', 'plain':xmp.r.Membership!='Gold'}"> 
+Your Text Here </span>
 ````
 In this case also make sure to add the class options to your site CSS.
 
@@ -70,18 +72,32 @@ Show a tag only if the expression is true:
 
 #### Table ADOR
 ````html
+<ul>
+    <li xmp-repeat="item in xmp.r['Courses']">
+	({{item['ID']}}) {{item['Name']}} - {{item['Hours']}} hours
+    </li>
+</ul>
 ````
 
 # Update
 ````html
-	<form xmp-update >
+	<form xmp-update>
 		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
 		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
 	</form> 
 ````
 # Self Registration
 ````html
+	<form xmp-register>
+		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
+		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+	</form> 
 ````
 # Refer a Friend
 ````html
+````html
+	<form xmp-refer>
+		First Name: <input type="text" xmp-write-ador="xmp.referredRecipient.Fname">
+		<input class="btn-primary" type="submit" value="save" xmp-success-url="thanks.html">
+	</form> 
 ````

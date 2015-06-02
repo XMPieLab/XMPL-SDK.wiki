@@ -87,6 +87,15 @@ Show a tag only if the expression is true:
 	</form> 
 ````
 # Self Registration
+The self registration requires an XMPAnonymous controller:
+````html
+<body ng-app="xmp.app"
+      ng-controller="XMPAnonymousPage"
+      xmp-cloak
+      xmp-tracking-page-name="Registration">
+````
+
+And the form is as follows:
 ````html
 	<form xmp-register>
 		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">

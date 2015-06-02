@@ -29,4 +29,4 @@
 
 **[[PDF on demand]]**
 
-**[[Triggeed Emails]]**
+**[[Triggered Emails]]**

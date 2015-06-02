@@ -18,7 +18,7 @@ To the head tag add:
 </head>
 ````
 # Body or div
-Wrap the personalized section with a body or div tag.
+Add the following attributes to the body or div tag of the section that needs to be personalized:
 ````html
 <body ng-app="xmp.app" ng-controller="XMPPersonalizedPage" 
 xmp-cloak xmp-tracking-page-name="Landing">

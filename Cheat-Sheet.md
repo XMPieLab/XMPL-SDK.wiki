@@ -60,7 +60,7 @@ Use of expression to determine the class name:
 xmp-class="{'gold':xmp.r.Membership=='Gold', 'plain':xmp.r.Membership!='Gold'}"> 
 Your Text Here </span>
 ````
-In this case also make sure to add the class options to your site CSS.
+In this case also make sure to add the class options to your site css.
 
 #### Visibility 
 Show a tag only if the expression is true:

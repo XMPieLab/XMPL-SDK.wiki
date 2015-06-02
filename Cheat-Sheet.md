@@ -10,7 +10,7 @@ This page is intended for developers who are already familiar with the XMPL lang
 1. Copy it to the root folder of your website.
 
 # Header
-Add the following references to jQuery javascript file, the XMPL library javascript and css files, and the configuration file:
+Add the following references to the jQuery javascript file, the XMPL library javascript and css files, and the configuration file:
 ````html
 <head>
     <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">

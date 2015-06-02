@@ -10,14 +10,16 @@
 
 **[[Refer a Friend]]**  
 
-**[[Social Media Tags]]**  
-
 **[[Web Analytics]]**  
+
+**[[Social Media Tags]]**  
 
 **[[XMPL Controllers]]**  
 
 **[[JavaScript Access]]**  
 
-**[[XMPL Library Infrustructure]]**  
+**[[XMPL Library Infrastructure]]**  
 
 **[[How Does it Work?]]**  
+
+**[[Cheat Sheet]]**

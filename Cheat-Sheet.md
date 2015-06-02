@@ -1,10 +1,12 @@
 This page is intended for developers who are already familiar with the XMPL language.  This page acts as a quick reminder for the website creation workflow and as a source for copy and pasting of code snippets.
 # Download library 
-1. [Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
-1. Copy the **deps** folder (located in the Sample Site folder) to your website root folder.
+1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
+2. Extract it and place it where you keep site dependencies. A `deps` folder under the Site root folder is a good choice.
+3. Download [jQuery](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Sample%20Site/deps/jquery/jquery-1.10.2.min.js) and place it also where you keep site dependencies. `deps/jQuery`, would be a good choice. 
 
 # Download config file
-1. Download the configuration file: **Build > Library > Website > Configuration file**
+1. In Circle, open the project that you wish to connect to.
+1. Download the XMPL configuration file for this project: **Build > Library > Website > Configuration file**
 1. Copy it to the root folder of your website.
 
 # Header

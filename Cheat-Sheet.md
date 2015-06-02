@@ -83,7 +83,7 @@ Show a tag only if the expression is true:
 	<form xmp-update>
 		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
 		<input class="btn-primary" type="submit" 
-                       value="save" xmp-success-url="thanks.html">
+                       value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
 	</form> 
 ````
 # Self Registration

@@ -32,5 +32,5 @@ To learn how to use the various library features, use these links:
 
 
 Technical overviews of the library:
-* [[XMPL Library Infrustructure]]. A discussion of the contents of the library
+* [[XMPL Library Infrastructure]]. A discussion of the contents of the library
 * [[How Does it Work?]]. Explanation of how an XMPL webpage works

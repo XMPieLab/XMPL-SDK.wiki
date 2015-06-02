@@ -97,7 +97,6 @@ Show a tag only if the expression is true:
 ````
 # Refer a Friend
 ````html
-````html
 	<form xmp-refer>
 		First Name: <input type="text" 
                                    xmp-write-ador="xmp.referredRecipient.Fname">

@@ -1,4 +1,4 @@
-This is page is intended for developers who are already familiar with the XMPL language.  This page acts as a quick reminder for the website creation workflow and as a source for copy and pasting of code snippets.
+This page is intended for developers who are already familiar with the XMPL language.  This page acts as a quick reminder for the website creation workflow and as a source for copy and pasting of code snippets.
 # Download library 
 1. [Download library here](https://github.com/XMPieLab/XMPL-SDK/zipball/master)
 1. Copy the **deps** folder (located in the Sample Site folder) to your website root folder.

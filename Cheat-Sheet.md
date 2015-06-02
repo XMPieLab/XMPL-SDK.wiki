@@ -2,19 +2,18 @@ This page is intended for developers who are already familiar with the XMPL lang
 # Download library 
 1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
 2. Extract it and place it where you keep site dependencies. A `deps` folder under the Site root folder is a good choice.
-3. Download [jQuery](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Sample%20Site/deps/jquery/jquery-1.10.2.min.js) and place it also where you keep site dependencies. `deps/jQuery`, would be a good choice. 
+3. Download [jQuery](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Sample%20Site/deps/jquery/jquery-1.10.2.min.js) and place it also where you keep site dependencies. `deps/jquery`, would be a good choice. 
 
 # Download config file
 1. In Circle, open the project that you wish to connect to.
-1. Download the XMPL configuration file for this project: **Build > Library > Website > Configuration file**
+1. Download the XMPL configuration file for this project: **Build > Library > Website > Configuration file**. The downloaded file name should be `xmpcfg.js`.
 1. Copy it to the root folder of your website.
 
 # Header
-To the head tag add:
+Add the following references to jQuery javascript file, the XMPL library javascript and css files, and the configuration file:
 ````html
 <head>
     <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
-    <link href="./main.css" rel="stylesheet" media="screen">
     <script src="./deps/jquery/jquery-1.10.2.min.js"></script>
     <script src="./deps/xmp/js/xmp.min.js"></script>
     <script src="./xmpcfg.js"></script>
@@ -23,9 +22,11 @@ To the head tag add:
 # Body or div
 Add the following attributes to the body or div tag of the section that needs to be personalized:
 ````html
-<body ng-app="xmp.app" ng-controller="XMPPersonalizedPage" 
-xmp-cloak xmp-tracking-page-name="Landing">
-:
+<body ng-app="xmp.app" 
+      ng-controller="XMPPersonalizedPage" 
+      xmp-cloak 
+      xmp-tracking-page-name="Landing">
+....
 </body>
 ````
 # ADORs
@@ -42,7 +43,7 @@ Using assets:
 
 Using website images:
 ````html
-<img ng-src="xmp.r.MyAdor"/>
+<img ng-src="images/{{xmp.r.MyAdor}}"/>
 ````
 
 
@@ -51,11 +52,13 @@ When the ADOR value is the class name:
 ````html
 <span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
 ````
+In this case also make sure to add all possible ADOR values as class definitions in your site CSS.
 
 Use of expression to determine the class name:
 ````html
-<span xmp-class="xmp.r.Gender=='F'?'FemaleTxt':'MaleTxt'"> Your Text Here </span>
+<span xmp-class="{'gold':xmp.r.Membership=='Gold', 'plain':xmp.r.Membership!='Gold'}"> Your Text Here </span>
 ````
+In this case also make sure to add the class options to your site CSS.
 
 #### Visibility 
 Show a tag only if the expression is true:

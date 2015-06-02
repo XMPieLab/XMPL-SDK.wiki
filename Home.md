@@ -30,7 +30,7 @@ To learn how to use the various library features, use these links:
 * [[XMPL Controllers]]. A deeper look into the objects controlling the XMPL page behavior, and how to utilize them for implementing more advanced behaviors
 * [[JavaScript Access]]. How to access the XMPL services and controller data from your JavaScript code
 * [[PDF on demand]]. Add automatically generated personalized PDFs to your web page
-
+* [Triggered Emails]]. Setup automatic email sending triggered by click events, form submits or page load events.
 
 Technical overviews of the library:
 * [[XMPL Library Infrastructure]]. A discussion of the contents of the library

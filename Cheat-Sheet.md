@@ -1,7 +1,7 @@
 This page is intended for developers who are already familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow and as a source for code snippets which can be easily copy and pasted.
 # Download Library 
 1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
-2. Extract it and place it where you keep site dependencies. A `deps` folder under the site root folder is a good choice.
+2. Extract it and place it where you keep site dependencies. A `deps` folder under the site root folder would be a good choice.
 3. Download [jQuery](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Sample%20Site/deps/jquery/jquery-1.10.2.min.js) and place it also where you keep site dependencies. `deps/jquery`, would be a good choice. 
 
 # Download Config File

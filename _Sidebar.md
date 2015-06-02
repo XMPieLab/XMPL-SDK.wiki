@@ -1,3 +1,8 @@
+**[[Home]]**
+
+**[[Cheat Sheet]]**
+
+## User Manual
 **[[Getting Started]]**   
 
 **[[Your First Personalized Page]]** 
@@ -21,5 +26,3 @@
 **[[XMPL Library Infrastructure]]**  
 
 **[[How Does it Work?]]**  
-
-**[[Cheat Sheet]]**

@@ -13,7 +13,7 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 ````html
 <head>
     <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     <script src="./deps/xmp/js/xmp.min.js"></script>
     <script src="./xmpcfg.js"></script>
 </head>

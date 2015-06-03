@@ -32,4 +32,4 @@
 **[[Triggered Emails]]**
 
 ## Reference
-**[[Markup Reference]]**
+**[[Markup reference]]**

@@ -27,6 +27,6 @@
 
 **[[How Does it Work?]]**  
 
-**[[PDF on demand]]**
+**[[PDF on Demand]]**
 
 **[[Triggered Emails]]**

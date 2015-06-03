@@ -56,7 +56,7 @@ In this case also make sure to add all possible ADOR values as class definitions
 Use of expression to determine the class name:
 ````html
 <span 
-xmp-class="{'gold':xmp.r.Membership=='Gold', 'plain':xmp.r.Membership!='Gold'}"> 
+xmp-class="{'gold':xmp.r.Member=='Gold', 'plain':xmp.r.Member!='Gold'}"> 
 Your Text Here </span>
 ````
 In this case also make sure to add the class options to your site css.

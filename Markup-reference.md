@@ -1,6 +1,13 @@
-#basics
+The following provides a full reference for all markup that you can add to your web page when including XMPL.
+
+# setup
+
 ng-app
+
 ng-controller
+
+
+#basics
 {{ }}
 xmp-src
 xmp-href

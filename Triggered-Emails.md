@@ -1,6 +1,6 @@
-**Important! Currently this is not fully implemented, so you can review the doc for getting the impression about available options, but can't use it yet.**
+**Important! Currently this feature is not fully implemented. It is recommended to review this topic in order to learn a about the available options, however it is not available yet.**
 
-You can have the XMPie system send emails as a response to events that occur on your XMPL web page. For example, when a person submits a registration form you can trigger an email that will be sent to your site administrator, or You can send a thank you email when someone submits and refer-a-friend form, to thank them for recommending the site to their friend, or You can automatically trigger a suggestion submit email by attaching a button to an email sending behavior. Lot's of options.
+You can have the XMPie system send emails as a response to events that occur on your XMPL webpage. For example, when a person submits a registration form you can trigger an email that will be sent to your site administrator, or You can send a thank you email when someone submits and refer-a-friend form, to thank them for recommending the site to their friend, or You can automatically trigger a suggestion submit email by attaching a button to an email sending behavior. Lot's of options.
 
 To trigger emails sending on success in submitting a form, you would use a `xmp-success-triggered-email` attribute on your XMPL form element (be it `xmp-refer`,`xmp-update` or `xmp-register` forms). The same attribute can be placed onyour `ng-controller` element, to send an email on success of loading the page. Use `xmp-clicked-triggered-email` attribute on any clickable HTML element to send an email when this element is clicked.
 

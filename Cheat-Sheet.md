@@ -1,7 +1,7 @@
 This page is intended for developers who are familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow, and as a source for code snippets which can be easily copied and pasted.
 # Download the Library 
-1. Download the XMPL library compressed folder from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
-2. Extract it and place it where you keep site dependencies. A `deps\xmp` folder under the site root folder would be a good choice.
+1. Download the XMPL library compressed folder, xmp.zip, from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
+2. Create a`deps\xmp` folder under the site root folder.  Extract the xmp.zip there.
 
 # Download the Config File
 1. In Circle, open the project that you wish to connect to.

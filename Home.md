@@ -22,7 +22,7 @@ Use the following links to get started:
 
 To learn how to use the various library features, use these links:    
 * [[Webpage Personalization]]. Personalize a webpage using ADORs
-* [[Updating Recipient Data]]. Various options for updating to recipient data
+* [[Updating Recipient Data]]. Update to recipient data
 * [[Adding New Recipients through Registration]]. Create registration forms
 * [[Refer a Friend]]. Create pages that enable recipients to refer others to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage

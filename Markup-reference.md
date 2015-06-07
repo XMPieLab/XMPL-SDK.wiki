@@ -73,7 +73,18 @@ Note that you can also used the regular ADORs within the context of a table ADOR
 
 #assets
 
+Assets are content elements, like images and text files, that are installed on the Circle campaign. You can use this assets in your HTML by adding assets specific attributes, like `xmp-image-asset` and providing as their values ADORs that when personalized will have the name of those assets.
+
 ###xmp-image-asset
+
+use `xmp-image-asset` with an `img` element to set it with an image which is an asset from the Circle project. The value of the `xmp-image-asset` attribute is an ADOR reference, which value for a recipient will be an asset name.
+
+For example, the following set the image with an asset which is the value of the `xmp.r.MyAdor` ADOR:
+
+````html
+<img xmp-image-asset="xmp.r.MyAdor"/>
+````
+
 ###xmp-text-asset
 ###xmp-html-asset
 

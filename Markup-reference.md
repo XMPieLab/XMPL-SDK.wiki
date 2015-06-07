@@ -228,7 +228,12 @@ Read more on how to use this element and create custom GUI in [[PDF on Demand]].
 
 #email
 
+Email sending may be triggered by placing `xmp-clicked-triggered-email` attributes on areas where click should send an email, as well as defining `xmp-success-triggered-email` on form/page controller. The attributes below control emails sending.
+
 ###xmp-email
+
+`xmp-email` elements defined shared configurations of emails sending. Define them with an ID so that this ID can be used for email sending attributes to refer to these configurations. Read more about `xmp-email` shared configurations in [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
+
 ###xmp-unsubscribe
 ###xmp-clicked-triggered-email
 

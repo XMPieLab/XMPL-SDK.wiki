@@ -8,7 +8,7 @@ You can see a sample for a web page with PDF downloads in [here](https://github.
 
 To add a PDF download you must first add to your Circle campaign one or more XMPie print documents, an InDesign (.indd) or XLIM  (.indx) file with XMPie ADORs planted into it. The document should match the plan of the project and define a generic template for the personalized piece. It will then become available for using in your website.
 
-# Web page usage
+# Webpage Usage
 
 In the website add the `xmppdfondemand` element to create a button that the site visitor can press on in order to generate the PDF. For example:
 
@@ -25,7 +25,7 @@ Two attributes of interest for this element:
 
 That's all. Didn't say it was going to be complicated ;)
 
-# Customizing the download GUI
+# Customizing the Download GUI
 
 You can completely change how the GUI looks like. This requires some basic Angular knowledge, which will be provided here.
 

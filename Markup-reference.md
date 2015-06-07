@@ -86,9 +86,16 @@ For example, the following set the image with an asset which is the value of the
 ````
 
 ###xmp-text-asset
+
+use `xmp-text-asset` with an HTML element to set its internal text to be the contents of a text asset. The text asset is hosted on the Circle project, and the value of the attribute is an ADOR name. When the page is loaded, The ADOR is evaluated for the recipient and the result value is an asset name. The asset is fetched, and the text becomes the element text.
+
 ###xmp-html-asset
 
+use `xmp-html-asset` with an HTML element to set its inner HTML to be the contents of an HTML asset. The HTML asset is hosted on the Circle project, and the value of the attribute is an ADOR name. When the page is loaded, The ADOR is evaluated for the recipient and the result value is an asset name. The asset is fetched, and the HTML content becomes the element internal HTML.
+
 #forms
+
+There are several built in forms that XMPL provides. The forms can be used to register a new recipient, update and existing recipient data, or refer the campaign to a friend. Each form contains multiple input fields that are connected to matching ADORs (write ADORs) using the `xmp-write-ador` attribute. When the form is submitted, by pressing a submit button placed in the form (no need to define a click event or target, This is done automatically), the relevant activity is carried out (e.g. create a new recipient). As a result of the activity you may want to redirect to another page, or run a method, review [[#success/failure behavior modifiers]]
 
 ###xmp-write-ador
 ###xmp-update

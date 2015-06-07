@@ -1,8 +1,8 @@
 **Important! Currently this feature is not fully implemented. It is recommended to review this topic in order to learn a about the feature, however it is not yet available for use.**
 
-You can easily add to your website the ability to generate a personalized PDF on demand. For example, you have a button, that upon pressing will generate a downloadable tour guide based on the recipient selections of restaurants, attraction areas and other choices in the web site, added with the personal data that you already have about them in your DB.
+You can easily add to your website the ability to generate a personalized PDF on demand. For example, you have a button, that when clicked will generate a downloadable tour guide based on the recipient's selections of restaurants, attraction areas and other choices in the website, added with personal data that you already have about them in your database.
 
-You can see a sample for a web page with PDF downloads in [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/pdfOnDemand.html).
+You can see a sample for a webpage with PDF downloads [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/pdfOnDemand.html).
 
 # Initial Setup
 
@@ -10,20 +10,18 @@ To add a PDF download you must first add to your Circle campaign one or more XMP
 
 # Webpage Usage
 
-In the website add the `xmppdfondemand` element to create a button that the site visitor can press on in order to generate the PDF. For example:
+In the website, add the `xmppdfondemand` element to create a button that the site visitor can click on in order to generate the PDF. For example:
 
 ````html
 <xmppdfondemand xmp-document-id ="1" xmp-button-title="Welcome"/>
 ````
 
-The element will create a simple button with the title "Welcome". Upon pressing it will generate a personalized PDF based on the document template which id is "1". While waiting for the PDF to be generated the button will become an animated waiting signal, and when done the PDF will be automatically downloaded.
+The element will create a simple button with the title "Welcome". Upon clicking it will generate a personalized PDF based on the document template whose ID is "1". While waiting for the PDF to be generated, the button will become an animated waiting signal, and when done the PDF will automatically download.
 
-Two attributes of interest for this element:
+Two attributes are of interest for this element:
 
-- `xmp-document-id` - The document template ID. It will indicate a circle project document which should be used for generating the personalized PDF for the viewing recipient.
-- `xmp-button-title` - The button title.
-
-That's all. Didn't say it was going to be complicated ;)
+- `xmp-document-id` - The document template ID. It will indicate the document in the Circle project which should be used for generating the personalized PDF for the viewing recipient.
+- `xmp-button-title` - The title of the button.
 
 # Customizing the Download GUI
 

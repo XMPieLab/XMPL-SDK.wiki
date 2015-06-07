@@ -95,7 +95,7 @@ use `xmp-html-asset` with an HTML element to set its inner HTML to be the conten
 
 #forms
 
-There are several built in forms that XMPL provides. The forms can be used to register a new recipient, update and existing recipient data, or refer the campaign to a friend. Each form contains multiple input fields that are connected to matching ADORs (write ADORs) using the `xmp-write-ador` attribute. When the form is submitted, by pressing a submit button placed in the form (no need to define a click event or target, This is done automatically), the relevant activity is carried out (e.g. create a new recipient). As a result of the activity you may want to redirect to another page, or run a method, review [[#success/failure behavior modifiers]]
+There are several built in forms that XMPL provides. The forms can be used to register a new recipient, update and existing recipient data, or refer the campaign to a friend. Each form contains multiple input fields that are connected to matching ADORs (write ADORs) using the `xmp-write-ador` attribute. When the form is submitted, by pressing a submit button placed in the form (no need to define a click event or target, This is done automatically), the relevant activity is carried out (e.g. create a new recipient). As a result of the activity you may want to redirect to another page, or run a method, review [Success/Failure behavior modifiers](https://github.com/XMPieLab/XMPL-SDK/wiki/Markup-reference#successfailure-behavior-modifiers) for the avialable options for post submit behavior.
 
 ###xmp-write-ador
 ###xmp-update

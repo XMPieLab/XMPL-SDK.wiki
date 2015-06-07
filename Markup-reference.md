@@ -39,8 +39,37 @@ The `xmp-href` attribute can be used in an `a` (anchor) element to declare a var
 The example shows two methods of using `xmp-href`. The first - the ADOR contains the full URL to the target page, and the second - the ADOR contains part of the URL to the target page.
 
 ### xmp-class
+
+`xmp-class` can be used to determine the css classes applied to an HTML element. Being an alias of the angular [`ng-class`](https://docs.angularjs.org/api/ng/directive/ngClass), it can use ADOR values directly as class names, or determine class names based on an ADOR dependent condition. For example:
+
+````html
+<span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
+<span 
+xmp-class="{'gold':xmp.r.Member=='Gold', 'plain':xmp.r.Member!='Gold'}"> 
+Your Text Here </span>
+````
+
+The first usage sets the class to be the value of `xmp.r.MyStyle`. The second form determines the class name - either `gold` or `plain` based on a condition, which uses the `xmp.r.Member` ADOR.
+
 ### xmp-show
+
+`xmp-show` attribute can be added to any HTML element to determine whether it is visible or not. The attribute value should be an ADOR name, which value is `true` or `false`. 
+
 ### xmp-repeat
+
+`xmp-repeat` is intended to be used with Table ADORs. Table ADOR values are arrays of items where each item is a dictionary containing keys for the table columns, with matching values for the items. Use `xmp-repeat` on an HTML element to create duplicates of it based on the amount of items in the Table ADOR value. Each row can locally use the row item. For example:
+
+````html
+<ul>
+    <li xmp-repeat="item in xmp.r['Courses']">
+    ({{item['ID']}}) {{item['Name']}} - {{item['Hours']}} hours
+    </li>
+</ul>
+````
+
+The above HTML segment creates a list with item per row of `xmp.r['Courses']`. Each row is represented by `item`, as defined in the `xmp-repeat` expression. Inside the element the `item` properties are used, where a property is defined by the table ADOR columns. 
+
+Note that you can also used the regular ADORs within the context of a table ADOR, providing personalized customization.
 
 #assets
 

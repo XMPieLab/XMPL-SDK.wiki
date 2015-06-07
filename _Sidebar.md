@@ -7,7 +7,7 @@
 
 **[[Your First Personalized Page]]** 
  
-**[[Web Page Personalization]]**  
+**[[Webpage Personalization]]**  
 
 **[[Updating Recipient Data]]**  
 

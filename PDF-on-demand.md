@@ -1,4 +1,4 @@
-**Important! Currently this is not fully implemented, so you can review the doc for getting the impression about available options, but can't use it yet.**
+**Important! Currently this feature is not fully implemented. It is recommended to review this topic in order to learn a about the feature, however it is not yet available for use.**
 
 You can easily add to your website the ability to generate a personalized PDF on demand. For example, you have a button, that upon pressing will generate a downloadable tour guide based on the recipient selections of restaurants, attraction areas and other choices in the web site, added with the personal data that you already have about them in your DB.
 

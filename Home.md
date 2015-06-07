@@ -33,7 +33,7 @@ To learn how to use the various library features, use these links:
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.
 
 Technical overviews of the library:
-* [[XMPL Library Infrastructure]]. A discussion of the contents of the library
+* [[XMPL Library Infrastructure]]. Discussion of the contents of the library
 * [[How Does it Work]]. Explanation of how an XMPL webpage works
 
 Reference:

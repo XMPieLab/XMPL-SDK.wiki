@@ -234,8 +234,15 @@ Email sending may be triggered by placing `xmp-clicked-triggered-email` attribut
 
 `xmp-email` elements defined shared configurations of emails sending. Define them with an ID so that this ID can be used for email sending attributes to refer to these configurations. Read more about `xmp-email` shared configurations in [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
 
-###xmp-unsubscribe
 ###xmp-clicked-triggered-email
+
+`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email toucchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects of sending the email, such as from and to addresses. Read more about sending triggered emails in [[Triggered Emails]]
+
+###xmp-unsubscribe
+
+`xmp-unsubscribe` attribute should be placed on a clickable content in an unsubscribe page. When the content is clicked it can change the email subscription status for the current recipient. Its value, can be `true` or `false`
+sets the status. the parameters controlling subscription are passed via the URL of the web page
+and their description is out of scope of this library, but rather an internal XMPie method.
 
 #forced async loading
 

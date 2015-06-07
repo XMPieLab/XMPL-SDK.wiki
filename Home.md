@@ -21,13 +21,13 @@ Use the following links to get started:
 * [[Your First Personalized Page]]. How to create a simple personalized webpage
 
 To learn how to use the various library features, use these links:    
-* [[Webpage Personalization]]. How to personalize a webpage with ADORs
-* [[Updating Recipient Data]]. Various options for causing updates to recipient data
+* [[Webpage Personalization]]. Personalize a webpage using ADORs
+* [[Updating Recipient Data]]. Various options for updating to recipient data
 * [[Adding New Recipients through Registration]]. Create registration forms
-* [[Refer a Friend]]. Create pages that allow recipients to refer other persons to your site
+* [[Refer a Friend]]. Create pages that enable recipients to refer others to your site
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. Gather information about user interaction with the site
-* [[XMPL Controllers]]. A deeper look into the objects controlling the XMPL page behavior, and how to utilize them for implementing more advanced behaviors
+* [[XMPL Controllers]]. A deep look into objects that control the XMPL page behavior, and how to utilize them for implementation of advanced behavior
 * [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code
 * [[PDF on demand]]. Add automatically generated personalized PDFs to your webpage
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.

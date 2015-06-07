@@ -68,6 +68,6 @@ Usage for this configuration is defined in the registration form, which can be f
  <form xmp-update xmp-success-triggered-email="update" xmp-success-url="index.html">
 ````
 
-`xmp-success-triggered-email` uses `update` as its value which means that the sent email will be according to the configuration defined in the email configuration with `update` id.
+`xmp-success-triggered-email` uses `update` as its value, which means that the sent email will be according to the configuration defined in the email configuration with `update` id.
 
-Note that you use the same attribute to define reference to an email configuration or to a touchpoint ID. The way this works is that first the email configurations are checked for the referred ID. If there is no match, it will be assumed that this is a touchpoint ID.
+Note that you need to use the same attribute to define reference to an email configuration or to a touchpoint ID. First the email configurations are checked for the referred ID. If there is no match, it is assumed that this is a touchpoint ID.

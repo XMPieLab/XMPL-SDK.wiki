@@ -246,9 +246,29 @@ and their description is out of scope of this library, but rather an internal XM
 
 #forced async loading
 
+When a personalized page is loaded the ADOR references for it are scanned and later the page requests the values of these ADORs for the viewing recipient. Some ADORs, like uImage based image ADORs take a long time to compute, and are therefore loaded asynchronously, automatically displaying a *loading* indicator until the image is loaded.
+
+In some cases you may want to control the ADOR loading so that even if they are not uImage they are loaded asynchronously, as they take a long time to compute. The `xmp-async` and `xmp-load-async-ador` help you control whether some ADORs should be fetched asynchronously. 
+
 ###xmp-async
+
+The `xmp-async` attribute can be added to an element (with no value) to denote asynchronous load for this element.
+Each ADOR defined by another attribute in an element that has `xmp-async` attribute will be fetched not by the regular ADOR getting, but rather a request is sent per `xmp-async` element for the ADORs that are referred in its attributes.
+
+Note, that `xmp-async` does not affect child elements. Children elements will have their ADORs fetched with the initial load. if you want to wait for children too, have them define `xmp-async` as well.
+
+While the ADORs are loaded for the element, it will change its appearance. A `DIV` element will appear next to the element, now hidden. When loading is ended, the element will be removed and the original element shown.
+
+You can control the appearance of the loading element with two attributes that you can place on the original element (one with `xmp-async`):
+
+- `xmp-async-busy-class` - if defined, this class name will be defined as class for the loading element. Through this class you can control it's view aspects
+- `xmp-adapt-progress-size` - if defined then the dimensions of the loading object will be equal to the dimensions of the original element at loading time.
+
 ###xmp-load-async-ador
 
+Adding `xmp-load-async-ador` attribute to your element (normally the one that holds the `ng-controller` attribute), and providing as its value one or more ADOR names (separated by comma), will declare these ADORs for loading asynchronously. These ADORs will not be loaded as part of the initial ADORs getting for the recipient. Rather they will be loaded using Asynchronous job. This is good for ADORs that take long time to compute.
+
+As oppose to using `xmp-async` attribute, using `xmp-load-async-ador` has no direct visual effect on the element that defines it (and also - only the ADORs declared by this attribute are loaded asynchronously - not all attributes defined on this element).
 
 #page load behavior tweaks
 

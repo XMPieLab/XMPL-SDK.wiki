@@ -202,7 +202,15 @@ The attribute value should be javascript code to run (much like `ng-click` attri
 #social media share
 
 ###xmp-facebook-share
+
+`xmp-facebook-share` can be attached to a button so that when it is clicked the Facebook share window comes up. The data in the sharing window - target URL, description, displayed image and such - are defined via extra attributes that may also be affected by ADORS. Use it as a method to recommend your campaign to others through the recipient Facebook wall.
+
+For more details read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#posting-on-facebook-feed).
+
 ###xmp-twitter-share
+
+`xmp-twitter-share` can be added to an anchor, or button, to establish twitter sharing behavior. When the button is clicked window comes up allowing the recipient to share info in their twitter account.
+Extra attributes on the element are used to define the message and reference URL. To learn more about this capability read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#sharing-through-twitter).
 
 #pdf on demand
 

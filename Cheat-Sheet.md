@@ -72,8 +72,8 @@ Show a tag only if the expression is true:
 #### Table ADOR
 ````html
 <ul>
-    <li xmp-repeat="item in xmp.r['Courses']">
-	({{item['ID']}}) {{item['Name']}} - {{item['Hours']}} hours
+    <li xmp-repeat="item in xmp.r['Fuel Consumption']">
+        {{item.Date}}:  {{item.Liter}} Liters                       
     </li>
 </ul>
 ````

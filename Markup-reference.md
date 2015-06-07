@@ -136,21 +136,68 @@ The form definition has `xmp-refer`, making it a refer form. The only input fiel
 
 #success/failure behavior modifiers
 
+The attributes described in this section determine the behavior of the page in 4 possible scenarios:
+
+1. page load
+2. refer form submit
+3. register form submit
+4. update form submit
+
+In each of these cases the action may succeed or fail, and you would like to define how the page should behave in this case. There are several attributes to do that. For example, `xmp-success-url` determines a location to navigate to on successful completion of the activity.
+
+You may define these attributes on the relevant object - on the form element for form activities and on the ng-controller element for the page loading activity.
+
+Particularly to forms, you may optionally define the attributes on the submit button(s) instead of on the form. Using this method you can define different behaviors for multiple submit buttons under the same form.
+
 ###xmp-success-triggered-email
+
+`xmp-success-triggered-email` can be added to trigger an email send when the activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email,  or shared email configuration ID as defined by an `xmp-email` element. You can also define customizationw on top of the predefined value (for example, you can override the from address for the email). For more details read [[Triggered Emails]].
+
 ###xmp-success-url
+
+Add `xmp-success-url` to an element so that when the matching action is successfully completed, a navigation will occur to a new website. The URL is defined by the value of the attribute.
+
 ###xmp-failure-url
+
+Add `xmp-failure-url` to an element so that when the matching action fails to complete, a navigation will occur to a new website. The URL is defined by the value of the attribute.
+
 ###xmp-success-track-action
+
+Add `xmp-success-track-action` to create a tracked event upon successful completion of the activity. The attribute value should have the tracked action name. For more information read [[Web Analytics]].
+
 ###xmp-failure-track-action
+
+Add `xmp-failure-track-action` to create a tracked event upon failure to complete the. The attribute value should have the tracked action name. For more information read [[Web Analytics]].
+
 ###xmp-success-js
+
+Add `xmp-success-js` to run javascript code upon successful completion of the activity. The attribute value should be javascript code to run (much like `onclick` attribute).
+
 ###xmp-success-ng
+
+Add `xmp-success-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (such as the `xmp` data structure).
+
+The attribute value should be javascript code to run (much like `ng-click` attribute).
+
 ###xmp-failure-js
+
+Add `xmp-failure-js` to run javascript code when the activity failes. The attribute value should be javascript code to run (much like `onclick` attribute).
+
 ###xmp-failure-ng
+
+Add `xmp-failure-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (such as the `xmp` data structure).
+
+The attribute value should be javascript code to run (much like `ng-click` attribute).
 
 #tracking
 
 ###xmp-tracking-page-name
+
+`xmp-tracking-page-name` attribute should be placed on the top level element, containing the controller element (with either `XMPAnonymousPage` or `XMPPersonalizedPage`). Its value will be the page name for purposes of tracking. Any tracking done in the page, either via `xmp-tracking-action`, `xmp-success-track-action` or `xmp-failure-track-action` will have this attribute value as the page name.
+
 ###xmp-tracking-action
 
+`xmp-tracking-action` can be used on a button, input fields or other types of HTML element to create a tracked event if they are clicked, or edited. The value of the attribute is the action name with optional extra parameters. You can read more about using this activity [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Analytics#tracking-general-activity-on-the-page).
 
 #social media share
 

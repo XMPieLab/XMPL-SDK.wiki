@@ -12,7 +12,7 @@ To set up the sending of emails, you must create email touchpoints in your Circl
 
 # Webpage Setup
 
-Depending on when you are looking to trigger an email send, you will use either one of the email attributes:
+Use either of the email attributes, depending on when you wish to trigger an email to be sent:
 - Add `xmp-clicked-triggered-email` to an element that when clicked, an email will be sent.
 - Add `xmp-success-triggered-email` to either a form element that has `xmp-update`, `xmp-refer` or `xmp-register` attributes, to trigger an email when the form submit is successfully finished, or to an element with `ng-controller` of either `XMPAnonymousPage` or `XMPPersonalizedPage` in order to trigger an email to be sent when successfully loaded.
 

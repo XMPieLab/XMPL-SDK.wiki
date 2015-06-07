@@ -62,7 +62,7 @@ The following is an example definition of `xmp-email`:
 
 The configuration uses touchpoint `E4`, and defines customization for the subject of the email and the target email address. It's ID is `update`. This email is intended to be sent to the site administrator when a new person registers.
 
-Usage for this configuration is defined in the registration form, which can be found [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L14)):
+Usage for this configuration is defined in the registration form, which can be found [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L14):
 
 ````html
  <form xmp-update xmp-success-triggered-email="update" xmp-success-url="index.html">

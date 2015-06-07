@@ -37,4 +37,4 @@ Technical overviews of the library:
 * [[How Does it Work]]. Explanation of how an XMPL webpage works
 
 Reference:
-* [[Markup reference]] - Reference for all attributes, elements and expressions that can be used in XMPL
+* [[Markup reference]] - Reference to all attributes, elements and expressions that can be used in XMPL

@@ -112,3 +112,34 @@ And the form is as follows:
                        value="save" xmp-success-url="thanks.html">
 	</form> 
 ````
+
+
+# Method
+To add a method, you can use angular controllers.
+
+Add the script.
+````html
+
+        <script>
+            //adding a controller and method to the xmp.app
+            var app = angular.module('xmp.app');
+            app.controller('FuelCalc', function($scope) {
+                $scope.fuelSum = function() {
+                    var sum = 0;
+                    angular.forEach($scope.xmp.r['Fuel Consumption'], function(value,key) {
+                            sum = sum + Number(value.Liter);
+                    }); //for each
+                    return sum;
+                };
+
+                $scope.sum = 100;
+            }); //controller
+        </script>
+````
+
+Use the method in the body of the html.
+````html
+<div ng-controller="FuelCalc">
+       Your total consumption is {{fuelSum()}} Liters
+</div>
+````

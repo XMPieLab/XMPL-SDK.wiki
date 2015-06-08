@@ -21,6 +21,8 @@
 
 **[[XMPL Controllers]]**  
 
+**[[XMPL Services]]**
+
 **[[JavaScript Access]]**  
 
 **[[XMPL Library Infrastructure]]**  

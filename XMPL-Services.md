@@ -99,4 +99,4 @@ The `login` method sets up the service token automatically on its member access 
 
 A shortcut is available with `getRecipientADORs` that allows running this method and login together, so there's no need to make two calls.
 
-For more information about the available methods read [[xmpResource reference]]
+For more information about the available methods read [[xmpResource reference]].

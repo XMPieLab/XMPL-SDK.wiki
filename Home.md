@@ -39,3 +39,4 @@ Technical overviews of the library:
 
 Reference:
 * [[Markup reference]] - Reference to all attributes, elements and expressions that can be used in XMPL
+* [[xmpResource reference]] - Reference to the XMPL services layer

@@ -35,3 +35,5 @@
 
 ## Reference
 **[[Markup Reference]]**
+
+**[[xmpResource reference]]**

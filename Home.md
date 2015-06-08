@@ -28,6 +28,7 @@ To learn how to use the various library features, use these links:
 * [[Social Media Tags]]. Add social media sharing to your webpage
 * [[Web Analytics]]. Gather information about user interaction with the site
 * [[XMPL Controllers]]. Gain a deep look into objects that control the XMPL page behavior, and learn how to utilize them for implementation of advanced behavior
+* [[XMPL Services]]. Learn how to use XMPL services in your page code
 * [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code
 * [[PDF on demand]]. Add automatically generated personalized PDFs to your webpage
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.

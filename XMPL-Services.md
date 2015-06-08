@@ -1,1 +1,5 @@
-hello!
+The XMPL controllers connect to the XMPL server through a services layer named `xmpResource`. `xmpResource` is an AngularJS service that connects to the XMPL server REST calls to implement functionality such as getting ADOR and updating ADOR values, adding new recipients and performing general project queries like fetching the email documents list. The service has a method for each any function of XMPL.
+
+The `xmpResoruce` service can be valuable to the web page coder who wishes to implement behaviors that go beyond what the XMPL controllers provide. In fact, it can be used by itself in pages that do not contain XMPL controllers or attributes at all, or even in pages that are not angular JS based, with plain Javascript calls.
+
+This entry will discuss how to setup `xmpResource` in case you are using it in your AngularJS application. To learn how to use it in plain Javascript read [[JavaScript Access]]. For method listing read [[xmpResource Reference]].

@@ -272,9 +272,41 @@ As oppose to using `xmp-async` attribute, using `xmp-load-async-ador` has no dir
 
 #page load behavior tweaks
 
-###xmp-update-on-page-load
 ###xmp-cloak
+
+When using the XMPL controllers, `XMPAnonymousPage` and `XMPPersonalizedPage`, the initial login or loading of ADORs takes a little time. If you want to hide areas of your page until it is done, apply to them the attribute `xmp-cloak`. The XMPL CSS file defines anything with this attribute to `display:none`, and when the page is loaded the directive definition for `xmp-cloak` removes itself, so the areas are now shown. (if you don't include the XMPL css file, create relevant definitions in your own css). 
+
+This practice is quite similar to the Angular `ng-cloak`. Note that on areas using `xmp-cloak` do not require an extra `ng-cloak`, as the event causing `xmp-cloak` to be removed comes after `ng-cloak` removal event.
+
+###xmp-update-on-page-load
+
+You may want to update values for a recipient as soon as the page loads. To do this define `xmp-update-on-page-load` elements. For example:
+
+````html
+<xmp-update-on-page-load xmp-ador="xmp.r['Visited']" xmp-value="1"/>
+````
+The example saves the value `1` to the `Visited` ADOR. 
+
+Two attributes to such elements:
+`xmp-ador` - a reference to the ADOR to which to save the value
+`xmp-value` - the value to save
+
+Note that `xmp-value` may be an expression (angular expression), and it is evaluated when page load is finished - so ADOR values may be used.
+
 ###xmp-load-ador
+
+Use `xmp-load-ador` as an attribute anywhere within the controller element to declare ADORs for loading. Its value should be a comma separated list of ADOR references. 
+
+Normally you don't have to do this as the controllers scan their content for ADOR references on load time (plain regex search). However in some scenarios the ADOR references won't be available at this point. For example, if you are using ADORs outside of the XMPL controller (in case of sharing the `xmp` element), you will want want to declare them so that they are fetched.
+
 ###xmp-load-ador-timeout
+
+Use `xmp-load-ador-timeout` attribute on the controller element to define a general timeout for all requests going to the XMPL server. value should be the number of milliseconds to wait. 
+
 ###xmp-no-caching
+
+Use `xmp-no-caching` attribute on the controller element (with no value) to note that there should be no caching done for get requests. The XMPL server caches ADOR get request, and resets them based on XMPL system updates (like when write ADORs are executed). If you use methods outside of XMPie to update data for the particular project, use this attribute to turn off caching, so that data would always be up to date. It is normally preferred to avoid that, for performance reasons.
+
 ###xmp-turn-off-default-error
+
+When there is an error in either page load or form submit then the XMPL controller controlled ares will be covered with a *friendly* error page providing details about the error (mainly HTTP data). This is provided to make sure devs note that there are errors. If you want to turn it off, place `xmp-turn-off-default-error` attribute (no value) on the controller element.

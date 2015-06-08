@@ -68,6 +68,7 @@ and looks like this:
 `xmpResource` uses the access data provided in configuration or on a per call basis to communicate with an XMPL server.
 
 The access data contains two member initially:
+
 1. `url` - The URL of the XMPL server to communicate with
 2. `accessToken` - Identifying the project which should provide the data - recipients, assets, etc.
 
@@ -97,3 +98,5 @@ xmpResource.login();
 The `login` method sets up the service token automatically on its member access object.
 
 A shortcut is available with `getRecipientADORs` that allows running this method and login together, so there's no need to make two calls.
+
+For more information about the available methods read [[xmpResource reference]]

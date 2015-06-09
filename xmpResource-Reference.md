@@ -73,9 +73,53 @@ Other members that can be set at configuration time in the same manner are:
 
 Any of the initial configuration options becomes a member of the same name of `xmpResource` that you can access and modify at any later time.
 
-#methods
-general comment [access data, callbacks, promise]
-login
+#Methods
+
+The `xmpResource` methods carry out some data retrieve or manipulation over the data at the remote server. Using an underlying AngularJS `resource` object, They are all performing asynchronous HTTP calls (at least by default) and return *promise* objects. If you are familiar with Angular JS *promise* objects, you can use the result like you do with other *promise* objects. In addition any such method accepts callback for both success and failure scenarios, and allow you to implement using the call result in this manner instead of *promises*.
+
+All methods require the existence of access data, either as a default defined in `xmpResource.access` member (which you setup through `config` or directly on the member) OR that you passed to the method as an option.
+Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining `login` with to save the need for two calls - but other cases **require** an initial call to login. Important - call `login` only once. When you already have the `serviceToken` then for the page session it is no longer required to make another call.
+
+## login 
+
+**Prototype**: 
+````javascript
+login(
+    inChachedServiceToken,
+    inCachedRID,
+    inWithRIDDeciphering,
+    inOptions,
+    inRunWhenSuccess,
+    inRunWhenFailed)`
+````
+
+**Parameters**:
+- `inChachedServiceToken`: [optional, null] A cached service token from a previous call to login, server may return it if not expired 
+- `inCachedRID`: [optional, null] A cached recipient ID from a previous call to login, if passed then RID deciphering will use it as the returned RID in case one cannot be deciphered from the URL
+- `inWithRIDDeciphering`: [optional, false], Boolean, determining whether login should try to decipher a recipient ID from the page URL in addition to returning the service Token. This is good for pages using URLs in the form of XMPie page URLs, in which case the call can retrieve the intended recipient ID.
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used for the login instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call with the result.
+
+**Return value**:    
+a Promise object:
+````javascript
+{
+    serviceToken:the_service_token,
+    recipientID:the_recipient_id
+} 
+````
+
+`serviceToken` has the fresh service token, that should be added to the access object.
+`recipientID` has the recipient ID in case `inWithRIDDeciphering` is true.
+
+**Description**:
+Login is the first call to the service, aiming to get a service token.
+In addition, if passing a site URL it can retrieve a recipient ID from it, if formed like XMPie purls.
+The method accepts previous cached RID and service token - pass null if there's no such cache. `inWithRIDDeciphering` will tell the method to ask for RID deciphering from the current site url. Pass false if you don't want such deciphering - do that, as the server will fail if the URL misfits.
+
+For the sake of convenience, `xmpResoruce.access.serviceToken` is set with the retrieved token. This will allow calling	later methods without having to pass it in the options structure (as is the case for service URL and access token which are normally	configured in the initial configure method).
+
+
 
 #get recipient data
 ##getRecipientADORs

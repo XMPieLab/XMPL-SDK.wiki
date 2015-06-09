@@ -49,15 +49,29 @@ Note that `serviceToken` is missing. `serviceToken` is not initially provided. I
 
 Another note. For some methods (where specified) your `accessToken` member is not just the identifier provided in the `xmpcfg.js` file. Rather, to make the call you are required to also prefix the access token with a temporary `circle` token that is dependent on a user login. This is not the case for most methods, and is explained below in [Extra Circle token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token).
 
-#configuration and properties
+#Configuration and properties
 	
-	options when configuring:
-		access
-		timeoout
-		debugEnabled
-		dontCacheGets
-	
-	later configuration through members
+`xmpResource` allows for an optional configuration. You can configure it in your module definition, using the `config` method of an AngularJS module. For example, the following configures default access data per the `access:xmpcfg` object defined in xmpcfg.js:
+
+````javascript
+var myApp = angular.module('myApp', ['xmp.services'])
+.config(['xmpResourceProvider', function(inProvider) {
+	// xmpcfg.access is defined externally at the xmpcfg.js
+    inProvider.configure({
+      access:xmpcfg.access
+    });
+}]);
+````
+
+This sets up a default access object that `xmpResource` can use to access the remote server.
+Other members that can be set at configuration time in the same manner are:
+
+* `timeout` - Timeout for HTTP requests. In milliseconds.
+* `debugEnabled` - Enable debug messages for library. Will be written to console.
+* `dontCacheGets` - Instruction to avoid caching get requests. Use this in case that you are updating the Project data outside of XMPL methods (for example, if the data source is a SQL server that you update from another source).
+
+
+Any of the initial configuration options becomes a member of the same name of `xmpResource` that you can access and modify at any later time.
 
 #methods
 general comment [access data, callbacks, promise]

@@ -85,12 +85,12 @@ Note that initially (As the page loads) the access data contains only the `url` 
 **Prototype**: 
 ````javascript
 login(
-    inChachedServiceToken,
-    inCachedRID,
-    inWithRIDDeciphering,
-    inOptions,
-    inRunWhenSuccess,
-    inRunWhenFailed)`
+    [inChachedServiceToken],
+    [inCachedRID],
+    [inWithRIDDeciphering],
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
 ````
 
 **Parameters**:
@@ -120,10 +120,103 @@ The method accepts previous cached RID and service token - pass null if there's 
 
 For the sake of convenience, `xmpResoruce.access.serviceToken` is set with the retrieved token. This will allow calling	later methods without having to pass it in the options structure (as is the case for service URL and access token which are normally	configured in the initial configure method).
 
-
-
 #get recipient data
 ##getRecipientADORs
+**Prototype**: 
+````javascript
+getRecipientADORs(
+    inRecipientID,
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inRecipientID`: The recipient ID of the recipient for whom to get the ADORs
+- `inOptions`: [optional, null] options object. See below for details
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a key value mapping where the key is the ADOR name, and the value is the result. For example:
+
+````javascript
+{
+    "first name":"gal",
+    "last name":"kahana",
+    "courses":[
+       {"name":"calculus","hours":"8"},
+       {"name":"logic","hours":"4"},
+       {"name":"C++","hours":"10"}
+    ]
+}
+````
+The result returns `first name` and `last name` ADORs, which are regular values, and `courses` which is a table ADOR - represented as an array with key value objects for each item.
+
+**Description**: 
+
+getRecipientADORs requests ADOR values for `inRecipientID` per the `inOptions` options structure provided.
+options may have:    
+* `access` [optional] - access data for the call. If null will use the service default.
+* `adors` [optional] - array of requested ADORs. if not provided, all ADORs will be retrieved
+* `async` [optional] - if not passed, a result is returned that when complete will have the recipient data key/value object. if true, an async request will start a query job on the server, and return with a job ID. 
+later that ID may be requeried mutliple times with `getRecipientQueryStatus`. 					`getRecipientQueryStatus` will return a status. when the status is ready it will also return the key value pair that are the recipient values for the ADORs list.
+* `login` [optional] - login data, for login + query
+* `resolved` [optional] - array of ador names. Adors in this list should go through asset resolving. Note that it may be that 'resolved' will appear but 'adors' will not
+* `noCache` [optional] - boolean. don't use cache for this retrieve
+* `idIsIndex` [optional] - boolean. Notes that the recipient ID passed is actually not its ID, but rather its index in the arbitrary collection of recipients. This should be used for simple iterations, from 0 to the recipients count which can be retrieved through `getRecipientsCount`.
+
+returned result, if non-async, is a dictionary of key-value, where a key is ADOR name, and value is the ADOR value. If async, will return job id, status, and if done, also the dictionary with key-value providing the ADOR names/values.
+
+####uImage
+
+Note that in case of ADORs that are implemented as uImage, the return value will not be a string, but rather an object defining	an async job, like this:    
+````javascript
+{
+    "uImage":true,
+    "jobID":THE_ASYNC_JOB_ID,
+    ["status":CURRENT_STATUS]
+}
+````
+
+* 'uImage' is a flag to mark this object as uImage (this will enable future devs).
+* 'jobID' is an async job id started for this uImage calculation.
+* 'status' is an optional data providing
+
+If this is the case, use an async job loop to wait for the actual value. See `getRecipientQueryStatus` for getting status and final value.
+
+
+####login
+
+`getRecipientADORs` may be optionally used for login, and spare the need for an initial `login` call. This is useful when the page calls `getRecipientADORs` as an initial,mostly, phase, to save the need for extra REST call.  
+in this case pass the login requirements via the `inOptions` structure:
+
+````javascript
+inOptions = 
+{
+    ....
+    login:{
+        cached:	{
+	    serviceToken:inChachedServiceToken,
+	    recipientID:inCachedRID
+        }
+    }
+}
+````
+	
+Note that in this cases `inRecipientID` will be NULL as you don't have it yet. [it is determined by login]
+
+When using this form of login the return result will be an object with two members:
+* `login` - login result, like this:
+````javascript
+{
+    serviceToken:the_service_token,
+    recipientID:the_recipient_id
+}
+````
+
+* `result` - ADORs collection.
+
 ##getRecipientsCount
 ##getRecipientsIDFromIndex
 ##getRecipientQueryStatus

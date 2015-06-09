@@ -565,9 +565,49 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 **Description**: 
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
-
 #generation jobs
+The next couple of methods allow for the generation and fetching of Personalized PDFs. Document IDs for generating the jobs may be known in advanced or dynamically fetched with `getDocuments`. Then start a generation job with `startGenerationJob`, track its status occasionally with `getGenerationJobStatus` and finally fetch the end result with `getGeneratedFileFetchingURL` or `fetchGeneratedFile`.
+
+Note that the underlying REST protocol allows also the generation of document packages using these methods. This usage goes beyond the scope of `xmpResource` and is therefore not described here.
+
 ##startGenerationJob
+**Prototype**: 
+````javascript
+startGenerationJob(
+    inDocumentID,
+    inOptions,
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inDocumentID: Document ID to start generation for.
+- `inOptions`: Options object is required, and contains `recipientID` that provides the recipient ID to create the PDF for. In addition it may contain an `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a status of the starting job:
+
+````javascript
+{
+    jobID: /* the job id*/,
+    status: /*either 0 (done success),1 (in progress) or 2 (done error)*/
+    [generatedFileID]: /* if status is 0, will have the ID for the result file */
+    [errorCode]: /* if status is 2, will have an error code */
+    [errorMessage]: /* if status is 2, will have an error message */
+}
+````
+
+- jobID: The starting job ID. Can be used later with `getGenerationJobStatus` for tracking the job status.
+- status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
+- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to reference the finished file.
+- errorCode: in case of error will have the error code
+- errorMessage: in case of error will have the error message
+
+**Description**: 
+Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with either `getGeneratedFileFetchingURL` and `fetchGeneratedFile`.
+
 ##getGenerationJobStatus
 ##getGeneratedFileFetchingURL
 ##fetchGeneratedFile

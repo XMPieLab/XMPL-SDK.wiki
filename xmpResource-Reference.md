@@ -16,7 +16,8 @@ var myApp = angular.module('myApp', ['xmp.services']);
 Finally from any definition (directive, service, whatnot) that requires the usage of `xmpResource`, add it as an injected source. For example:
 
 ````javascript
-myApp.controller('aController', ['$scope','xmpResource',function ($scope,xmpResource) {
+myApp.controller('aController', 
+   ['$scope','xmpResource',function ($scope,xmpResource) {
    // do something with xmpResource
 }]);
 ````

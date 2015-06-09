@@ -121,18 +121,20 @@ Add the script.
 ````html
 
         <script>
-            //adding a controller and method to the xmp.app
+            //adding a controller to xmp.app
             var app = angular.module('xmp.app');
             app.controller('FuelCalc', function($scope) {
+
+                //define a memthod
                 $scope.fuelSum = function() {
                     var sum = 0;
-                    angular.forEach($scope.xmp.r['Fuel Consumption'], function(value,key) {
-                            sum = sum + Number(value.Liter);
-                    }); //for each
+                    angular.forEach($scope.xmp.r['Fuel Consumption'], 
+                                    function(value,key) {
+                                            sum = sum + Number(value.Liter);
+                                    }); //for each
                     return sum;
                 };
 
-                $scope.sum = 100;
             }); //controller
         </script>
 ````

@@ -298,7 +298,7 @@ a Promise object containing a the status, and possibly values for the query:
     [values]: /* if status is 0, a key value object with ADOR values */
 }
 ````
-**Description**: 
+**Description**:    
 `getRecipientQueryStatus` should be used after a call to `getRecipientADORs` where `async` was passed in the options object, starting an asynchronous job retrieving ADOR values. 
 
 Initially the call to `getRecipientADORs` will return a result that is the same as the one for `getRecipientQueryStatus` including the job ID to start tracking, unless the status is already no longer *no progress*. Then make occasional calls to `getRecipientQueryStatus` to get the status of the job. When finally the status equals 0 (done success) there will be another field named `values` with the ADOR values as a key value object. final status of 1 means failure.
@@ -308,7 +308,7 @@ Initially the call to `getRecipientADORs` will return a result that is the same 
 ````javascript
 getAssetFetchingURL(
     inAssetName,
-    [inOptions])`
+    [inOptions])
 ````
 
 **Parameters**:
@@ -318,20 +318,253 @@ getAssetFetchingURL(
 **Return value**:    
 A URL for the asset named.
 
-**Description**: 
+**Description**:    
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
 #getting project data
+The following methods provide information about the project which is not related to recipients - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
 ##getSchema
+**Prototype**: 
+````javascript
+getSchema(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing the project schema, example:
+
+````javascript
+{
+    "adors":[
+       {"name":"first name","type":"text",”io”:2},
+       {"name":"last name","type":"text",”io”:2},
+       {"name":"email","type":"text",”io”:2},
+       {"name":"siteProfileImg","type":"image",”io”:0},
+       {"name":"siteIntroductionText","type":"text file"},
+       {"name":"isStudent", "type":"visibility",”io”:2},
+       {"name":"facebook", "type":"link"},
+       {"name":"courses", "type":"table",
+              "columns":[
+                     {"name":"name","type":"text"},
+                     {"name":"hours","type":"text"}
+              ]},
+]}
+````
+The return object contains a single entry named "adors" that has the adors for the plan. It is an array ordered per the plan ADORs order. Each item defines a single ADOR in a descriptor object that has the following fields:
+- `name`: name of the ADOR
+- `type`: type of ADOR. can be one of - `text`, `image`, `text file`, `style`, `visibility`, `table`, `link`
+- `io`: read/write aspects for ADOR. 0 means ready only, 1 means write only, 2 means both read and write. if omitted, the default is 0.
+- `columns`: for table ADORs only. an array of ADORs that form the table columns.
+
+**Description**:     
+
+Retrieve the plan schema, list of ADORs. These ADORs can be used for retrieving recipient data.
+
 ##getDocuments
-##getEmailDocuments
+**Prototype**: 
+````javascript
+getDocuments(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a list of documents available for PDF generation, where the key is the document ID and value contains informative data, currently just the label for the document. For example:
+
+````javascript
+{
+    "1":{
+        "label":"welcome.indd"
+    },
+    "2":{
+        "label":"thankyou.indd",
+    }
+}
+````
+
+**Description**:    
+Retrieve a list of documents that are available for generation of PDF documents. You can start such generation by calling `startGenerationJob` with the desired document ID and a recipient ID to personalize this document for.
+
 ##getEmailTouchpoints
+**Prototype**: 
+````javascript
+getEmailTouchpoints(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a list of email touch-points for the project. You can use these touch-points for sending emails via `sendEmail`. For example,
+
+````javascript
+{
+	"E4":{
+		"label":"recipient details update"
+	},
+	"E5":{
+		"label":"new recipient administrator notification"
+	}
+}
+
+````
+
+The keys for the return values are email touchpoint IDs. the values are descriptor objects that provide the label for the touchpoint.
+
+**Description**:    
+Retrieve a list of available email toucpoints for this project for. You can use the IDs as input parameters for `sendEmail` to send emails (!).
+
+##getEmailDocuments
+**Prototype**: 
+````javascript
+getEmailDocuments(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a list of email documents for the project (text and html files). This has meaning mainly if you wish to download and upload them later, as emails themselves are sent through email touch points, and not documents. An example for such return value:
+
+````javascript
+{
+    "1":{
+        "label":"newcustomer.htm",
+        "type":"htm"
+    },
+    "2":{
+        "label":"existingcustomer.htm",
+        "type":"htm"
+    },
+    "3":{
+        "label":"customer.txt",
+        "type":"txt"
+    }
+}
+````
+
+The keys for the return values are email document IDs. the values are descriptor objects that provide the label for the document and its type - either `txt` or `htm`.
+
+**Description**:    
+Retrieve a list of email documents. Later usage of those documents is a bit outside of the scope of the `xmpResource` service, and revolves mainly around editing these documents. The rest of the editing workflow should be done, currently, using the REST protocol of XMPL directly rather than relying on `xmpResource` services.
+
 ##getEmailFooters
+**Prototype**: 
+````javascript
+getEmailFooters(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing data about the configured email footers for email documents as defined in the project. For example:
+
+````javascript
+{
+    "htm" : "<div>…..</div”,
+    "txt" : "UNSUBSCRIBE\nIf you do not wish….."
+}
+````
+The result object contains at most two keys - `htm` and `txt` - where each value is the footer to place in emails of that type (meaning - either html or text).
+
+**Description**: 
+Retrieve email footers defined for this project. This has to do mainly with applications looking to edit email documents and allow placing the pre-defined email footers as the project user intended them to be.
 
 #changing recipient data
+
 ##saveRecipientADORs
+**Prototype**: 
+````javascript
+saveRecipientADORs(
+    inRecipientID,
+    inADORs,
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inRecipientID: [string], a recipient ID to save to ADOR values to.
+- inADORs: [object], key value map, where the key is the name of an ADOR, and the value is its new value
+- `inOptions`: [optional,null] Options object can contains an `access` member which may be used instead of the default pre-configured access object. In addition it can add two other members:
+  - `retrieveADORs`: a list of ADORs to retrieve post update
+  - `resolvedADORs`: a sublist of `retrieveADORs` of ADORs that should go through asset resolving
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a key value map of ADOR values, like the case of `getRecipientADORs` for what ADORs providing in `inOptions.retrieveADORs`.
+
+**Description**: 
+A method for setting ADOR values for a recipient. Provide recipient ID, ADOR names and values to set the new values.   
+You can optionally pass ADOR names to retrieve post the setting via `inOptions.retrieveADORS` and `inOptions.resolvedADORs`.
+
 ##addRecipient
+**Prototype**: 
+````javascript
+addRecipient(
+    inOptions,
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: Options object is mandatory this time containing the data of the recipient and other fields. `inOptions` has the following keys:
+  - `adors` - key value object defining the ADOR names and values that serve as the new recipient initial values.
+  - `retrieveADORs`: [optional] a list of ADORs to retrieve post insertion
+  - `resolvedADORs`: [optional] a sublist of `retrieveADORs` of ADORs that should go through asset resolving
+  - `access`: [optional] access object data which may be used instead of the default pre-configured access object
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing the new recipient ID (as `recipientID`) and ADOR values (as `values`) for the ADORs requested via `inOptions.retrieveADORs`. For example:
+
+````javascript
+{
+	"values":{
+		"first":"james",
+		"last":"green",
+		“profilePic”:”img1.jpg”
+	},
+	"recipientID":"james.green"
+}
+````
+
+**Description**: 
+Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
+
 
 #generation jobs
 ##startGenerationJob

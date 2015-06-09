@@ -218,8 +218,91 @@ When using this form of login the return result will be an object with two membe
 * `result` - ADORs collection.
 
 ##getRecipientsCount
+**Prototype**: 
+````javascript
+getRecipientsCount(
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a single `result` member with the recipients count, for example:
+
+````javascript
+{
+    result:30
+}
+````
+
+**Description**: 
+
+Retrieve the number of recipients for the project. Good for later iteration with `getRecipientADORs` using index instead of recipient IDs (from 0 to this count-1). Can also be used with `getRecipientsIDFromIndex` to fetch recipient IDs.
+
 ##getRecipientsIDFromIndex
+**Prototype**: 
+````javascript
+getRecipientsIDFromIndex(
+    inIndex,
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a single `result` member with the recipient ID, for example:
+
+````javascript
+{
+    result:"Jack.Bruce"
+}
+````
+
+**Description**: 
+
+Retrieve the recipient ID for a given recipient index. The index is according to an arbitrary order of the recipient list and runs from 0 to the result of `getRecipientsCount`.
+
 ##getRecipientQueryStatus
+**Prototype**: 
+````javascript
+getRecipientQueryStatus(
+    inOptions,
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: Options object is mandatory this time with a single mandatory member - `jobID` which indicates the Job ID to check status for. Another optional member is `access` which may be used for instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a the status, and possibly values for the query:
+
+````javascript
+{
+    jobID: /* the job id*/,
+    status: /*either 0 (done success),1 (in progress) or 2 (done error)*/
+    [recipientID]: /* if status is 0, will have the recipient ID matching the ADOR values */
+    [values]: /* if status is 0, a key value object with ADOR values */
+}
+````
+**Description**: 
+`getRecipientQueryStatus` should be used after a call to `getRecipientADORs` where `async` was passed in the options object, starting an asynchronous job retrieving ADOR values. 
+
+Initially the call to `getRecipientADORs` will return a result that is the same as the one for `getRecipientQueryStatus` including the job ID to start tracking, unless the status is already no longer *no progress*. Then make occasional calls to `getRecipientQueryStatus` to get the status of the job. When finally the status equals 0 (done success) there will be another field named `values` with the ADOR values as a key value object. final status of 1 means failure.
+
 ##getAssetFetchingURL
 
 #getting project data

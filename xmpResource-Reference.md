@@ -112,7 +112,7 @@ a Promise object:
 `serviceToken` has the fresh service token, that should be added to the access object.
 `recipientID` has the recipient ID in case `inWithRIDDeciphering` is true.
 
-**Description**:
+**Description**:    
 Login is the first call to the service, aiming to get a service token.
 In addition, if passing a site URL it can retrieve a recipient ID from it, if formed like XMPie purls.
 The method accepts previous cached RID and service token - pass null if there's no such cache. `inWithRIDDeciphering` will tell the method to ask for RID deciphering from the current site url. Pass false if you don't want such deciphering - do that, as the server will fail if the URL misfits.

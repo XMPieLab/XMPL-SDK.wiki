@@ -113,7 +113,7 @@ a Promise object:
 `serviceToken` has the fresh service token, that should be added to the access object.
 `recipientID` has the recipient ID in case `inWithRIDDeciphering` is true.
 
-**Description**:    
+**Description**:      
 Login is the first call to the service, aiming to get a service token.
 In addition, if passing a site URL it can retrieve a recipient ID from it, if formed like XMPie purls.
 The method accepts previous cached RID and service token - pass null if there's no such cache. `inWithRIDDeciphering` will tell the method to ask for RID deciphering from the current site url. Pass false if you don't want such deciphering - do that, as the server will fail if the URL misfits.
@@ -153,7 +153,7 @@ a Promise object containing a key value mapping where the key is the ADOR name, 
 ````
 The result returns `first name` and `last name` ADORs, which are regular values, and `courses` which is a table ADOR - represented as an array with key value objects for each item.
 
-**Description**: 
+**Description**:   
 
 getRecipientADORs requests ADOR values for `inRecipientID` per the `inOptions` options structure provided.
 options may have:    
@@ -240,7 +240,7 @@ a Promise object containing a single `result` member with the recipients count, 
 }
 ````
 
-**Description**: 
+**Description**:   
 
 Retrieve the number of recipients for the project. Good for later iteration with `getRecipientADORs` using index instead of recipient IDs (from 0 to this count-1). Can also be used with `getRecipientsIDFromIndex` to fetch recipient IDs.
 
@@ -269,7 +269,7 @@ a Promise object containing a single `result` member with the recipient ID, for 
 }
 ````
 
-**Description**: 
+**Description**:   
 
 Retrieve the recipient ID for a given recipient index. The index is according to an arbitrary order of the recipient list and runs from 0 to the result of `getRecipientsCount`.
 
@@ -298,7 +298,7 @@ a Promise object containing a the status, and possibly values for the query:
     [values]: /* if status is 0, a key value object with ADOR values */
 }
 ````
-**Description**:    
+**Description**:      
 `getRecipientQueryStatus` should be used after a call to `getRecipientADORs` where `async` was passed in the options object, starting an asynchronous job retrieving ADOR values. 
 
 Initially the call to `getRecipientADORs` will return a result that is the same as the one for `getRecipientQueryStatus` including the job ID to start tracking, unless the status is already no longer *no progress*. Then make occasional calls to `getRecipientQueryStatus` to get the status of the job. When finally the status equals 0 (done success) there will be another field named `values` with the ADOR values as a key value object. final status of 1 means failure.
@@ -318,7 +318,7 @@ getAssetFetchingURL(
 **Return value**:    
 A URL for the asset named.
 
-**Description**:    
+**Description**:      
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
 #getting project data
@@ -364,7 +364,7 @@ The return object contains a single entry named "adors" that has the adors for t
 - `io`: read/write aspects for ADOR. 0 means ready only, 1 means write only, 2 means both read and write. if omitted, the default is 0.
 - `columns`: for table ADORs only. an array of ADORs that form the table columns.
 
-**Description**:     
+**Description**:       
 
 Retrieve the plan schema, list of ADORs. These ADORs can be used for retrieving recipient data.
 
@@ -396,7 +396,7 @@ a Promise object containing a list of documents available for PDF generation, wh
 }
 ````
 
-**Description**:    
+**Description**:      
 Retrieve a list of documents that are available for generation of PDF documents. You can start such generation by calling `startGenerationJob` with the desired document ID and a recipient ID to personalize this document for.
 
 ##getEmailTouchpoints
@@ -430,7 +430,7 @@ a Promise object containing a list of email touch-points for the project. You ca
 
 The keys for the return values are email touchpoint IDs. the values are descriptor objects that provide the label for the touchpoint.
 
-**Description**:    
+**Description**:      
 Retrieve a list of available email toucpoints for this project for. You can use the IDs as input parameters for `sendEmail` to send emails (!).
 
 ##getEmailDocuments
@@ -469,7 +469,7 @@ a Promise object containing a list of email documents for the project (text and 
 
 The keys for the return values are email document IDs. the values are descriptor objects that provide the label for the document and its type - either `txt` or `htm`.
 
-**Description**:    
+**Description**:      
 Retrieve a list of email documents. Later usage of those documents is a bit outside of the scope of the `xmpResource` service, and revolves mainly around editing these documents. The rest of the editing workflow should be done, currently, using the REST protocol of XMPL directly rather than relying on `xmpResource` services.
 
 ##getEmailFooters
@@ -498,7 +498,7 @@ a Promise object containing data about the configured email footers for email do
 ````
 The result object contains at most two keys - `htm` and `txt` - where each value is the footer to place in emails of that type (meaning - either html or text).
 
-**Description**: 
+**Description**:   
 Retrieve email footers defined for this project. This has to do mainly with applications looking to edit email documents and allow placing the pre-defined email footers as the project user intended them to be.
 
 #changing recipient data
@@ -526,7 +526,7 @@ saveRecipientADORs(
 **Return value**:    
 a Promise object containing a key value map of ADOR values, like the case of `getRecipientADORs` for what ADORs providing in `inOptions.retrieveADORs`.
 
-**Description**: 
+**Description**:   
 A method for setting ADOR values for a recipient. Provide recipient ID, ADOR names and values to set the new values.   
 You can optionally pass ADOR names to retrieve post the setting via `inOptions.retrieveADORS` and `inOptions.resolvedADORs`.
 
@@ -562,7 +562,7 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 }
 ````
 
-**Description**: 
+**Description**:   
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
 #generation jobs
@@ -605,7 +605,7 @@ a Promise object containing a status of the starting job:
 - errorCode: in case of error will have the error code
 - errorMessage: in case of error will have the error message
 
-**Description**: 
+**Description**:   
 Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with `getGeneratedFileFetchingURL`.
 
 ##getGenerationJobStatus
@@ -641,7 +641,7 @@ a Promise object containing the current status of the job:
 - errorCode: in case of error will have the error code
 - errorMessage: in case of error will have the error message
 
-**Description**: 
+**Description**:   
 Get a running job status. Job ID is originally returned by `startGenerationJob`. When done, `generatedFileID` returned in the result object may be used with `getGeneratedFileFetchingURL` to fetch the file.
 
 ##getGeneratedFileFetchingURL
@@ -656,7 +656,7 @@ getGeneratedFileFetchingURL(inOptions)
 **Return value**:    
 a URL for downloading the file for `inOptions.fileID`
 
-**Description**:    
+**Description**:      
 For a concluded PDF generation job use this method to get a URL to retrieve the end result file. Provide the file ID fetched via `getGenerationJobStatus` result `generatedFileID` member.
 
 #tracking
@@ -684,7 +684,7 @@ trackEvent(
 **Return value**:    
 a Promise object which value is undefined.
 
-**Description**: 
+**Description**:   
 Use `trackEvent` to track events occurring on the page. The most important parameters to retrieve are the event type and the recipient ID (in `inOptions.recipientID`). 
 
 In addition the `inOptions` object also includes a `properties` object that should include extra data about the event. You should normally have the following members set up in the `properties` object:
@@ -728,7 +728,7 @@ addDefaultTrackingParameters(inProperties)
 **Return value**:    
 an enhanced properties object for the event to track, with some simple-to-compute fields
 
-**Description**:    
+**Description**:      
 Use `addDefaultTrackingParameters` as part of calling `trackEvent` to fill up some fields automatically. The method takes care of the following parameters:
 
 - Screen Resolution, (client window resolution)
@@ -766,7 +766,7 @@ sendEmail(
 **Return value**:    
 a Promise object containing an undefined value.
 
-**Description**: 
+**Description**:   
 Use this method to send emails according to a touchpoint and recipient ID.  
 You can customize several aspects of the email, this way overriding the default definitions for the touchpoint. The following members are available in `inOptions.customizations`:
 
@@ -803,7 +803,7 @@ changeUnsubscribeStatus(
 **Return value**:    
 A promise object with undefined value.
 
-**Description**: 
+**Description**:   
 Change the subscription status for the recipient. Provide the recipient ID and whether the person should be unsubscribed (true) or re-subscribed (false).
 
 #debugging:

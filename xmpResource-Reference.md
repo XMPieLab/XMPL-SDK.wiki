@@ -80,7 +80,7 @@ The `xmpResource` methods carry out some data retrieve or manipulation over the 
 All methods require the existence of access data, either as a default defined in `xmpResource.access` member (which you setup through `config` or directly on the member) OR that you passed to the method as an option.
 Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining `login` with to save the need for two calls - but other cases **require** an initial call to login. Important - call `login` only once. When you already have the `serviceToken` then for the page session it is no longer required to make another call.
 
-## login 
+##Login 
 
 **Prototype**: 
 ````javascript
@@ -120,7 +120,7 @@ The method accepts previous cached RID and service token - pass null if there's 
 
 For the sake of convenience, `xmpResoruce.access.serviceToken` is set with the retrieved token. This will allow calling	later methods without having to pass it in the options structure (as is the case for service URL and access token which are normally	configured in the initial configure method).
 
-#get recipient data
+#Get recipient data
 ##getRecipientADORs
 **Prototype**: 
 ````javascript
@@ -186,7 +186,7 @@ Note that in case of ADORs that are implemented as uImage, the return value will
 If this is the case, use an async job loop to wait for the actual value. See `getRecipientQueryStatus` for getting status and final value.
 
 
-####login
+####Login
 
 `getRecipientADORs` may be optionally used for login, and spare the need for an initial `login` call. This is useful when the page calls `getRecipientADORs` as an initial,mostly, phase, to save the need for extra REST call.  
 in this case pass the login requirements via the `inOptions` structure:
@@ -321,7 +321,7 @@ A URL for the asset named.
 **Description**:      
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
-#getting project data
+#Getting project data
 The following methods provide information about the project which is not related to recipients - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
 ##getSchema
@@ -472,6 +472,8 @@ The keys for the return values are email document IDs. the values are descriptor
 **Description**:      
 Retrieve a list of email documents. Later usage of those documents is a bit outside of the scope of the `xmpResource` service, and revolves mainly around editing these documents. The rest of the editing workflow should be done, currently, using the REST protocol of XMPL directly rather than relying on `xmpResource` services.
 
+It is required to call this method with an extra circle token as the access token. Read (https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
+
 ##getEmailFooters
 **Prototype**: 
 ````javascript
@@ -501,7 +503,9 @@ The result object contains at most two keys - `htm` and `txt` - where each value
 **Description**:   
 Retrieve email footers defined for this project. This has to do mainly with applications looking to edit email documents and allow placing the pre-defined email footers as the project user intended them to be.
 
-#changing recipient data
+It is required to call this method with an extra circle token as the access token. Read (https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
+
+#Changing recipient data
 
 ##saveRecipientADORs
 **Prototype**: 
@@ -565,7 +569,7 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 **Description**:   
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
-#generation jobs
+#Generation jobs
 The next couple of methods allow for the generation and fetching of Personalized PDFs. Document IDs for generating the jobs may be known in advanced or dynamically fetched with `getDocuments`. Then start a generation job with `startGenerationJob`, track its status occasionally with `getGenerationJobStatus` and finally fetch the end result with `getGeneratedFileFetchingURL`.
 
 Note that the underlying REST protocol allows also the generation of document packages using these methods. This usage goes beyond the scope of `xmpResource` and is therefore not described here.
@@ -659,7 +663,7 @@ a URL for downloading the file for `inOptions.fileID`
 **Description**:      
 For a concluded PDF generation job use this method to get a URL to retrieve the end result file. Provide the file ID fetched via `getGenerationJobStatus` result `generatedFileID` member.
 
-#tracking
+#Tracking
 ##trackEvent
 **Prototype**: 
 ````javascript
@@ -743,7 +747,7 @@ Use `addDefaultTrackingParameters` as part of calling `trackEvent` to fill up so
 - IsLandingPage, (indication for landing page)
 - Java Enabled, (javascript enabled on page. true)
 
-#email	
+#Email	
 ##sendEmail
 **Prototype**: 
 ````javascript
@@ -806,7 +810,61 @@ A promise object with undefined value.
 **Description**:   
 Change the subscription status for the recipient. Provide the recipient ID and whether the person should be unsubscribed (true) or re-subscribed (false).
 
-#debugging:
+#Debugging
 `xmpResource` provides `debug` and `error` methods which work similar to the ones that browser provide. The main difference is that `debug` will log messages when `debugEnabled` was set to true on `xmpResource`.
 
 # Extra Circle token
+
+For some methods it is required that the access token defined in the access object is built in this manner:
+
+````javascript
+accessToken = circleToken__originalAccessToken
+````
+
+Quite simply - the access token retrieved from the xmpcfg configuration needs a little extra in the form of `circleToken` which should be pre-pended to it and double underscored separate between them.
+
+Retrieving a circle token requires that you make a REST call to Circle API (not XMPL server!) that involve a circle user login. In return you will get the circle token that you can use with the special methods as an extra to the access token.
+
+The REST call should be to the URL : *CIRCLE_API_BASE_URL/v1/system/login*
+where *CIRCLE_API_BASE_URL* is the base API URL for circle.
+It should be with **POST** method and should have the following body:
+
+````javascript
+{
+    UserName:CIRCLE_USER,
+    UserPassword:CIRCLE_PASSWORD
+}
+````
+
+The return result, if login is successful, looks like this:
+
+````javascript
+{
+   Value: THE_CIRCLE_TOKEN
+}
+````
+
+Take this result, perform URI decoding on it (long story), and you can now prepend it to the access token.
+
+It is important to note that is *perfectly* ok to prepend the circle token also to methods that *don't* require it. They will simply ignore it. That's why you don't have to delve on which methods require it, and which do not, if you happen to have it.
+
+The circle token is temporary and will be expired in around an hour. If you plan a prolonged usage and want to avoid another login, use the refresh API for circle.   
+The URL for it is *CIRCLE_API_BASE_URL/v1/system/renewlogin*
+
+It should be with **POST** method and should have the following body:
+
+````javascript
+{
+    securityToken:CURRENT_CIRCLE_TOKEN
+}
+````
+
+The result, if refresh is successful, would be:
+
+````javascript
+{
+    Value: THE_NEW_CIRCLE_TOKEN
+}
+````
+
+Again, you should URI-decode it to use it with the access token.

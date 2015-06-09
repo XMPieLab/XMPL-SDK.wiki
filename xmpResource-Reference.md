@@ -566,7 +566,7 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
 #generation jobs
-The next couple of methods allow for the generation and fetching of Personalized PDFs. Document IDs for generating the jobs may be known in advanced or dynamically fetched with `getDocuments`. Then start a generation job with `startGenerationJob`, track its status occasionally with `getGenerationJobStatus` and finally fetch the end result with `getGeneratedFileFetchingURL` or `fetchGeneratedFile`.
+The next couple of methods allow for the generation and fetching of Personalized PDFs. Document IDs for generating the jobs may be known in advanced or dynamically fetched with `getDocuments`. Then start a generation job with `startGenerationJob`, track its status occasionally with `getGenerationJobStatus` and finally fetch the end result with `getGeneratedFileFetchingURL`.
 
 Note that the underlying REST protocol allows also the generation of document packages using these methods. This usage goes beyond the scope of `xmpResource` and is therefore not described here.
 
@@ -601,12 +601,12 @@ a Promise object containing a status of the starting job:
 
 - jobID: The starting job ID. Can be used later with `getGenerationJobStatus` for tracking the job status.
 - status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
-- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to reference the finished file.
+- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
 - errorCode: in case of error will have the error code
 - errorMessage: in case of error will have the error message
 
 **Description**: 
-Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with either `getGeneratedFileFetchingURL` and `fetchGeneratedFile`.
+Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with `getGeneratedFileFetchingURL`.
 
 ##getGenerationJobStatus
 **Prototype**: 
@@ -637,12 +637,12 @@ a Promise object containing the current status of the job:
 
 - jobID: The job ID.
 - status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
-- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to reference the finished file.
+- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
 - errorCode: in case of error will have the error code
 - errorMessage: in case of error will have the error message
 
 **Description**: 
-Get a running job status. Job ID is originally returned by `startGenerationJob`. When done, `generatedFileID` returned in the result object may be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to fetch the file.
+Get a running job status. Job ID is originally returned by `startGenerationJob`. When done, `generatedFileID` returned in the result object may be used with `getGeneratedFileFetchingURL` to fetch the file.
 
 ##getGeneratedFileFetchingURL
 **Prototype**: 
@@ -655,17 +655,123 @@ getGeneratedFileFetchingURL(inOptions)
 
 **Return value**:    
 a URL for downloading the file for `inOptions.fileID`
-````
 
 **Description**:    
 For a concluded PDF generation job use this method to get a URL to retrieve the end result file. Provide the file ID fetched via `getGenerationJobStatus` result `generatedFileID` member.
 
 #tracking
-##addDefaultTrackingParameters
 ##trackEvent
+**Prototype**: 
+````javascript
+trackEvent(
+    inEventType,
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inEventType: event type.
+- `inOptions`: [optional,null] Options object contain extra data about the event and `access` data. Its members can be:
+  - `recipientID` - recipient to track this event for. At this point in time tracking is only enabled for cases where the page is personalized, and so `recipientID` is actually mandatory.
+  - `access` - optional access object to override the default `xmpResource` assigned connection.
+  - `sync` - defaults to false. If true the method call becomes synchronous and will return only when the HTTP request is complete. This is generally a bad idea, unless you are tracking a page leave event, in which case if you don't use it the event recording may not happen.
+  - `date` - date for the tracked event. default is now.
+  - `properties` - extra properties for this event. See below for details.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object which value is undefined.
+
+**Description**: 
+Use `trackEvent` to track events occurring on the page. The most important parameters to retrieve are the event type and the recipient ID (in `inOptions.recipientID`). 
+
+In addition the `inOptions` object also includes a `properties` object that should include extra data about the event. You should normally have the following members set up in the `properties` object:
+
+````javascript
+{
+  PageName: XXXX, // the page logical name
+  ActionName: YYYY, // action name, may be different from the event type to define a variant of it
+  ActionParams: ZZZZ // parameters for the action depending on the action type
+}
+````
+
+In addition there are other parameters per the tracking protocol, and they may be conveniently handled by calling `addDefaultTrackingParameters` with your properties object, for example like this:
+
+````javascript
+xmpResource.trackEvent(
+    'Page Leave',
+    {
+        sync:true, // so that window unload won't kill the post request
+	recipientID:scope.xmp.recipientID,
+	properties: xmpResource.addDefaultTrackingParameters(
+                      {
+                          PageName:scope.trackingPageName,
+                          ActionName:'Page Leave',
+                          ActionParams:(((new Date()).getTime() - loadedTime) / 1000).toString(),
+                      })
+   });
+````
+
+Note how the `properties` member is the result of calling `addDefaultTrackingParameters` for the user set parameters.
+
+##addDefaultTrackingParameters
+**Prototype**: 
+````javascript
+addDefaultTrackingParameters(inProperties)
+````
+
+**Parameters**:
+- `inProperties`: properties object for the event to track
+
+**Return value**:    
+an enhanced properties object for the event to track, with some simple-to-compute fields
+
+**Description**:    
+Use `addDefaultTrackingParameters` as part of calling `trackEvent` to fill up some fields automatically. The method takes care of the following parameters:
+
+- Screen Resolution, (client window resolution)
+- Browser, (browser name and version)
+- Platform, (os name and version)
+- Human Language, (browser language)
+- ClientIP, (client IP, provided by server according to relevant HTTP headers)
+- PageURI, (page URL, with no parameters)
+- ReferringPageURI, (page URL for the page that lead to this page, if relevant. normally for links clicked on)
+- UserSession, (server session ID, to track different work sessions)
+- PageParams, (page query string parameters)
+- IsLandingPage, (indication for landing page)
+- Java Enabled, (javascript enabled on page. true)
 
 #email	
 ##sendEmail
+**Prototype**: 
+````javascript
+getRecipientsIDFromIndex(
+    inIndex,
+    [inOptions],
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing a single `result` member with the recipient ID, for example:
+
+````javascript
+{
+    result:"Jack.Bruce"
+}
+````
+
+**Description**: 
+
+
 ##changeUnsubscribeStatus
 
 #debugging:

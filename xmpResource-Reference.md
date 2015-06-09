@@ -747,46 +747,66 @@ Use `addDefaultTrackingParameters` as part of calling `trackEvent` to fill up so
 ##sendEmail
 **Prototype**: 
 ````javascript
-getRecipientsIDFromIndex(
-    inIndex,
+sendEmail(
+    inEmailTouchpointID,
+    inOptions,
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- inEmailTouchpointID: email touchpoint ID, to use as template for sending an email.
+- `inOptions`: options object containing data for sending the email. The following members are available:
+  - `recipientID`: recipient ID to send the email to.
+  - `access`: optional. access object to override the default `xmpResource` access.
+  - `customizations`: optional object containing customization values for aspects of the email. See below for details.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing an undefined value.
+
+**Description**: 
+Use this method to send emails according to a touchpoint and recipient ID.  
+You can customize several aspects of the email, this way overriding the default definitions for the touchpoint. The following members are available in `inOptions.customizations`:
+
+- `xmpSubject` – the subject to provide with this email
+- `xmpFrom` -  the email “from” email address
+- `xmpFromName` – the email “from” field display name
+- `xmpReplyTo` – the reply-to address for this email
+- `xmpTo` -  the email “to” email address
+- `xmpToName` – the email “to” field display name
+- `xmpCc` - the email “cc” email address
+- `xmpCcName` - the email “cc” field display name
+- `xmpBcc` - the email “bcc” email address
+- `xmpBccName` - the email “bcc” field display name
+
+
+##changeUnsubscribeStatus
+**Prototype**: 
+````javascript
+changeUnsubscribeStatus(
+    inRecipientID,
+    inUnsubscribe,
     [inOptions],
     [inRunWhenSuccess],
     [inRunWhenFailed])`
 ````
 
 **Parameters**:
-- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
+- inRecipientID: recipient ID to change the subscription status for.
+- inUnsubscribe: boolean. Set the subscription status to true or false.
 - `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
 
 **Return value**:    
-a Promise object containing a single `result` member with the recipient ID, for example:
-
-````javascript
-{
-    result:"Jack.Bruce"
-}
-````
+A promise object with undefined value.
 
 **Description**: 
-
-
-##changeUnsubscribeStatus
+Change the subscription status for the recipient. Provide the recipient ID and whether the person should be unsubscribed (true) or re-subscribed (false).
 
 #debugging:
-##debug
-##error
-
-#adors scan:
-##populateRecipientADORsInExpression
-##declareRecipientADORsInExpression
-##declareRecipientResolvedADORsInExpression
-##declareRecipientADORsInAttributes
-##populateRecipientADORsInAttributes
-##declareRecipientADORsInJQueryElement
-##createDefaultRetrieveDictionaries
-##populateRecipientADORsInJQueryElement
-
+`xmpResource` provides `debug` and `error` methods which work similar to the ones that browser provide. The main difference is that `debug` will log messages when `debugEnabled` was set to true on `xmpResource`.
 
 # Extra Circle token

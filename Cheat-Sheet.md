@@ -125,7 +125,7 @@ Add the script.
             var app = angular.module('xmp.app');
             app.controller('FuelCalc', function($scope) {
 
-                //define a memthod
+                //define a method
                 $scope.fuelSum = function() {
                     var sum = 0;
                     angular.forEach($scope.xmp.r['Fuel Consumption'], 

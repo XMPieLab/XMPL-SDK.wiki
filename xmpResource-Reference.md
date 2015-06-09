@@ -609,8 +609,56 @@ a Promise object containing a status of the starting job:
 Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with either `getGeneratedFileFetchingURL` and `fetchGeneratedFile`.
 
 ##getGenerationJobStatus
+**Prototype**: 
+````javascript
+getGenerationJobStatus(
+    inOptions,
+    [inRunWhenSuccess],
+    [inRunWhenFailed])`
+````
+
+**Parameters**:
+- `inOptions`: Options object is required, and contains `jobID` that provides the job ID to get status for. The job ID was set as a return value from an earlier call to `startGenerationJob`. In addition it may contain an `access` member which may be used instead of the default pre-configured access object.
+- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
+- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+**Return value**:    
+a Promise object containing the current status of the job:
+
+````javascript
+{
+    jobID: /* the job id*/,
+    status: /*either 0 (done success),1 (in progress) or 2 (done error)*/
+    [generatedFileID]: /* if status is 0, will have the ID for the result file */
+    [errorCode]: /* if status is 2, will have an error code */
+    [errorMessage]: /* if status is 2, will have an error message */
+}
+````
+
+- jobID: The job ID.
+- status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
+- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to reference the finished file.
+- errorCode: in case of error will have the error code
+- errorMessage: in case of error will have the error message
+
+**Description**: 
+Get a running job status. Job ID is originally returned by `startGenerationJob`. When done, `generatedFileID` returned in the result object may be used with `getGeneratedFileFetchingURL` and `fetchGeneratedFile` to fetch the file.
+
 ##getGeneratedFileFetchingURL
-##fetchGeneratedFile
+**Prototype**: 
+````javascript
+getGeneratedFileFetchingURL(inOptions)
+````
+
+**Parameters**:
+- `inOptions`: Options object is required, and contains `fileID` for which the download URL should be fetched. In addition to the `fileID` you may optionally pass an `access` member which may be used instead of the default pre-configured access object.
+
+**Return value**:    
+a URL for downloading the file for `inOptions.fileID`
+````
+
+**Description**:    
+For a concluded PDF generation job use this method to get a URL to retrieve the end result file. Provide the file ID fetched via `getGenerationJobStatus` result `generatedFileID` member.
 
 #tracking
 ##addDefaultTrackingParameters

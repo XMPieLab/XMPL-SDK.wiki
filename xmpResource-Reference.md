@@ -304,8 +304,25 @@ a Promise object containing a the status, and possibly values for the query:
 Initially the call to `getRecipientADORs` will return a result that is the same as the one for `getRecipientQueryStatus` including the job ID to start tracking, unless the status is already no longer *no progress*. Then make occasional calls to `getRecipientQueryStatus` to get the status of the job. When finally the status equals 0 (done success) there will be another field named `values` with the ADOR values as a key value object. final status of 1 means failure.
 
 ##getAssetFetchingURL
+**Prototype**: 
+````javascript
+getAssetFetchingURL(
+    inAssetName,
+    [inOptions])`
+````
+
+**Parameters**:
+- `inAssetName`: string. The name of an asset, as retrieved from a recipient ADORs get.
+- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
+
+**Return value**:    
+A URL for the asset named.
+
+**Description**: 
+After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
 #getting project data
+
 ##getSchema
 ##getDocuments
 ##getEmailDocuments

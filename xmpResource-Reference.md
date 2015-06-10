@@ -1,4 +1,4 @@
-The following is a complete reference to the `xmpResoruce` service provided with XMPL. You can use this service for implementing activities around the project data, such as retrieving the ADOR information for a recipient, adding new recipients, sending emails etc.
+The following is a complete reference to the `xmpResoruce` service provided with XMPL. You can use this service for implementing activities around the project data within AngularJS or Javascript, such as retrieving the ADOR information for a recipient, adding new recipients, sending emails etc.
 
 #Setup
 
@@ -13,7 +13,7 @@ Then in your application module, include a reference to the `xmp.services` modul
 var myApp = angular.module('myApp', ['xmp.services']);
 ````
 
-Finally from any definition (directive, service, whatnot) that requires the usage of `xmpResource`, add it as an injected source. For example:
+Finally from any definition that requires the usage of `xmpResource` - directive, service, whatnot - add it as an injected source. For example:
 
 ````javascript
 myApp.controller('aController', 

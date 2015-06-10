@@ -39,19 +39,19 @@ An access object looks like this:
 }
 ````
 
-The `url` member holds the address of the XMPL server, more precisely it's REST services layer base URL.    
+The `url` member holds the address of the XMPL server, more precisely its REST services layer base URL.    
 `accessToken` is an identifier of the project, and provided so that `xmpService` knows exactly which project to draw data from.
 `serviceToken` is a login key that is retrieved in an initial login process with `xmpService`.
 
 You can get a definition of the access object to use for your project from Circle. Download an `xmpcfg.js` file from Circle as explained [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#2-download-the-configuration-file) and open it in a text editor to review the `url` and `accessToken`.
 
-Note that `serviceToken` is missing. `serviceToken` is not initially provided. It is something that you get by making a first login call to `xmpResource`. Prior to using any other method of `xmpResource` in a page you must call its `login` method, to retrieve a `serviceToken`. Then set this token as the `serviceToken` member of the access data object, and you are ready to make other calls.
+Looking into `xmpcfg.js` you will see that `serviceToken` is missing. `serviceToken` is not initially provided. It is something that you get by making a first login call to `xmpResource`. Prior to using any other method of `xmpResource` in a page you must call its `login` method, to retrieve a `serviceToken`. Then set this token as the `serviceToken` member of the access data object, and you are ready to make other calls.
 
 Another note. For some methods (where specified) your `accessToken` member is not just the identifier provided in the `xmpcfg.js` file. Rather, to make the call you are required to also prefix the access token with a temporary `circle` token that is dependent on a user login. This is not the case for most methods, and is explained below in [Extra Circle token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token).
 
 #Configuration and properties
 	
-`xmpResource` allows for an optional configuration. You can configure it in your module definition, using the `config` method of an AngularJS module. For example, the following configures default access data per the `access:xmpcfg` object defined in xmpcfg.js:
+`xmpResource` allows for an optional configuration. You can configure it in your module definition, using the `config` method of an AngularJS module. For example, the following configures default access data per the `xmpcfg.access` object defined in xmpcfg.js:
 
 ````javascript
 var myApp = angular.module('myApp', ['xmp.services'])
@@ -78,7 +78,7 @@ Any of the initial configuration options becomes a member of the same name of `x
 The `xmpResource` methods carry out some data retrieve or manipulation over the data at the remote server. Using an underlying AngularJS `resource` object, They are all performing asynchronous HTTP calls (at least by default) and return *promise* objects. If you are familiar with Angular JS *promise* objects, you can use the result like you do with other *promise* objects. In addition any such method accepts callback for both success and failure scenarios, and allow you to implement using the call result in this manner instead of *promises*.
 
 All methods require the existence of access data, either as a default defined in `xmpResource.access` member (which you setup through `config` or directly on the member) OR that you passed to the method as an option.
-Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining `login` with to save the need for two calls - but other cases **require** an initial call to login. Important - call `login` only once. When you already have the `serviceToken` then for the page session it is no longer required to make another call.
+Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining it with `login` to save the need for two calls - but other cases **require** an initial call to login. Important - call `login` only once. When you already have the `serviceToken` then for the page session it is no longer required to make another call.
 
 ##Login 
 
@@ -94,15 +94,15 @@ login(
 ````
 
 **Parameters**:
-- `inChachedServiceToken`: [optional, null] A cached service token from a previous call to login, server may return it if not expired 
-- `inCachedRID`: [optional, null] A cached recipient ID from a previous call to login, if passed then RID deciphering will use it as the returned RID in case one cannot be deciphered from the URL
+- `inChachedServiceToken`: [optional, null] A cached service token from a previous call to login (made in a previous page), server may return it if not expired 
+- `inCachedRID`: [optional, null] A cached recipient ID from a previous call to login (made in a previous page), if passed then RID deciphering will use it as the returned RID in case one cannot be deciphered from the URL
 - `inWithRIDDeciphering`: [optional, false], Boolean, determining whether login should try to decipher a recipient ID from the page URL in addition to returning the service Token. This is good for pages using URLs in the form of XMPie page URLs, in which case the call can retrieve the intended recipient ID.
 - `inOptions`: [optional,null] Options object can contains a single `access` member which may be used for the login instead of the default pre-configured access object.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
 
 **Return value**:    
-a Promise object:
+a Promise object with the following members:
 ````javascript
 {
     serviceToken:the_service_token,
@@ -322,7 +322,7 @@ A URL for the asset named.
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
 #Getting project data
-The following methods provide information about the project which is not related to recipients - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
+The following methods provide information about the project which is not related to a particular recipient - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
 ##getSchema
 **Prototype**: 
@@ -344,12 +344,12 @@ a Promise object containing the project schema, example:
 ````javascript
 {
     "adors":[
-       {"name":"first name","type":"text",”io”:2},
-       {"name":"last name","type":"text",”io”:2},
-       {"name":"email","type":"text",”io”:2},
-       {"name":"siteProfileImg","type":"image",”io”:0},
+       {"name":"first name","type":"text","io":2},
+       {"name":"last name","type":"text","io":2},
+       {"name":"email","type":"text","io":2},
+       {"name":"siteProfileImg","type":"image","io":0},
        {"name":"siteIntroductionText","type":"text file"},
-       {"name":"isStudent", "type":"visibility",”io”:2},
+       {"name":"isStudent", "type":"visibility","io":2},
        {"name":"facebook", "type":"link"},
        {"name":"courses", "type":"table",
               "columns":[
@@ -472,7 +472,7 @@ The keys for the return values are email document IDs. the values are descriptor
 **Description**:      
 Retrieve a list of email documents. Later usage of those documents is a bit outside of the scope of the `xmpResource` service, and revolves mainly around editing these documents. The rest of the editing workflow should be done, currently, using the REST protocol of XMPL directly rather than relying on `xmpResource` services.
 
-It is required to call this method with an extra circle token as the access token. Read (https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
+It is required to call this method with an extra circle token as the access token. Read [Extra Circle Token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
 
 ##getEmailFooters
 **Prototype**: 

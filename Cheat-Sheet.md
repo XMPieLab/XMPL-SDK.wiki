@@ -30,8 +30,14 @@ Add the following attributes to the body or div tag of the section that needs to
 ````
 # ADORs
 #### Text 
+Simple text.
 ````html
 {{xmp.r.MyAdor}} 
+````
+
+You may embed personalized HTML in the page.  The Text ADOR must return HTML.
+````html
+<div ng-bind-html="xmp.r.MyAdor"></div>
 ````
 
 #### Image 

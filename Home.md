@@ -1,4 +1,4 @@
-Welcome to XMPL SDK.   
+Welcome to XMPL SDK!   
 
 If you are already familiar with XMPL you may want to quickly consult our **[Cheat Sheet](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet)**.  Otherwise, read on.
 

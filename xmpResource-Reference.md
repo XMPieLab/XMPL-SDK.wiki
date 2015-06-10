@@ -484,7 +484,7 @@ getEmailFooters(
 ````
 
 **Parameters**:
-- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
+- `inIndex`: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
 - `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
@@ -519,8 +519,8 @@ saveRecipientADORs(
 ````
 
 **Parameters**:
-- inRecipientID: [string], a recipient ID to save to ADOR values to.
-- inADORs: [object], key value map, where the key is the name of an ADOR, and the value is its new value
+- `inRecipientID`: [string], a recipient ID to save to ADOR values to.
+- `inADORs`: [object], key value map, where the key is the name of an ADOR, and the value is its new value
 - `inOptions`: [optional,null] Options object can contains an `access` member which may be used instead of the default pre-configured access object. In addition it can add two other members:
   - `retrieveADORs`: a list of ADORs to retrieve post update
   - `resolvedADORs`: a sublist of `retrieveADORs` of ADORs that should go through asset resolving
@@ -560,7 +560,7 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 	"values":{
 		"first":"james",
 		"last":"green",
-		“profilePic”:”img1.jpg”
+		"profilePic":"img1.jpg"
 	},
 	"recipientID":"james.green"
 }
@@ -585,7 +585,7 @@ startGenerationJob(
 ````
 
 **Parameters**:
-- inDocumentID: Document ID to start generation for.
+- `inDocumentID`: Document ID to start generation for.
 - `inOptions`: Options object is required, and contains `recipientID` that provides the recipient ID to create the PDF for. In addition it may contain an `access` member which may be used instead of the default pre-configured access object.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
@@ -603,11 +603,11 @@ a Promise object containing a status of the starting job:
 }
 ````
 
-- jobID: The starting job ID. Can be used later with `getGenerationJobStatus` for tracking the job status.
-- status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
-- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
-- errorCode: in case of error will have the error code
-- errorMessage: in case of error will have the error message
+- `jobID`: The starting job ID. Can be used later with `getGenerationJobStatus` for tracking the job status.
+- `status`: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
+- `generatedFileID`: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
+- `errorCode`: in case of error will have the error code
+- `errorMessage: in case of error will have the error message
 
 **Description**:   
 Start a Personalized PDF generation. Provide the document ID to use as template and recipient ID to personalize for, to start job. You can later track its status with `getGenerationJobStatus` and finally get the file with `getGeneratedFileFetchingURL`.
@@ -639,11 +639,11 @@ a Promise object containing the current status of the job:
 }
 ````
 
-- jobID: The job ID.
-- status: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
-- generatedFileID: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
-- errorCode: in case of error will have the error code
-- errorMessage: in case of error will have the error message
+- `jobID`: The job ID.
+- `status`: status of job. 0 for done successfully, 1 for still in progress and 2 for completed with an error.
+- `generatedFileID`: if done successfully, will contain the file ID for downloading. This can be used with `getGeneratedFileFetchingURL` to reference the finished file.
+- errorCode`: in case of error will have the error code
+- `errorMessage`: in case of error will have the error message
 
 **Description**:   
 Get a running job status. Job ID is originally returned by `startGenerationJob`. When done, `generatedFileID` returned in the result object may be used with `getGeneratedFileFetchingURL` to fetch the file.
@@ -675,7 +675,7 @@ trackEvent(
 ````
 
 **Parameters**:
-- inEventType: event type.
+- `inEventType`: event type.
 - `inOptions`: [optional,null] Options object contain extra data about the event and `access` data. Its members can be:
   - `recipientID` - recipient to track this event for. At this point in time tracking is only enabled for cases where the page is personalized, and so `recipientID` is actually mandatory.
   - `access` - optional access object to override the default `xmpResource` assigned connection.
@@ -759,7 +759,7 @@ sendEmail(
 ````
 
 **Parameters**:
-- inEmailTouchpointID: email touchpoint ID, to use as template for sending an email.
+- `inEmailTouchpointID`: email touchpoint ID, to use as template for sending an email.
 - `inOptions`: options object containing data for sending the email. The following members are available:
   - `recipientID`: recipient ID to send the email to.
   - `access`: optional. access object to override the default `xmpResource` access.
@@ -798,8 +798,8 @@ changeUnsubscribeStatus(
 ````
 
 **Parameters**:
-- inRecipientID: recipient ID to change the subscription status for.
-- inUnsubscribe: boolean. Set the subscription status to true or false.
+- `inRecipientID`: recipient ID to change the subscription status for.
+- `inUnsubscribe`: boolean. Set the subscription status to true or false.
 - `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`

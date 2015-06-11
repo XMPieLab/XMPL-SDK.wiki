@@ -80,7 +80,7 @@ In the next entry we will provide a quick guide for making the XMPL button work.
 
 Let's assume that you or the company for which you develop the site have a Facebook account. You can continue with the following steps:
 
-1. Go to the developer applications area at [https://developers.facebook.com/apps/].(https://developers.facebook.com/apps/). You may need to register if this is the first time that you develop anything based on Facebook. When you are done, return to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/).
+1. Go to the developer applications area at [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/). You may need to register if this is the first time that you develop anything based on Facebook. When you are done, return to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/).
 2. Click the "Add a New App" button.
 3. A dialog box will open asking you to choose the type of application. We are looking at a website here, so select "Website"
 4. In the dialog box, enter a descriptive name for your new application. For example: *XMPie Xbliffer*. Then click "Create New Facebook App ID".

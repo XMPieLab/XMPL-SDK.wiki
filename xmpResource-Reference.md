@@ -503,7 +503,7 @@ The result object contains at most two keys - `htm` and `txt` - where each value
 **Description**:   
 Retrieve email footers defined for this project. This has to do mainly with applications looking to edit email documents and allow placing the pre-defined email footers as the project user intended them to be.
 
-It is required to call this method with an extra circle token as the access token. Read (https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
+It is required to call this method with an extra circle token as the access token. Read [Extra Circle Token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
 
 #Changing recipient data
 

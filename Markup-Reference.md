@@ -134,7 +134,7 @@ The form should be used in the context of an `XMPAnonymousPage` controller.
 
 The form definition has `xmp-refer`, making it a refer form. The only input field refers to the `Fname` ADOR of the referred recipient via `xmp-write-ador="xmp.referredRecipient.Fname"`.
 
-#success/failure behavior modifiers
+#Success/Failure Behavior Modifiers
 
 The attributes described in this section determine the behavior of the page in 4 possible scenarios:
 

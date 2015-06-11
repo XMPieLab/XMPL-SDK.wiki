@@ -193,26 +193,26 @@ The attribute value should be javascript code to run (similarly to the `ng-click
 
 ###xmp-tracking-page-name
 
-`xmp-tracking-page-name` attribute should be placed on the top level element, containing the controller element (with either `XMPAnonymousPage` or `XMPPersonalizedPage`). Its value will be the page name for purposes of tracking. Any tracking done in the page, either via `xmp-tracking-action`, `xmp-success-track-action` or `xmp-failure-track-action` will have this attribute value as the page name.
+`xmp-tracking-page-name` attribute should be placed on the top level element, containing the controller element (with either `XMPAnonymousPage` or `XMPPersonalizedPage`). Its value will be the page name for purposes of tracking. Any tracking that is done in the page, either via `xmp-tracking-action`, `xmp-success-track-action` or `xmp-failure-track-action`, will have this attribute value as the page name.
 
 ###xmp-tracking-action
 
-`xmp-tracking-action` can be used on a button, input fields or other types of HTML element to create a tracked event if they are clicked, or edited. The value of the attribute is the action name with optional extra parameters. You can read more about using this activity [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Analytics#tracking-general-activity-on-the-page).
+`xmp-tracking-action` can be used on a button, input field or any other type of HTML element to create a tracked event if clicked or edited. The value of the attribute is the action name with optional extra parameters. You can read more about this activity [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Analytics#tracking-general-activity-on-the-page).
 
-#social media share
+#Social Media Share
 
 ###xmp-facebook-share
 
-`xmp-facebook-share` can be attached to a button so that when it is clicked the Facebook share window comes up. The data in the sharing window - target URL, description, displayed image and such - are defined via extra attributes that may also be affected by ADORS. Use it as a method to recommend your campaign to others through the recipient Facebook wall.
+`xmp-facebook-share` can be attached to a button that when clicked the Facebook share window comes up. The data in the sharing window - target URL, description, displayed image and so forth - are defined via extra attributes that may also be affected by ADORS. Use it as a method to recommend your campaign to others through the recipient's Facebook wall.
 
-For more details read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#posting-on-facebook-feed).
+For more details, read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#posting-on-facebook-feed).
 
 ###xmp-twitter-share
 
-`xmp-twitter-share` can be added to an anchor, or button, to establish twitter sharing behavior. When the button is clicked window comes up allowing the recipient to share info in their twitter account.
-Extra attributes on the element are used to define the message and reference URL. To learn more about this capability read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#sharing-through-twitter).
+`xmp-twitter-share` can be added to an anchor or button to establish Twitter sharing behavior. When the button is clicked a window comes up allowing the recipient to share information in their Twitter account.
+Extra attributes on the element are used to define the message and reference URL. To learn more about this capability, read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#sharing-through-twitter).
 
-#pdf on demand
+#PDF on Demand
 
 ###xmppdfondemand
 

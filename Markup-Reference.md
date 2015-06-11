@@ -216,17 +216,17 @@ Extra attributes on the element are used to define the message and reference URL
 
 ###xmppdfondemand
 
-use `xmppdfondemand` elements to provide the means to generate personalized PDFs for the recipient. An `xmppdfondemand` element must have an attribute named "xmp-document-id" to define the document to use as a template for generating the PDF (for the recipient). You can also define `xmp-button-title` attribute to determine the title for the button which is part of the default GUI for this element. For example:
+Use `xmppdfondemand` elements to provide the means to generate personalized PDFs for the recipient. An `xmppdfondemand` element must have an attribute named "xmp-document-id" to define the document to use as a template for generating the PDF (for the recipient). You can also define the `xmp-button-title` attribute, to determine the title for the button which is part of the default GUI for this element. For example:
 
 ````html
 <xmppdfondemand xmp-document-id ="1" xmp-button-title="Welcome"/>
 ````
 
-The above defines a button to download a personalized PDF based on the document with ID `1`. The button title would be `Welcome`.  When pressed the button becomes a waiting animation, and in the end the PDF is automatically downloaded. You can completely customize this GUI by setting the contents of the `xmppdfondemand`.
+The above defines a button to download a personalized PDF based on the document with ID `1`. The button title is `Welcome`.  When clicked, the button becomes a waiting animation, and then the PDF is automatically downloaded. You can completely customize this GUI by setting the contents of the `xmppdfondemand`.
 
-Read more on how to use this element and create custom GUI in [[PDF on Demand]].
+Toe further learn how to use this element and create a custom GUI, refer to [[PDF on Demand]].
 
-#email
+#Email
 
 Email sending may be triggered by placing `xmp-clicked-triggered-email` attributes on areas where click should send an email, as well as defining `xmp-success-triggered-email` on form/page controller. The attributes below control emails sending.
 

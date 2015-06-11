@@ -99,29 +99,29 @@ There are several built-in forms that XMPL provides. The forms can be used to re
 
 ###xmp-write-ador
 
-Use `xmp-write-ador` in an XMPL form to associate an input field to an ADOR. The attribute should be placed on an HTML input or select element and its value should be an ADOR reference. The ADOR must have a write expression (meaning - has to be a write ADOR). For example, the following binds the input field to `xmp.r.Fname`:
+Use `xmp-write-ador` in an XMPL form to associate an input field with an ADOR. The attribute should be placed on an HTML input or selected element and its value should be an ADOR reference. The ADOR must have a write expression (meaning it has to be a write ADOR). For example, the following binds the input field to `xmp.r.Fname`:
 
 ````html
 <input type="text" xmp-write-ador="xmp.r.Fname">
 ````
 
-The attribute is based on the angular `ng-modal` attribute, so two way binding is supported.
+The attribute is based on the angular `ng-modal` attribute, so that two-way binding is supported.
 
-When using `xmp-write-ador` you can, in addition, provide a `value` attribute which will be used to define an initial value to the referred write ADOR. `value` can include an expression that will be evaluated when the recipient data loading is finished - so it can rely on retrieved ADORs, for this computation.
+When using an `xmp-write-ador` you can, in addition, provide a `value` attribute which will be used to define an initial value to the referred write ADOR. `value` can include an expression that will be evaluated when the recipient data loading is finished, so it can rely on retrieved ADORs for this computation.
 
 ###xmp-update
 
-`xmp-update` is An XMPL attribute that you can add to a form element so that when the form submit button is pressed, the data in the form gets updated to the recipient. Use this form to provide editing capabilities to the recipient data. `xmp-write-ador` attributes determine the specific ADORs that are affected by this form.
+`xmp-update` is an XMPL attribute that you can add to a form element. When the form submit button is clicked, the recipient data is updated. Use this form to provide editing capabilities to the recipient data. `xmp-write-ador` attributes determine the specific ADORs that are affected by this form.
 
 ###xmp-register
 
-`xmp-register` is An XMPL attribute that you can add to a form element so that when the form submit button is pressed, a new recipient is added with the form data as its initial values, per the defined `xmp-write-ador` attribute inputs. Use this form to register a new recipient.
+`xmp-register` is An XMPL attribute that you can add to a form element. When the form submit button is clicked, a new recipient is added with the form data as its initial values, per the defined `xmp-write-ador` attribute inputs. Use this form to register a new recipient.
 
 The form should be used in the context of an `XMPAnonymousPage` controller.
 
 ###xmp-refer
 
-`xmp-refer` is very similar to `xmp-register` in that it creates a form that can be used to register a new recipient. However, this time the form is filled by an existing recipient, to recommend (refer) to another person. The `xmp-write-ador` attributes now refer to `xmp.referredRecipient` as receptors of the ADOR values, and when submitted the form creates a new recipient based on them.  For example:
+`xmp-refer` is very similar to `xmp-register` in that it creates a form that can be used to register a new recipient. However, this form is filled by an existing recipient, to recommend the website/webpage to another person. The `xmp-write-ador` attributes now refer to `xmp.referredRecipient` as receptors of the ADOR values, and when submitted the form creates a new recipient based on them. For example:
 
 ````html
 <form xmp-refer>

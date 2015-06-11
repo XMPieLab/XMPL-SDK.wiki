@@ -136,60 +136,60 @@ The form definition has `xmp-refer`, making it a refer form. The only input fiel
 
 #Success/Failure Behavior Modifiers
 
-The attributes described in this section determine the behavior of the page in 4 possible scenarios:
+The attributes described in this section determine the behavior of the page in four possible scenarios:
 
-1. page load
-2. refer form submit
-3. register form submit
-4. update form submit
+1. Page load
+2. Refer form submit
+3. Register form submit
+4. Update form submit
 
-In each of these cases the action may succeed or fail, and you would like to define how the page should behave in this case. There are several attributes to do that. For example, `xmp-success-url` determines a location to navigate to on successful completion of the activity.
+In each of these cases the action may succeed or fail, and you have the ability to define how the page will behave as a result. There are several attributes to do that. For example, `xmp-success-url` determines a location to navigate to on successful completion of the activity.
 
-You may define these attributes on the relevant object - on the form element for form activities and on the ng-controller element for the page loading activity.
+You may define these attributes on the relevant object, that is on the form element for form activities and on the ng-controller element for the page loading activity.
 
-Particularly to forms, you may optionally define the attributes on the submit button(s) instead of on the form. Using this method you can define different behaviors for multiple submit buttons under the same form.
+Particularly to forms, you may choose to define the attributes on the submit button(s) instead of on the form. Using this method you can define different behaviors for multiple submit buttons in the same form.
 
 ###xmp-success-triggered-email
 
-`xmp-success-triggered-email` can be added to trigger an email send when the activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email,  or shared email configuration ID as defined by an `xmp-email` element. You can also define customizationw on top of the predefined value (for example, you can override the from address for the email). For more details read [[Triggered Emails]].
+`xmp-success-triggered-email` can be added to trigger an email to be sent when an activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email, or a shared email configuration ID as defined by an `xmp-email` element. You can also define customization on top of the predefined value (for example, you can override the From address for the email). For more details, refer to [[Triggered Emails]].
 
 ###xmp-success-url
 
-Add `xmp-success-url` to an element so that when the matching action is successfully completed, a navigation will occur to a new website. The URL is defined by the value of the attribute.
+Add `xmp-success-url` to an element so that when the matching action successfully completes, the viewer will be navigated to a new website. The URL is defined by the value of the attribute.
 
 ###xmp-failure-url
 
-Add `xmp-failure-url` to an element so that when the matching action fails to complete, a navigation will occur to a new website. The URL is defined by the value of the attribute.
+Add `xmp-failure-url` to an element so that when the matching action fails to complete, the viewer will be navigated to a new website. The URL is defined by the value of the attribute.
 
 ###xmp-success-track-action
 
-Add `xmp-success-track-action` to create a tracked event upon successful completion of the activity. The attribute value should have the tracked action name. For more information read [[Web Analytics]].
+Add `xmp-success-track-action` to create a tracked event upon successful completion of the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
 
 ###xmp-failure-track-action
 
-Add `xmp-failure-track-action` to create a tracked event upon failure to complete the. The attribute value should have the tracked action name. For more information read [[Web Analytics]].
+Add `xmp-failure-track-action` to create a tracked event upon failure to complete the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
 
 ###xmp-success-js
 
-Add `xmp-success-js` to run javascript code upon successful completion of the activity. The attribute value should be javascript code to run (much like `onclick` attribute).
+Add `xmp-success-js` to run javascript code upon successful completion of the activity. The attribute value should be javascript code to run (similarly to the `onclick` attribute).
 
 ###xmp-success-ng
 
 Add `xmp-success-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (such as the `xmp` data structure).
 
-The attribute value should be javascript code to run (much like `ng-click` attribute).
+The attribute value should be javascript code to run (similarly to the `ng-click` attribute).
 
 ###xmp-failure-js
 
-Add `xmp-failure-js` to run javascript code when the activity failes. The attribute value should be javascript code to run (much like `onclick` attribute).
+Add `xmp-failure-js` to run javascript code when the activity fails. The attribute value should be javascript code to run (similarly to the `onclick` attribute).
 
 ###xmp-failure-ng
 
-Add `xmp-failure-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (such as the `xmp` data structure).
+Add `xmp-failure-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (similarly to the `xmp` data structure).
 
-The attribute value should be javascript code to run (much like `ng-click` attribute).
+The attribute value should be javascript code to run (similarly to the `ng-click` attribute).
 
-#tracking
+#Tracking
 
 ###xmp-tracking-page-name
 

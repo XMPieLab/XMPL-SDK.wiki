@@ -228,20 +228,20 @@ Toe further learn how to use this element and create a custom GUI, refer to [[PD
 
 #Email
 
-Email sending may be triggered by placing `xmp-clicked-triggered-email` attributes on areas where click should send an email, as well as defining `xmp-success-triggered-email` on form/page controller. The attributes below control emails sending.
+Email sending may be triggered by placing the `xmp-clicked-triggered-email` attributes on areas where click should send an email, as well as defining `xmp-success-triggered-email` on the form/page controller. The attributes below control email sending.
 
 ###xmp-email
 
-`xmp-email` elements defined shared configurations of emails sending. Define them with an ID so that this ID can be used for email sending attributes to refer to these configurations. Read more about `xmp-email` shared configurations in [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
+`xmp-email` elements define shared configurations of email sending. Define them with an ID so that this ID can be used for email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
 
 ###xmp-clicked-triggered-email
 
-`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email toucchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects of sending the email, such as from and to addresses. Read more about sending triggered emails in [[Triggered Emails]]
+`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email touchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects of sending the email, such as the "from" and "to" addresses. Read more about sending triggered emails in [[Triggered Emails]].
 
 ###xmp-unsubscribe
 
 `xmp-unsubscribe` attribute should be placed on a clickable content in an unsubscribe page. When the content is clicked it can change the email subscription status for the current recipient. Its value, can be `true` or `false`
-sets the status. the parameters controlling subscription are passed via the URL of the web page
+sets the status. the parameters controlling subscription are passed via the URL of the webpage
 and their description is out of scope of this library, but rather an internal XMPie method.
 
 #forced async loading

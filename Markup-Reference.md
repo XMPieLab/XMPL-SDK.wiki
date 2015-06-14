@@ -232,7 +232,7 @@ Email sending may be triggered by placing the `xmp-clicked-triggered-email` attr
 
 ###xmp-email
 
-`xmp-email` elements define shared configurations of email sending. Define them with an ID so that this ID can be used for email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
+`xmp-email` elements define shared configurations of email sending. You define them with an ID that is used for email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
 
 ###xmp-clicked-triggered-email
 
@@ -244,7 +244,7 @@ Email sending may be triggered by placing the `xmp-clicked-triggered-email` attr
 sets the status. the parameters controlling subscription are passed via the URL of the webpage
 and their description is out of scope of this library, but rather an internal XMPie method.
 
-#forced async loading
+#Forced Async Loading
 
 When a personalized page is loaded the ADOR references for it are scanned and later the page requests the values of these ADORs for the viewing recipient. Some ADORs, like uImage based image ADORs take a long time to compute, and are therefore loaded asynchronously, automatically displaying a *loading* indicator until the image is loaded.
 

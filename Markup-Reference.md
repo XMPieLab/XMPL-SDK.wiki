@@ -228,85 +228,85 @@ Toe further learn how to use this element and create a custom GUI, refer to [[PD
 
 #Email
 
-Email sending may be triggered by placing the `xmp-clicked-triggered-email` attributes on areas where click should send an email, as well as defining `xmp-success-triggered-email` on the form/page controller. The attributes below control email sending.
+Email sending may be triggered by placing the `xmp-clicked-triggered-email` attribute on areas where a click triggers the sending of an email, as well as defining `xmp-success-triggered-email` on the form/page controller. The attributes below control email sending.
 
 ###xmp-email
 
-`xmp-email` elements define shared configurations of email sending. You define them with an ID that is used for email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
+`xmp-email` elements define shared configurations of email sending. You define them with an ID that is used for the email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
 
 ###xmp-clicked-triggered-email
 
-`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email touchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects of sending the email, such as the "from" and "to" addresses. Read more about sending triggered emails in [[Triggered Emails]].
+`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email touchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects, such as the "from" and "to" addresses. Read more about sending triggered emails in [[Triggered Emails]].
 
 ###xmp-unsubscribe
 
-`xmp-unsubscribe` attribute should be placed on a clickable content in an unsubscribe page. When the content is clicked it can change the email subscription status for the current recipient. Its value, can be `true` or `false`
-sets the status. the parameters controlling subscription are passed via the URL of the webpage
+`xmp-unsubscribe` attribute should be placed on clickable content in an unsubscribe page. When the content is clicked it changes the email subscription status for the current recipient. Its value, `true` or `false`,
+sets the status. The parameters controlling the subscription are passed via the URL of the webpage,
 and their description is out of scope of this library, but rather an internal XMPie method.
 
 #Forced Async Loading
 
-When a personalized page is loaded the ADOR references for it are scanned and later the page requests the values of these ADORs for the viewing recipient. Some ADORs, like uImage based image ADORs take a long time to compute, and are therefore loaded asynchronously, automatically displaying a *loading* indicator until the image is loaded.
+When a personalized page is loaded the ADOR references for it are scanned and later the page requests the values of these ADORs for the viewing recipient. Some ADORs, such as uImage-based image ADORs, take a long time to compute, and are therefore loaded asynchronously, automatically displaying a *loading* indicator until the image is loaded.
 
-In some cases you may want to control the ADOR loading so that even if they are not uImage they are loaded asynchronously, as they take a long time to compute. The `xmp-async` and `xmp-load-async-ador` help you control whether some ADORs should be fetched asynchronously. 
+In some cases you may want to control the ADOR loading so that even if the images are not uImage ADORs they are loaded asynchronously, as they take a long time to compute. The `xmp-async` and `xmp-load-async-ador` help you control whether certain ADORs are be fetched asynchronously. 
 
 ###xmp-async
 
-The `xmp-async` attribute can be added to an element (with no value) to denote asynchronous load for this element.
-Each ADOR defined by another attribute in an element that has `xmp-async` attribute will be fetched not by the regular ADOR getting, but rather a request is sent per `xmp-async` element for the ADORs that are referred in its attributes.
+The `xmp-async` attribute can be added to an element (with no value) to denote asynchronous loading of this element.
+Each ADOR defined by another attribute in an element that has `xmp-async` attribute will be fetched not by the regular ADOR fetching, but rather a request is sent per `xmp-async` element for the ADORs that are referred in its attributes.
 
-Note, that `xmp-async` does not affect child elements. Children elements will have their ADORs fetched with the initial load. if you want to wait for children too, have them define `xmp-async` as well.
+Note that `xmp-async` does not affect child elements. Child elements will have their ADORs fetched with the initial load. If you want to wait for child ADORs, define them as `xmp-async` as well.
 
-While the ADORs are loaded for the element, it will change its appearance. A `DIV` element will appear next to the element, now hidden. When loading is ended, the element will be removed and the original element shown.
+While the ADORs are loaded for the element, it will change its appearance. A `DIV` element will appear next to the element, now hidden. When loading ends the element will be removed and the original element shown.
 
 You can control the appearance of the loading element with two attributes that you can place on the original element (one with `xmp-async`):
 
-- `xmp-async-busy-class` - if defined, this class name will be defined as class for the loading element. Through this class you can control it's view aspects
-- `xmp-adapt-progress-size` - if defined then the dimensions of the loading object will be equal to the dimensions of the original element at loading time.
+- `xmp-async-busy-class` - if defined, this class name will be defined as a class for the loading element. Through this class you can control it's viewing aspects.
+- `xmp-adapt-progress-size` - if defined, the dimensions of the loading object will be equal to the dimensions of the original element at loading time.
 
 ###xmp-load-async-ador
 
-Adding `xmp-load-async-ador` attribute to your element (normally the one that holds the `ng-controller` attribute), and providing as its value one or more ADOR names (separated by comma), will declare these ADORs for loading asynchronously. These ADORs will not be loaded as part of the initial ADORs getting for the recipient. Rather they will be loaded using Asynchronous job. This is good for ADORs that take long time to compute.
+Adding `xmp-load-async-ador` attribute to your element (usually the one that holds the `ng-controller` attribute), and providing as its value one or more ADOR names (separated by comma), will declare these ADORs for asynchronous loading. These ADORs will not be loaded as part of the initial ADOR fetching for the recipient. Rather, they will be loaded using an asynchronous job. This is useful for ADORs that take long time to compute.
 
-As oppose to using `xmp-async` attribute, using `xmp-load-async-ador` has no direct visual effect on the element that defines it (and also - only the ADORs declared by this attribute are loaded asynchronously - not all attributes defined on this element).
+As opposed to using `xmp-async` attribute, using `xmp-load-async-ador` has no direct visual effect on the element that defines it (only the ADORs declared by this attribute are loaded asynchronously, not all attributes defined on this element).
 
-#page load behavior tweaks
+#Page Load Behavior Tweaks
 
 ###xmp-cloak
 
-When using the XMPL controllers, `XMPAnonymousPage` and `XMPPersonalizedPage`, the initial login or loading of ADORs takes a little time. If you want to hide areas of your page until it is done, apply to them the attribute `xmp-cloak`. The XMPL CSS file defines anything with this attribute to `display:none`, and when the page is loaded the directive definition for `xmp-cloak` removes itself, so the areas are now shown. (if you don't include the XMPL css file, create relevant definitions in your own css). 
+When using the XMPL controllers, `XMPAnonymousPage` and `XMPPersonalizedPage`, the initial login or loading of ADORs may take some time. If you want to hide areas of your page until it is done, apply to them the `xmp-cloak` attribute. The XMPL CSS file defines anything with this attribute to `display:none`. When the page is loaded the directive definition for `xmp-cloak` removes itself, so the areas are not shown. (If you don't include the XMPL CSS file, create relevant definitions in your own CSS). 
 
-This practice is quite similar to the Angular `ng-cloak`. Note that on areas using `xmp-cloak` do not require an extra `ng-cloak`, as the event causing `xmp-cloak` to be removed comes after `ng-cloak` removal event.
+This practice is similar to the Angular `ng-cloak`. Note that areas using `xmp-cloak` do not require an extra `ng-cloak`, as the event causing `xmp-cloak` to be removed comes after the `ng-cloak` removal event.
 
 ###xmp-update-on-page-load
 
-You may want to update values for a recipient as soon as the page loads. To do this define `xmp-update-on-page-load` elements. For example:
+You may want to update values for a recipient as soon as the page loads. To do this, define `xmp-update-on-page-load` elements. For example:
 
 ````html
 <xmp-update-on-page-load xmp-ador="xmp.r['Visited']" xmp-value="1"/>
 ````
 The example saves the value `1` to the `Visited` ADOR. 
 
-Two attributes to such elements:
-`xmp-ador` - a reference to the ADOR to which to save the value
+Two attributes are defined to the elements:
+`xmp-ador` - a reference to the ADOR for which to save the value
 `xmp-value` - the value to save
 
-Note that `xmp-value` may be an expression (angular expression), and it is evaluated when page load is finished - so ADOR values may be used.
+Note that `xmp-value` may be an expression (Angular expression), and it is evaluated when page load is finished, so that ADOR values may be used.
 
 ###xmp-load-ador
 
-Use `xmp-load-ador` as an attribute anywhere within the controller element to declare ADORs for loading. Its value should be a comma separated list of ADOR references. 
+Use `xmp-load-ador` as an attribute anywhere within the controller element to declare ADORs for loading. Its value should be a comma-separated list of ADOR references. 
 
-Normally you don't have to do this as the controllers scan their content for ADOR references on load time (plain regex search). However in some scenarios the ADOR references won't be available at this point. For example, if you are using ADORs outside of the XMPL controller (in case of sharing the `xmp` element), you will want want to declare them so that they are fetched.
+Usually you don't have to do this as the controllers scan their content for ADOR references on load time (plain regex search). However, in some scenarios the ADOR references won't be available at this point. For example, if you are using ADORs outside of the XMPL controller (in case of sharing the `xmp` element), you will want want to declare them so that they are fetched.
 
 ###xmp-load-ador-timeout
 
-Use `xmp-load-ador-timeout` attribute on the controller element to define a general timeout for all requests going to the XMPL server. value should be the number of milliseconds to wait. 
+Use `xmp-load-ador-timeout` attribute on the controller element to define a general timeout for all requests going to the XMPL server. The value should be the number of milliseconds for waiting. 
 
 ###xmp-no-caching
 
-Use `xmp-no-caching` attribute on the controller element (with no value) to note that there should be no caching done for get requests. The XMPL server caches ADOR get request, and resets them based on XMPL system updates (like when write ADORs are executed). If you use methods outside of XMPie to update data for the particular project, use this attribute to turn off caching, so that data would always be up to date. It is normally preferred to avoid that, for performance reasons.
+Use `xmp-no-caching` attribute on the controller element (with no value) to note that there should be no caching done for get requests. The XMPL server caches ADOR get request, and resets them based on XMPL system updates (similarly to when write ADORs are executed). If you use methods outside of XMPie to update data for the particular project, use this attribute to turn off caching so that data will always be up to date. It is usually better to avoid this for performance reasons.
 
 ###xmp-turn-off-default-error
 
-When there is an error in either page load or form submit then the XMPL controller controlled ares will be covered with a *friendly* error page providing details about the error (mainly HTTP data). This is provided to make sure devs note that there are errors. If you want to turn it off, place `xmp-turn-off-default-error` attribute (no value) on the controller element.
+When there is an error in either page load or form submit then the XMPL controller controlled ares will be covered with a *friendly* error page providing details about the error (mainly HTTP data). This is provided to make sure you note that there are errors. If you want to turn it off, place `xmp-turn-off-default-error` attribute (with no value) on the controller element.

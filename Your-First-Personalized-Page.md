@@ -3,7 +3,7 @@ In this entry we will look into a basic personalized page. To set it up review t
 The webpage displays a single image and text. The actual image and text displayed are determined by the rid parameter passed at the browser URL. 
 Let's turn to the page source.
 
-# The HTML tag
+# The HTML Tag
 
 The HTML tag for the webpage looks like this:
 
@@ -17,7 +17,7 @@ For those familiar with AngularJS, 'xmp.app' is an application tying together th
 
 Placing this attribute and value is mandatory for using XMPL, unless your are defining your own AngularJS application.
 
-# The header
+# The Header
 
 the header for the page looks like this:
 
@@ -32,7 +32,7 @@ the header for the page looks like this:
 The link tag in the header contains a reference to the XPML library CSS file - xmp.css. This file is used to assist some tags defined in the XMPL library, such as `xmp-cloak` and `xmp-facebook-share`. 
 Including this link is required for the proper functionality of the library tags.
 
-# The body
+# The Body
 
 The body contains the template definition of the personalized site. Each recipient will view a different HTML page based on the PURL through which they get to the site.
 
@@ -46,7 +46,7 @@ Let's review the basic webpage body:
 .....
 ````
 
-## The controller tag
+## The Controller Tag
 
 The topmost div element contains the attribute `ng-controller` with `XMPPersonalizedPage` as its value.
 The definition of `ng-controller` is mandatory for using the library. The library defines 2 possible values:
@@ -100,6 +100,6 @@ The second link includes the XMPL javascript code. This script defines the direc
 
 The last link includes the xmpcfg.js file that we downloaded from circle. This file includes the connection data for the project. XMPL uses it to connect to the XMPL server, and fetch the particular project data.
 
-Done!
+You are done!
 
 Continue to [[Webpage Personalization]] to learn about more options to personalize the webpage, or to [[XMPL Library Infrastructure]] to learn about what xmp.min.js includes and what is in the xmpcfg.js file.

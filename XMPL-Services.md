@@ -63,7 +63,7 @@ and looks as follows:
 }
 ````
 
-# The Access Data and Required Login
+# Access Data and Required Login
 
 `xmpResource` uses the access data provided in configuration or on a per call basis to communicate with an XMPL server.
 

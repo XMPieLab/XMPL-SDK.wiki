@@ -569,7 +569,7 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 **Description**:   
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
-#Generation jobs
+#Generation Jobs
 The next couple of methods allow for the generation and fetching of Personalized PDFs. Document IDs for generating the jobs may be known in advanced or dynamically fetched with `getDocuments`. Then start a generation job with `startGenerationJob`, track its status occasionally with `getGenerationJobStatus` and finally fetch the end result with `getGeneratedFileFetchingURL`.
 
 Note that the underlying REST protocol allows also the generation of document packages using these methods. This usage goes beyond the scope of `xmpResource` and is therefore not described here.
@@ -813,7 +813,7 @@ Change the subscription status for the recipient. Provide the recipient ID and w
 #Debugging
 `xmpResource` provides `debug` and `error` methods which work similar to the ones that browser provide. The main difference is that `debug` will log messages when `debugEnabled` was set to true on `xmpResource`.
 
-# Extra Circle token
+# Extra Circle Token
 
 For some methods it is required that the access token defined in the access object is built in this manner:
 

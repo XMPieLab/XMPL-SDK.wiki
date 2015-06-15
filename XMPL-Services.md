@@ -74,7 +74,7 @@ The access data initially contains two members:
 
 As is, the access data is not enough to make calls to the server. The `login` method must be called first and be provided with the access data. It will then return a value which is a dictionary that has a single key named `serviceToken`. The value for this key should be added to the access data using the same key, and now you can use this access data to make other calls to xmpResource.
 
-It looks similar to the following:
+It should look similar to the following:
 
 ````javascript
 var accessData = {...} // my access data
@@ -84,7 +84,7 @@ xmpResource.login(null,null,false,{access:accessData},function(value){
 })
 ````
 
-An alternative it to set up the `xmpResource` instance with a default access data either through the initial configuration, or by setting the `access` member directly. In this case, the login will look as follows:
+An alternative is to set up the `xmpResource` instance with a default access data either through the initial configuration, or by setting the `access` member directly. In this case, the login will look as follows:
 
 
 ````javascript
@@ -97,6 +97,6 @@ xmpResource.login();
 
 The `login` method sets up the service token automatically on its member access object.
 
-A shortcut is available with `getRecipientADORs` that allows running this method and login together, so there's no need to make two calls.
+A shortcut is available with `getRecipientADORs` that allows to run this method and the `login` method together, so there's no need to make two calls.
 
 For more information about the available methods, refer to [[xmpResource reference]].

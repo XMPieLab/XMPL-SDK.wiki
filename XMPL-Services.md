@@ -25,12 +25,12 @@ xmpResource.getSchema(null,function(inSchema){console.log(inSchema)},null);
 
 Using `xmpResource` in your application, outside of the default XMPL application, is similar to how it is used in the default application. However, several setup procedures are required:
 
-* First, you should remember to include the XMPL JavaScript code, so your HTML code should look similar to the following:
+* Firstly, you should remember to include the XMPL JavaScript code, so your HTML code should look similar to the following:
 ````html
     <script src="./deps/jquery/jquery-1.10.2.min.js"></script>
     <script src="./deps/xmp/js/xmp.min.js"></script>
 ````
-* Then, when defining your application, refer to the services module `xmp.services`. For example, here is the definition of the default XMPL application:
+* Secondly, when defining your application, refer to the services module `xmp.services`. For example, here is the definition of the default XMPL application:
 
 ````javascript
 var xmpApp = angular.module('xmp.app', [

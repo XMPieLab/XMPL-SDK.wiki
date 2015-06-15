@@ -1,4 +1,4 @@
-The following is a complete reference to the `xmpResoruce` service provided with XMPL. You can use this service for implementing activities around the project data within AngularJS or Javascript, such as retrieving the ADOR information for a recipient, adding new recipients, sending emails etc.
+The following is a complete reference to the `xmpResoruce` service provided with XMPL. You can use this service for implementing activities around the project data within AngularJS or Javascript, such as retrieving the ADOR information for a recipient, adding new recipients, sending emails, etc.
 
 #Setup
 

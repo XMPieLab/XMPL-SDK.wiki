@@ -120,7 +120,7 @@ The method accepts previous cached RID and service token - pass null if there's 
 
 For the sake of convenience, `xmpResoruce.access.serviceToken` is set with the retrieved token. This will allow calling	later methods without having to pass it in the options structure (as is the case for service URL and access token which are normally	configured in the initial configure method).
 
-#Get recipient data
+#Get recipient Data
 ##getRecipientADORs
 **Prototype**: 
 ````javascript

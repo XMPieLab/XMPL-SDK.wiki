@@ -2,7 +2,7 @@ The XMPL controllers connect to the XMPL server through a services layer named `
 
 The `xmpResoruce` service can be valuable to the webpage coder who wishes to implement behaviors that go beyond what the XMPL controllers provide. In fact, it can be used by itself in pages that do not contain XMPL controllers or attributes at all, or even in pages that are not angular JS based, with plain Javascript calls.
 
-This entry will discuss how to set up `xmpResource` in case you are using it in your AngularJS application. To learn how to use it in plain Javascript, refer to [[JavaScript Access]]. For full method listing,refer to [[xmpResource Reference]].
+This entry will discuss how to set up `xmpResource` in case you are using it in your AngularJS application. To learn how to use it in plain Javascript, refer to [[JavaScript Access]]. For full method listing, refer to [[xmpResource Reference]].
 
 # Accessing `xmpResource` within the XMPL Default Application
 

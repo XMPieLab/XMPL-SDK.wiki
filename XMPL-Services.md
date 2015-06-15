@@ -70,7 +70,7 @@ and looks as follows:
 The access data initially contains two members:
 
 1. `url` - The URL of the XMPL server to communicate with
-2. `accessToken` - Identifier of the project which should provide the data - recipients, assets, etc.
+2. `accessToken` - Identifier of the project which should provide the data (recipients, assets, etc.)
 
 As is the access data is not enough to make calls to the server. The `login` method must be called first and be provided with the access data. It will then return a value which is a dictionary that has a single key named `serviceToken`. The value for this key should be added to the access data using the same key, and now you can use this access data to make other calls to xmpResource.
 

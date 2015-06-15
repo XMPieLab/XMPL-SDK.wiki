@@ -321,7 +321,7 @@ A URL for the asset named.
 **Description**:      
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
-#Getting project data
+#Getting Project Data
 The following methods provide information about the project which is not related to a particular recipient - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
 ##getSchema

@@ -22,7 +22,7 @@ myApp.controller('aController',
 }]);
 ````
 
-#The access object
+#The Access Object
 
 To carry out the `xmpResource` tasks, it must have a connection to a certain XMPL server and in it to a certain project (campaign). There are two ways to pass connection data to `xmpResource`:
 
@@ -49,7 +49,7 @@ Looking into `xmpcfg.js` you will see that `serviceToken` is missing. `serviceTo
 
 Another note. For some methods (where specified) your `accessToken` member is not just the identifier provided in the `xmpcfg.js` file. Rather, to make the call you are required to also prefix the access token with a temporary `circle` token that is dependent on a user login. This is not the case for most methods, and is explained below in [Extra Circle token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token).
 
-#Configuration and properties
+#Configuration and Properties
 	
 `xmpResource` allows for an optional configuration. You can configure it in your module definition, using the `config` method of an AngularJS module. For example, the following configures default access data per the `xmpcfg.access` object defined in xmpcfg.js:
 
@@ -505,7 +505,7 @@ Retrieve email footers defined for this project. This has to do mainly with appl
 
 It is required to call this method with an extra circle token as the access token. Read [Extra Circle Token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
 
-#Changing recipient data
+#Changing Recipient Data
 
 ##saveRecipientADORs
 **Prototype**: 

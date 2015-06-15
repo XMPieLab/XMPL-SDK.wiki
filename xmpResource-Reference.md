@@ -2,18 +2,18 @@ The following is a complete reference to the `xmpResoruce` service provided with
 
 #Setup
 
-This section discusses setup in Angular JS environment.
-For plain JavaScript - non angular setup go to [[JavaScript Access]].
+This section discusses setup in an Angular JS environment.
+For a plain JavaScript, non angular setup, refer to [[JavaScript Access]].
 
-To setup `xmpResoruce` you must first include the XMPL javascript code (`xmp.min.js`, or other versions of it). 
+To set up `xmpResoruce`, you must first include the XMPL javascript code (`xmp.min.js`, or any other version of it). 
      
-Then in your application module, include a reference to the `xmp.services` module, which contains the service. For example:
+Then, in your application module, include a reference to the `xmp.services` module, which contains the service. For example:
 
 ````javascript
 var myApp = angular.module('myApp', ['xmp.services']);
 ````
 
-Finally from any definition that requires the usage of `xmpResource` - directive, service, whatnot - add it as an injected source. For example:
+Finally, from any definition that requires the usage of `xmpResource`, such as directive or service, add it as an injected source. For example:
 
 ````javascript
 myApp.controller('aController', 
@@ -26,10 +26,10 @@ myApp.controller('aController',
 
 To carry out the `xmpResource` tasks, it must have a connection to a certain XMPL server and in it to a certain project (campaign). There are two ways to pass connection data to `xmpResource`:
 
-1. You can pass `access` data object in any method call via an optional `options` variable.
+1. You can pass an `access` data object in any method call via an optional `options` variable.
 2. `xmpResource` has a member named `access` which holds a default access data object. When methods are called without an `access` containing `options` variable, this default is used. The default may be defined at configuration time, or later via setting the `access` member directly.
 
-An access object looks like this:
+An access object looks as follows:
 
 ````javascript
 { 

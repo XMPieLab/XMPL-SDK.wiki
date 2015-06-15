@@ -65,7 +65,7 @@ and looks as follows:
 
 # Access Data and Required Login
 
-`xmpResource` uses the access data provided in configuration or on a per call basis to communicate with an XMPL server.
+`xmpResource` uses the access data provided in the configuration or on a per call basis to communicate with an XMPL server.
 
 The access data initially contains two members:
 

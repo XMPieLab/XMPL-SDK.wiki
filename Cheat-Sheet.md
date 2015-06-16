@@ -121,9 +121,8 @@ And the form is as follows:
 To add a method, you can use angular controllers.
 
 Add the script.
-````html
+````javascript
 
-        <script>
             //adding a controller to xmp.app
             var app = angular.module('xmp.app');
             app.controller('FuelCalc', function($scope) {
@@ -139,7 +138,7 @@ Add the script.
                 };
 
             }); //controller
-        </script>
+
 ````
 
 Use the method in the body of the HTML.
@@ -152,13 +151,13 @@ Use the method in the body of the HTML.
 # Directive / Google Charts
 Below I show how to add Google Chart directive.  However it serves to show how to add a directive in general.
 
-Add a _mychart_ directive, that receives the table and labels as parameters.
+Use a _mychart_ directive attribute in the HTML code, that receives the table ADOR and 3 labels as parameters.
 ````html
 <div mychart  table="xmp.r['Fuel Consumption']" xlabel="Date" ylabel="Liter"></div>
 ````
 
-This is the script that must be added.
-````html
+The the javascript that defines the directive, in this case running google charts.
+```javascript
 angular.module('xmp.app').directive('mychart', function() {
     function link(scope, element, attrs) {
         var chart = function (rawElement) {
@@ -199,4 +198,9 @@ angular.module('xmp.app').directive('mychart', function() {
     };
 }); //directive
 
-````
+```
+
+Add reference to the Google Charts scripts in the header
+```html
+        <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+```

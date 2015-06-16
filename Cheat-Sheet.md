@@ -148,3 +148,55 @@ Use the method in the body of the HTML.
        Your total consumption is {{fuelSum()}} Liters
 </div>
 ````
+
+# Directive / Google Charts
+Below I show how to add Google Chart directive.  However it serves to show how to add a directive in general.
+
+Add a _mychart_ directive, that receives the table and labels as parameters.
+````html
+<div mychart  table="xmp.r['Fuel Consumption']" xlabel="Date" ylabel="Liter"></div>
+````
+
+This is the script that must be added.
+````html
+angular.module('xmp.app').directive('mychart', function() {
+    function link(scope, element, attrs) {
+        var chart = function (rawElement) {
+            //extract the parameters from the tags
+            var param = attrs['table'];
+            var data =  eval("scope." + param);
+
+
+            var table = [
+                [attrs['xlabel'], attrs['ylabel']]
+            ];
+            angular.forEach(data, function (value, key) {
+                var row = [ value.Date, Number(value.Liter)];
+                table.push(row);
+            });
+            var data = google.visualization.arrayToDataTable(table);
+
+            var options = {
+                width: 400,
+                height: 200,
+                bars: 'horizontal' // Required for Material Bar Charts.
+            };
+
+            var chart = new google.visualization.BarChart(rawElement);
+            chart.draw(data, options);
+        }; //draw basics
+
+        //this callback is called when the ADORs are populated
+        scope.xmpReady(function () {
+            var rawElement = element[0];
+            chart(rawElement);
+        });
+    };
+
+    return {
+        link: link,
+        restrict: 'A'
+    };
+}); //directive
+
+````

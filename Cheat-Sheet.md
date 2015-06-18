@@ -93,8 +93,7 @@ The self registration requires an XMPAnonymous controller:
 ````html
 <body ng-app="xmp.app"
       ng-controller="XMPAnonymousPage"
-      xmp-cloak
-      xmp-tracking-page-name="Registration">
+      xmp-cloak>
 ````
 
 And the form is as follows:

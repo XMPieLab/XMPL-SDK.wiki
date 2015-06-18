@@ -1,7 +1,5 @@
 This page is intended for developers who are familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow, and as a source for code snippets which can be easily copied and pasted.
-# Download the Library 
-1. Download the XMPL library compressed folder, xmp.zip, from [here](https://github.com/XMPieLab/XMPL-SDK/raw/master/xmp.zip).
-2. Create a`deps\xmp` folder under the site root folder. Extract to it the xmp.zip folder.
+
 
 # Download the Config File
 1. In Circle, open the project that you wish to connect to.
@@ -12,10 +10,11 @@ This page is intended for developers who are familiar with the XMPL language. Th
 Add the following references to the jQuery javascript file, the XMPL library javascript and CSS files, and the configuration file:
 ````html
 <head>
-    <link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <script src="./deps/xmp/js/xmp.min.js"></script>
-    <script src="./xmpcfg.js"></script>
+        <!-- XMPie XMPL library -->
+        <link href="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.0/xmp/css/xmp.css" rel="stylesheet" media="screen">
+        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+        <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.0/xmp/js/xmp.min.js"></script>
+        <script src="./xmpcfg.js"></script>
 </head>
 ````
 # Body or div

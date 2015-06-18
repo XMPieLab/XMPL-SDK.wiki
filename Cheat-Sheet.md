@@ -24,7 +24,7 @@ Add the following attributes to the body or div tag of the section that needs to
       ng-controller="XMPPersonalizedPage" 
       xmp-cloak 
       xmp-tracking-page-name="Landing">
-....
+YOUR PERSONAL CONTENT HERE
 </body>
 ````
 # ADORs

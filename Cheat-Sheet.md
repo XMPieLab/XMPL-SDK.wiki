@@ -53,7 +53,7 @@ When the ADOR value is the class name:
 ````html
 <span xmp-class="xmp.r.MyStyle"> Your Text Here </span>
 ````
-In this case also make sure to add all possible ADOR values as class definitions in your site's CSS.
+In this case also ensure to add all possible ADOR values as class definitions in your site's CSS.
 
 Use of expression to determine the class name:
 ````html
@@ -61,7 +61,7 @@ Use of expression to determine the class name:
 xmp-class="{'gold':xmp.r.Member=='Gold', 'plain':xmp.r.Member!='Gold'}"> 
 Your Text Here </span>
 ````
-In this case also make sure to add the class options to your site css.
+In this case also ensure to add the class options to your site CSS.
 
 #### Visibility 
 Show a tag only if the expression is true:

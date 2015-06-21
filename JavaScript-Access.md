@@ -103,7 +103,7 @@ Note that also in these cases you can determine to do `login` and whether to dec
 
 # Access the XMPL controller
 
-Say you have an XMPL page, and you got some JavaScript code that should access this controller, for its precious `xmp` structure (see here for details - [XMPL Controllers](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Controllers#the-xmp-data-structure)).
+Let's say you have an XMPL page, and you have some JavaScript code that should access this controller, for its `xmp` structure (for details, see [XMPL Controllers](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Controllers#the-xmp-data-structure)).
 
 The XMPL library provides a driver to the controllers, and you should be able to initialize it with a controller. Here is how:
 

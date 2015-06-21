@@ -73,7 +73,7 @@ This works because when the XMPL (specifically, the `XMPPersonalizedPage` contro
 
 # Transitioning to "Thank You" in the Same Page
 
-You can choose to stay in the same page by not providing the `xmp-success-url`. If you want to transition the page to a stage that is aware of the referred recipient data after the form has been submitted, use a similar method to the one used in registration, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Adding-New-Recipients-Through-Registration#Transitioning-an-Anonymous-Page-to-a-Personalized-page).
+You can choose to stay in the same page by not providing the `xmp-success-url`. If you want to transition the page to a stage that is aware of the referred recipient data after the form has been submitted, use a similar method to the one used in registration, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Adding-New-Recipients-Through-Registration#transitioning-an-anonymous-page-to-a-personalized-page).
 
 Do do this condition the different areas using `ng-show` attribute, which parameter should be `xmp.referredRecipientID`. The referred recipient ID becomes available only after submit, and so can control the different areas visibility.
 

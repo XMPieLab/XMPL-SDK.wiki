@@ -34,7 +34,7 @@
 **[[Triggered Emails]]**
 
 ## Extras
-**[[Programatically Passing the RecipientID]]**
+**[[Passing the RecipientID Programmatically]]**
 
 ## Reference
 **[[Markup Reference]]**

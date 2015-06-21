@@ -11,7 +11,7 @@ So far, in [[Webpage Personalization]] and [[Updating Recipient Data]] we saw pa
 There are other scenarios where we will want to use XMPL HTML tags and attributes that do not involve the initial loading of a recipient. For example, we may want to start a page with login info, and only after login retrieve recipient data. We may want to create a registration form in which initially there is no recipient, but only after the user submits the data we direct him to a personalized page (or not). There are scenarios where we will want to use XMPL outside of a viewer = recipient paradigm.
 All these scenarios cannot use the regular personalization schema. 
 
-For these cases we have the Anonymous page controller. To set it up on a page use the same steps used with a personalized page, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Webpage-Personalization#setup), but with two differences:
+For these cases we have the Anonymous page controller. To set it up on a page use the same steps used with a personalized page, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Webpage-Personalization#Setup), but with two differences:
 
 1. For `ng-controller` the value should be `XMPAnonymousPage`.
 2. There is no need to access the page with a `rid` parameter at the URL, as there is no **r**, meaning a recipient.

@@ -36,7 +36,7 @@ The first line creates a new instance of `xmpResourceDriver`. The first paramete
 }
 ````
 
-The `url` part is the address of the XMPL server that this service should work with, and the token identifies the project. You can get such an xmpcfg object from the Circle project page. Fore more info - [Getting Started](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#2-download-configuration-file).
+The `url` part is the address of the XMPL server that this service should work with, and the token identifies the project. You can get such an xmpcfg object from the Circle project page. Fore more information, go to the [Getting Started](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#2-download-configuration-file) page.
 
 Once you have an `xmpResource` object initialized like this you can use it as if it were an `xmpResource` object using the same interface. For example, the following grabs the ADORs values for 'Jane.Jones':
 

@@ -1,5 +1,5 @@
 
-Sometimes personalized page is needed, but the RecipientID does not pass as a parameter in the URL, but is rather received from an external source.  The following controller adds this functionality to the Anonymous controller.
+Sometimes a personalized page is needed, but the RecipientID does not pass as a parameter in the URL, but is rather received from an external source.  The following controller adds this functionality to the Anonymous controller.
 
 The added controller (LazyRecipient.js):
 ```javascript

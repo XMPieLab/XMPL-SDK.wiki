@@ -147,14 +147,14 @@ Use the method in the body of the HTML.
 ````
 
 # Directive / Google Charts
-Below I show how to add Google Chart directive.  However it serves to show how to add a directive in general.
+Below is an explanation how to add a Google Chart directive. However, it explains how to add a directive in general.
 
-Use a _mychart_ directive attribute in the HTML code, that receives the table ADOR and 3 labels as parameters.
+Use a _mychart_ directive attribute in the HTML code, that receives the table ADOR and three labels as parameters.
 ````html
 <div mychart  table="xmp.r['Fuel Consumption']" xlabel="Date" ylabel="Liter"></div>
 ````
 
-The the javascript that defines the directive, in this case running google charts.
+The the javascript that defines the directive, in this case running Google Charts.
 ```javascript
 angular.module('xmp.app').directive('mychart', function() {
     function link(scope, element, attrs) {
@@ -198,7 +198,7 @@ angular.module('xmp.app').directive('mychart', function() {
 
 ```
 
-Add reference to the Google Charts scripts in the header
+Add a reference to the Google Charts scripts in the header.
 ```html
         <script type="text/javascript" src="https://www.google.com/jsapi"></script>
 ```

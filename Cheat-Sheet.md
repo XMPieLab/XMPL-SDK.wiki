@@ -154,7 +154,7 @@ Use a _mychart_ directive attribute in the HTML code, that receives the table AD
 <div mychart  table="xmp.r['Fuel Consumption']" xlabel="Date" ylabel="Liter"></div>
 ````
 
-The the javascript that defines the directive, in this case running Google Charts.
+The javascript that defines the directive, in this case running Google Charts.
 ```javascript
 angular.module('xmp.app').directive('mychart', function() {
     function link(scope, element, attrs) {

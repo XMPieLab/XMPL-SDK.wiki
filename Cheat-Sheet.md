@@ -36,7 +36,7 @@ YOUR PERSONAL CONTENT HERE
 
 
 
-#### Image 
+#### Graphic (Image)
 Using assets:
 ````html
 <img xmp-image-asset="xmp.r.MyAdor"/>  

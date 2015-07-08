@@ -71,6 +71,12 @@ Show a tag only if the expression is true:
 </div>
 ````
 
+#### Link
+Create a link to an address supplied by an ADOR.
+````html
+<a xmp-href="{{xmp.r['Blog']}}">users blog</a>
+````
+
 #### Table ADOR
 ````html
 <ul>

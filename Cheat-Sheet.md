@@ -160,8 +160,16 @@ Use a _mychart_ directive attribute in the HTML code, that receives the table AD
 <div mychart  table="xmp.r['Fuel Consumption']" xlabel="Date" ylabel="Liter"></div>
 ````
 
+Add the following script to the header:
+````html
+        <!-- Google Charts-->
+        <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+````
+
 The javascript that defines the directive, in this case running Google Charts.
 ```javascript
+google.load('visualization', '1', {packages: ['corechart', 'bar']});
+
 angular.module('xmp.app').directive('mychart', function() {
     function link(scope, element, attrs) {
         var chart = function (rawElement) {
@@ -202,9 +210,4 @@ angular.module('xmp.app').directive('mychart', function() {
     };
 }); //directive
 
-```
-
-Add a reference to the Google Charts scripts in the header.
-```html
-        <script type="text/javascript" src="https://www.google.com/jsapi"></script>
 ```

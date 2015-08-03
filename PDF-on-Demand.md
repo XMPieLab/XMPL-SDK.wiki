@@ -8,7 +8,7 @@ To add a PDF on Demand link to your webpage or email you must first add and conf
 
 In the webpage or email, add the following:
 
-````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
+````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>````
 
 <a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>
 ````

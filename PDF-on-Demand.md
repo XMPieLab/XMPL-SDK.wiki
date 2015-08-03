@@ -2,7 +2,7 @@ You can easily add to your website or email the ability to generate a personaliz
 
 # Initial Setup
 
-To add a PDF download you must first add to your Circle campaign one or more XMPie print documents, an InDesign (.indd) or XLIM  (.indx) file with XMPie ADORs planted into it. The document should match the plan of the project and define a generic template for the personalized piece. It will then become available for using in your website.
+To add a PDF on Demand link to your webpage or email you must first add and configure a PDF on Demand touchpoint in your Circle project. 
 
 # Webpage Usage
 

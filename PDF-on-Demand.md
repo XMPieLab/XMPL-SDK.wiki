@@ -1,8 +1,4 @@
-**Important! Currently this feature is not fully implemented. It is recommended to review this topic in order to learn a about the feature, however it is not yet available for use.**
-
-You can easily add to your website the ability to generate a personalized PDF on demand. For example, you have a button, that when clicked will generate a downloadable tour guide based on the recipient's selections of restaurants, attraction areas and other choices in the website, added with personal data that you already have about them in your database.
-
-You can see a sample for a webpage with PDF downloads [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/pdfOnDemand.html).
+You can easily add to your website or email the ability to generate a personalized PDF on Demand. For example, you have a link, that when clicked will generate a downloadable tour guide based on the recipient's selections of restaurants, attraction areas and other choices in the website, added with personal data that you already have about them in your database.
 
 # Initial Setup
 

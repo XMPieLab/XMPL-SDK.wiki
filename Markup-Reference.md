@@ -32,8 +32,8 @@ The HTML declaration defines an image object whose source is an image in the sit
 ### xmp-href
 The `xmp-href` attribute can be used in an `a` (anchor) element to declare a variable target URL (`href`). The attribute value may contain ADOR references to provide the URL variability. For example:
 ````html
-<a xmp-href="{{xmp.r['offer_page'}}">click here</a>
-<a xmp-href="offers/{{xmp.r['offer_page'}}">click here</a>
+<a xmp-href="{{xmp.r['offer_page']}}">click here</a>
+<a xmp-href="offers/{{xmp.r['offer_page']}}">click here</a>
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
 ````
 
@@ -212,20 +212,6 @@ For more details, read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-M
 
 `xmp-twitter-share` can be added to an anchor or button to establish Twitter sharing behavior. When the button is clicked a window comes up allowing the recipient to share information in their Twitter account.
 Extra attributes on the element are used to define the message and reference URL. To learn more about this capability, read [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Social-Media-Tags#sharing-through-twitter).
-
-#PDF on Demand
-
-###xmppdfondemand
-
-Use `xmppdfondemand` elements to provide the means to generate personalized PDFs for the recipient. An `xmppdfondemand` element must have an attribute named "xmp-document-id" to define the document to use as a template for generating the PDF (for the recipient). You can also define the `xmp-button-title` attribute, to determine the title for the button which is part of the default GUI for this element. For example:
-
-````html
-<xmppdfondemand xmp-document-id ="1" xmp-button-title="Welcome"/>
-````
-
-The above defines a button to download a personalized PDF based on the document with ID `1`. The button title is `Welcome`.  When clicked, the button becomes a waiting animation, and then the PDF is automatically downloaded. You can completely customize this GUI by setting the contents of the `xmppdfondemand`.
-
-Toe further learn how to use this element and create a custom GUI, refer to [[PDF on Demand]].
 
 #Email
 

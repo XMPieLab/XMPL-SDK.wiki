@@ -10,8 +10,7 @@ In the webpage or email, add the following:
 
 ````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>````
 
-<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>
-````
+````<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>````
 
 
 The PDF will be downloaded, in this case, by clicking a download link which appears when the PDF generation is complete. This is done with the following element:

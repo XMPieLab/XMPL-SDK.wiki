@@ -77,6 +77,12 @@ Create a link to an address supplied by an ADOR.
 <a xmp-href="{{xmp.r['Blog']}}">users blog</a>
 ````
 
+#### PDF on Demand
+Create a link to a PFD on Demand touchpoint.
+````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
+<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>````
+
+
 #### Table ADOR
 ````html
 <ul>

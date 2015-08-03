@@ -4,7 +4,7 @@ You can easily add to your website or email the ability to generate a personaliz
 
 To add a PDF on Demand link to your webpage or email you must first add and configure a PDF on Demand touchpoint in your Circle project. 
 
-# PDF on Demand Usage
+# Including the PDF on Demand Link
 
 In the webpage or email, add the following:
 

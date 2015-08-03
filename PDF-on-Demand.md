@@ -12,5 +12,6 @@ In the webpage or email, add the following:
 
 ````<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>````
 
+# Executing the PDF on Demand Link
 
-The PDF will be downloaded, in this case, by clicking a download link which appears when the PDF generation is complete. This is done with the following element:
+On clicking the PDF on Demand link the PDF will be available for viewing. 

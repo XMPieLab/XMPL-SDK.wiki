@@ -6,7 +6,7 @@ To add a PDF on Demand link to your webpage or email you must first add and conf
 
 # Including the PDF on Demand Link
 
-In the webpage or email, add the following where P1 is the friendly IDs of the PDF on Demand touchpoint in your Circle project:
+In the webpage or email, add the following where P1 is the friendly IDs of the PDF on Demand touchpoint in your Circle project and XMPie.PDF.P1 is the name of the automatic ADOR created for that touchpoint:
 
 ````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">Get your tour guide</a>````
 

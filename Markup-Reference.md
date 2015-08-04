@@ -37,7 +37,7 @@ The `xmp-href` attribute can be used in an `a` (anchor) element to declare a var
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
 ````
 
-This example shows three methods of using `xmp-href`. In the first, the ADOR contains the full URL to the target page, and in the second, the ADOR contains part of the URL to the target page. In the third, the ADOR is the automatic ADOR for a PDF on Demand touchpoint.
+This example shows three methods of using `xmp-href`. In the first, the ADOR contains the full URL to the target page, and in the second, the ADOR contains part of the URL to the target page. In the third, the ADOR is the automatic ADOR for a PDF on Demand touchpoint and the ADOR contains the full URL to the target page.
 
 ### xmp-class
 

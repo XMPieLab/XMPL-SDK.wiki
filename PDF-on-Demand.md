@@ -11,8 +11,8 @@ In the webpage or email, add the following:
 ````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">Get your tour guide</a>````
 
 In the above example:
-- P1 is the friendly ID of the PDF on Demand touchpoint in your Circle project.
 - XMPie.PDF.P1 is the name of the automatic ADOR created for that touchpoint.
+- P1 is the friendly ID of the PDF on Demand touchpoint in your Circle project.
 
 # Executing the PDF on Demand Link
 

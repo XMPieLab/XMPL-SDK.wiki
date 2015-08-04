@@ -10,7 +10,7 @@ In the webpage or email, add the following where P1 and P2 are the friendly IDs 
 
 ````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>````
 
-````<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>````
+````<a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your tour guide</a>````
 
 # Executing the PDF on Demand Link
 

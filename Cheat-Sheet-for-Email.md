@@ -144,10 +144,10 @@ Same as with HTML.
 <span> should work equally well.
 
 #### Style ADOR
-Not supported
+Not supported in Text emails.
 
 #### Graphic ADOR
-Not supported
+Not supported in Text emails.
 
 #### Table ADOR
 

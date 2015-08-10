@@ -71,21 +71,27 @@ Create a link to an address supplied by an ADOR.
 ````
 
 #### View in Browser
+
 ````html
 <a xmp-href="{{xmp.r.XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````
 
 
 #### XMPie RURL
+
 ````html
 <a xmp-href="{{xmp.r.XMPieRURL}}">Visit the website</a>
 ````
 
 #### Unsubscribe
+
 ````html
 <a xmp-href="{{xmp.r.XMPie.Email.Commercial.UnsubscribeURL}}">Unsubscribe</a>
 ````
+
+
 #### CAN SPAM Physical Location
+
 All the CAN SPAM fields will take the following format:
 ````html
 {{xmp.r.XMPie.Email.Sender.Address}}
@@ -94,11 +100,13 @@ All the CAN SPAM fields will take the following format:
 
 #### PDF on Demand
 Create a link to a PFD on Demand touchpoint (where P1 is the Touchpoint Friendly ID).
-````
+
+````html
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
 ````
 
 #### Table ADOR
+
 ````html
 <table>
    <tr>

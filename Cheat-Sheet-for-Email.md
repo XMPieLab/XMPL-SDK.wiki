@@ -18,9 +18,11 @@ About Text emails: Due to the limitations of a text email, some HTML email featu
 ````
 
 #### XMPieRecipientKey ADOR
+
 ````html
 xmp.r.XMPieRecipientKey
-````html
+````
+
 
 
 #### Graphic (Image)

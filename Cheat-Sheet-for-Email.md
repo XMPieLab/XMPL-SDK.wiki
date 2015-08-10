@@ -130,3 +130,39 @@ Or
 
 # Text Email
 
+#### Text ADOR
+Same as with HTML.
+````html
+{{xmp.r.myTextAdor}}
+````
+
+#### Visibility
+
+````html
+<text xmp-show ador=“AdorName1”>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took.</text>
+````
+<span> should work equally well.
+
+#### Style ADOR
+Not supported
+
+#### Graphic ADOR
+Not supported
+
+#### Table ADOR
+
+````html
+<text xmp-repeat="Department in xmp.r.Departments">
+	{{Department["First Name"]}}	{{Department["Last Name"]}}
+</text>
+````
+
+#### Link ADOR
+
+Same as with HTMLLink is not available in text.  To write the URL in text use the link ador as if it was a text ADOR:
+
+````html
+{{xmp.r.Blog}}
+````
+
+

@@ -8,15 +8,14 @@ Note: Email Clients do not support all features which are supported in web brows
 
 About Text emails: Due to the limitations of a text email, some HTML email features are not supported in Text emails. For example, Style and Graphic ADORs are not supported in Text emails.
 
-# ADORs
-#### Text 
+# HTML Email
+#### Text ADOR 
 
 ````html
 {{xmp.r['My TextAdor']}}
 {{xmp.r["My TextAdor"]}}
 {{xmp.r.MyTextAdor}}
 ````
-
 
 
 #### Graphic (Image)
@@ -117,3 +116,6 @@ Or
     </li>
 </ul>
 ````
+
+# Text Email
+

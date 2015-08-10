@@ -23,8 +23,6 @@ Using assets:
 ````html
 <img xmp-image-asset="xmp.r.MyAdor"/>  
 ````
-NOTE: Graphic ADORs are not supported in Text emails.
-
 
 
 #### Style 
@@ -45,8 +43,6 @@ Supports only class selectors.
 </body>
 ````
 Where the “MaleStyle” is the value of the GenderStyle ADOR.
-
-NOTE: Style ADORs are not supported in Text emails.
 
 
 #### Visibility 

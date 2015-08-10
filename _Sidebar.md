@@ -2,6 +2,8 @@
 
 **[[Cheat Sheet]]**
 
+**[[Cheat Sheet for Email]]**
+
 ## User Manual
 **[[Getting Started]]**   
 

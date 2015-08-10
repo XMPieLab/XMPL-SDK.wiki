@@ -1,6 +1,6 @@
 **[[Home]]**
 
-**[[Cheat Sheet]]**
+**[[Cheat Sheet for Web]]**
 
 **[[Cheat Sheet for Email]]**
 

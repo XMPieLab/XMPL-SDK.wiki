@@ -139,7 +139,7 @@ Same as with HTML.
 #### Visibility
 
 ````html
-<text xmp-show ador=“AdorName1”>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took.</text>
+<text xmp-show “AdorName1”>Lorem Ipsum.</text>
 ````
 <span> should work equally well.
 
@@ -158,11 +158,11 @@ Not supported in Text emails.
 ````
 
 #### Link ADOR
-
-Same as with HTMLLink is not available in text.  To write the URL in text use the link ador as if it was a text ADOR:
+Link (href tag) is not available in a Text email.
+To write the URL in text use the link ADOR as if it was a text ADOR:
 
 ````html
-{{xmp.r.Blog}}
+{{xmp.r.XMPieRURL}}
 ````
 
 

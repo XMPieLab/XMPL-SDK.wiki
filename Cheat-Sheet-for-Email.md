@@ -127,6 +127,13 @@ Or
     </li>
 </ul>
 ````
+#### Nesting
+Nesting is allowed.
+
+~~~~html
+<text xmp-show="xmp.r[‘IsStudent’]">">{{FirstName}} , you are entitled to 20% discount <text xmp-show ="xmp.r[‘IsGraduateStudent’]"> and a second item for 50% discount</text> </text>
+~~~~
+
 
 # Text Email
 
@@ -165,4 +172,10 @@ To write the URL as text, use the Link ADOR as if it was a Text ADOR:
 {{xmp.r.XMPieRURL}}
 ````
 
+#### Nesting
+Nesting is allowed.
+
+~~~~html
+<text xmp-show="xmp.r[‘IsStudent’]">">{{FirstName}} , you are entitled to 20% discount <text xmp-show ="xmp.r[‘IsGraduateStudent’]"> and a second item for 50% discount</text> </text>
+~~~~
 

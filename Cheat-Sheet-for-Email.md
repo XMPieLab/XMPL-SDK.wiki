@@ -42,10 +42,11 @@ Supports only class selectors.
 
 <body>
  <h2>Style</h2>
- <div xmp-class="xmp.r.GenderStyle">The style of this text varies per recipient</div>
+ <div xmp-class="xmp.r.GenderStyle">Text style varies per recipient</div>
 </body>
 ````
 Where the “MaleStyle” is the value of the GenderStyle ADOR.
+
 NOTE: Style ADORs are not supported in Text emails.
 
 

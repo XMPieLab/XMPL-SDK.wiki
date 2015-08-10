@@ -141,7 +141,7 @@ Same as with HTML.
 ````html
 <text xmp-show “AdorName1”>Lorem Ipsum.</text>
 ````
-<span> should work equally well.
+The span tag also works in this case.
 
 #### Style ADOR
 Not supported in Text emails.

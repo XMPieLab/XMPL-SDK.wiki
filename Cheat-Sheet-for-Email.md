@@ -17,6 +17,11 @@ About Text emails: Due to the limitations of a text email, some HTML email featu
 {{xmp.r.MyTextAdor}}
 ````
 
+#### XMPieRecipientKey ADOR
+````html
+xmp.r.XMPieRecipientKey
+````html
+
 
 #### Graphic (Image)
 Using assets:

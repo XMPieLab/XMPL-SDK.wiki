@@ -159,7 +159,7 @@ Not supported in Text emails.
 
 #### Link ADOR
 Link (href tag) is not available in a Text email.
-To write the URL in text use the link ADOR as if it was a text ADOR:
+To write the URL as text, use the Link ADOR as if it was a Text ADOR:
 
 ````html
 {{xmp.r.XMPieRURL}}

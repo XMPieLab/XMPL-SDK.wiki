@@ -1,0 +1,117 @@
+Text Document
+HTML to TEXT
+It should be possible to easily convert simple HTML emails to their equivalent Text counterparts.  Namely the XMPL syntax must match as much as possible, so that minimal work is needed.
+TCheat Sheet for Email
+This page is intended for developers who are familiar with the XMPL language. This page is a quick reminder for the email creation workflow, and as a source for code snippets which can be easily copied and pasted.
+Note that Email Clients do not support all features which are supported in the web browsers. Therefore, XMPL for email only supports that subset of the XMPL language which the email clients support. 
+Example 1: Email clients do not support JavaScript, therefore XMPL for email does not support JavaScript.
+Example 2: Email clients do not support external CSS files but do support inline styles, therefore XMPL for email does not support external CSS files but does support inline styles.
+About Text and HTML email version: Due to the limitations of a text email, some HTML email features are not supported in Text email. For example, Style and Graphic ADORs are not supported in Text emails.
+# ADORs
+#### Text 
+
+````html
+{{xmp.r['My TextAdor']}}
+{{xmp.r["My TextAdor"]}}
+{{xmp.r.MyTextAdor}}
+````
+
+
+
+#### Graphic (Image)
+Using assets:
+````html
+<img xmp-image-asset="xmp.r.MyAdor"/>  
+````
+NOTE: Graphic ADORs are not supported in Text emails.
+
+
+
+#### Style 
+Supports only class selectors.
+````html
+<html>
+<head>
+<style xmp-email-style>
+  .MaleStyle {color: blue;}
+  .FemaleStyle {color: red;}
+  .NoGenderStyle {color: black;}
+</style>		
+</head>
+
+<body>
+ <h2>Style</h2>
+ <div xmp-class="xmp.r.GenderStyle">The style of this text varies per recipient</div>
+</body>
+````
+Where the “MaleStyle” is the value of the GenderStyle ADOR.
+NOTE: Style ADORs are not supported in Text emails.
+
+
+#### Visibility 
+Visibility can be used on either div or span tags.  The ADOR value should be true or false.  Expressions are not allowed.
+````html
+<div xmp-show="xmp.r[‘IsStudent’]">Show if IsStudent is ‘true’.
+</div>
+````
+Or
+````html
+<span xmp-show="xmp.r[‘IsStudent’]">Show if IsStudent is ‘true’.
+</span>
+````
+
+#### Link
+Create a link to an address supplied by an ADOR.
+````html
+<a xmp-href="{{xmp.r['Blog']}}">users blog</a>
+````
+
+#### View in Browser
+````html
+<a xmp-href="{{xmp.r.XMPie.Email.ViewInBrowser}}">View in browser</a>
+````
+
+
+#### XMPie RURL
+````html
+<a xmp-href="{{xmp.r.XMPieRURL}}">Visit the website</a>
+````
+
+#### Unsubscribe
+````html
+<a xmp-href="{{xmp.r.XMPie.Email.Commercial.UnsubscribeURL}}">Unsubscribe</a>
+````
+#### CAN SPAM Physical Location
+All the CAN SPAM fields will take the following format:
+````html
+{{xmp.r.XMPie.Email.Sender.Address}}
+````
+
+
+#### PDF on Demand
+Create a link to a PFD on Demand touchpoint (where P1 is the Touchpoint Friendly ID).
+````
+<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
+````
+
+#### Table ADOR
+````html
+<table>
+   <tr>
+	<th>First Name</th>
+	<th>Last Name</th> 
+   </tr>
+   <tr xmp-repeat="Department in xmp.r.Departments">
+ 	<td>{{Department.First Name}}</td>
+	<td>{{Department.Last Name}}</td>
+   </tr>
+</table>
+````
+Or
+````html
+<ul>
+    <li xmp-repeat="item in xmp.r['Fuel Consumption']">
+        {{item.Date}}:  {{item.Liter}} Liters                       
+    </li>
+</ul>
+````

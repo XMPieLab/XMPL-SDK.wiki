@@ -31,8 +31,8 @@ YOUR PERSONAL CONTENT HERE
 #### Text 
 
 ````html
-{{xmp.r['my Ador']}}
-{{xmp.r["my Ador"]}}
+{{xmp.r['My Ador']}}
+{{xmp.r["My Ador"]}}
 {{xmp.r.MyAdor}} 
 ````
 

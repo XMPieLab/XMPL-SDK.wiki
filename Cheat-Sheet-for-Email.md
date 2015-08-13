@@ -6,6 +6,8 @@ Note: Email Clients do not support all features which are supported in web brows
 
 - Example 2: Email clients do not support external CSS files but do support inline styles, therefore XMPL for email does not support external CSS files but does support inline styles.
 
+Emails can be in HTML and/or Text formats. Both formats support nesting of XMPL code.
+
 About Text emails: Due to the limitations of a text email, some HTML email features are not supported in Text emails. For example, Style and Graphic ADORs are not supported in Text emails.
 
 # HTML Email

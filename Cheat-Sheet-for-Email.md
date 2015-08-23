@@ -1,4 +1,4 @@
-This page is a quick reminder for the email creation workflow, and as a source for code snippets which can be easily copied and pasted.
+This page acts as a quick reminder for the email creation workflow, and as a source for code snippets which can be easily copied and pasted.
 
 Note: Email Clients do not support all features which are supported in web browsers. Therefore, XMPL for email only supports that subset of the XMPL language which the email clients support.
 

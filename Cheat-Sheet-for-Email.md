@@ -1,6 +1,6 @@
 This page acts as a quick reminder for the email creation workflow, and as a source for code snippets which can be easily copied and pasted.
 
-Note: Email clients do not support all features which are supported in web browsers. Therefore, XMPL for email only supports that subset of the XMPL language which the email clients support.
+Note: Email clients do not support all features which are supported by web browsers. Therefore, XMPL for email only supports that subset of the XMPL language which the email clients support.
 
 - Example 1: Email clients do not support JavaScript, therefore XMPL for email does not support JavaScript.
 

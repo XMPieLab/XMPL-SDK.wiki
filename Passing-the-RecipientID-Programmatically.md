@@ -42,6 +42,9 @@ app.controller('LazyRecipientController', ['$scope','xmpResource',function($scop
             }
         );
     };
+
+}]); //controller
+
 ```
 
 Usage example:

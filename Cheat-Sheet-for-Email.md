@@ -10,7 +10,7 @@ Emails can be in HTML and/or Text formats. Both formats support nesting of XMPL 
 
 About Text emails: Due to the limitations of a text email, some HTML email features are not supported in Text emails. For example, Style and Graphic ADORs are not supported in Text emails.
 
-About XMPL HTML Testing: You can test the XMPL HTML email body in your browser before uploading it to an email touchpoint. For details see the topic "XMPL HTML Email Testing". 
+About HTML Email Testing: You can test your HTML email body in a browser before uploading it to an email touchpoint. For details see the topic "HTML Email Testing". 
 
 # HTML Email
 #### Text ADOR 
@@ -132,7 +132,7 @@ Or
 </ul>
 ````
 
-# XMPL HTML Email Testing
+#### HTML Email Testing
 After defining the HTML email body, you can test the HTML page in your browser before uploading it to the email touchpoint. To test the email page in your browser, you have to add the following web tags in your email page. Note that the XMPL email interpreter will ignore the web tags.  
 Step 1: In the header tag, add xxxx
 Step 2: In the body tag, add the ng-app and ng-controller.

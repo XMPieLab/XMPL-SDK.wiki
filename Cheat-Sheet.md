@@ -6,7 +6,7 @@ This page is intended for developers who are familiar with the XMPL language. Th
 1. Download the XMPL configuration file for the project: **Build > Library > Website > Configuration file**. The downloaded file name should be `xmpcfg.js`.
 1. Copy it to the root folder of your website.
 
-# Header
+# Head
 Add the following references to the jQuery javascript file, the XMPL library javascript and CSS files, and the configuration file:
 ````html
 <head>

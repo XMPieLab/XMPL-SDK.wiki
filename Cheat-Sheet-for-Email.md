@@ -8,9 +8,9 @@ Note: Email clients do not support all features which are supported by web brows
 
 Emails can be in HTML and/or Text formats. Both formats support nesting of XMPL code.
 
-About Text emails: Due to the limitations of a text email, some HTML email features are not supported in Text emails. For example, Style and Graphic ADORs are not supported in Text emails.
+About Text emails: Due to the limitations of a text emails, some HTML email features are not supported in Text emails. For example, Style and Graphic ADORs are not supported in Text emails.
 
-About HTML email testing: After defining the HTML email body, you can test the HTML page in your browser before uploading it to the email touchpoint. To test the email page in your browser, you have to download the Config File and add the web tags in the Head and Body/Div tags (see Cheat Sheet for Web for more details). Note that the XMPL email interpreter will ignore the web tags. 
+About HTML email testing: After defining the HTML email body, you can test the HTML page in your browser before uploading it to the email touchpoint. To test the email page in your browser, you have to download the Config file and add the web tags in the Head and Body/Div tags (see Cheat Sheet for Web for more details). Note that the XMPL email interpreter will ignore the web tags. 
 
 # HTML Email
 #### Text ADOR 

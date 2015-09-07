@@ -42,7 +42,7 @@ Using assets:
 <img xmp-image-asset="xmp.r.MyAdor"/>  
 ````
 
-Using website images:
+Using website images with Text ADORs:
 ````html
 <img ng-src="images/{{xmp.r.MyAdor}}"/>
 ````

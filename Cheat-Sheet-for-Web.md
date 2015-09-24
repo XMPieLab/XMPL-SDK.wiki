@@ -97,7 +97,13 @@ Create a link to a PFD on Demand touchpoint.
 # Update
 ````html
 	<form xmp-update>
-		First Name: <input type="text" xmp-write-ador="xmp.r.Fname">
+          First Name: <input type="text" xmp-write-ador="xmp.r.Fname><br/>
+          Model:  
+			<select name="singleSelect" xmp-write-ador="xmp.r.Model">
+			  <option value="Defender">Defender</option>
+			  <option value="Discovery">Discovery</option>
+			  <option value="Evoque">Evoque</option>
+			</select>
 		<input class="btn-primary" type="submit" 
                        value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
 	</form> 

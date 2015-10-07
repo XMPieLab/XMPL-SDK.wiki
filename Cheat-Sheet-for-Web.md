@@ -11,9 +11,9 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 ````html
 <head>
         <!-- XMPie XMPL library -->
-        <link href="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.0/xmp/css/xmp.css" rel="stylesheet" media="screen">
+        <link href="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.2/xmp/css/xmp.css" rel="stylesheet" media="screen">
         <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-        <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.0/xmp/js/xmp.min.js"></script>
+        <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/1.0.2/xmp/js/xmp.min.js"></script>
         <script src="./xmpcfg.js"></script>
 </head>
 ````

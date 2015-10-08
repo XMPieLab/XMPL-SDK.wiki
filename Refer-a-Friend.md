@@ -81,7 +81,7 @@ Do do this condition the different areas using `ng-show` attribute, which parame
 
 The `xmp.referredRecipient` entity in a referred recipient form is **isolated** from the same entity outside of the form. The former is used in the form itself to control the user interaction. The external entity is based on the data that is retrieved after submitting the form.
 
-This particular feature of the refer form allows you to *reuse* the refer form. If you want to allow the user to add another recipient after submitting the form, simply avoid redirecting. The user can now type in the form another referred recipient data. Outside of the form any references to the referred recipient are controlled by the data that was retrieved for the last referred recipient, so there is no problem in both thanking the recipient for the latest referral and having them type in data for another reference.
+This particular feature of the refer form allows you to *reuse* the refer form. If you want to allow the user to add another recipient after submitting the form, simply avoid redirecting. The user can now type in the form another referred recipient data. Outside of the form any references to the referred recipient are controlled by the data that was retrieved for the last referred recipient, so there is no problem in both thanking the recipient for the latest referral and having them type in data for another reference.  Below is an example.
 
 
 # Adding the ReferrerID

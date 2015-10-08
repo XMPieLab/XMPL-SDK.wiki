@@ -83,6 +83,43 @@ The `xmp.referredRecipient` entity in a referred recipient form is **isolated** 
 
 This particular feature of the refer form allows you to *reuse* the refer form. If you want to allow the user to add another recipient after submitting the form, simply avoid redirecting. The user can now type in the form another referred recipient data. Outside of the form any references to the referred recipient are controlled by the data that was retrieved for the last referred recipient, so there is no problem in both thanking the recipient for the latest referral and having them type in data for another reference.
 
+
+# Adding the ReferrerID
+
+Commonly one wants to include the referrer ID in the record of the recipients being referred.  The solution requires adding a column in the database, an ADOR, a hidden field in the submitted form, and a special Angular directive that will push the submitter RecipientID into the field.
+
+````html
+<body ng-app="xmp.app" 
+      ng-controller="XMPPersonalizedPage" 
+      xmp-cloak 
+      xmp-tracking-page-name="Landing">
+	  <script>
+		angular.module('xmp.app').directive('referrerId', function() {
+			function link(scope, element, attrs) {
+					scope.xmpReady(function () {
+						scope.xmp.referredRecipient.ReferedByID = scope.xmp.recipientID;
+					});
+			};
+
+			return {
+				link: link,
+				restrict: 'A'
+			};
+		}); //directive
+		</script>
+	  
+	Your name: {{xmp.r.Fname}}<br/>
+	Referrer ID: {{xmp.r.ReferedByID}}<br/>
+	<br/>
+	Refer a recipient <br/>
+    <form xmp-refer>
+        First Name: <input type="text" xmp-write-ador="xmp.referredRecipient.Fname">
+        <input hidden referrer-id type="text" xmp-write-ador="xmp.referredRecipient.ReferedByID">
+        <input class="btn-primary" type="submit" value="save" xmp-success-js="alert('added')">
+    </form> 
+</body>
+````
+
 # Using in an Anonymous Page
 
 Although most of the time you would use a refer form in a personalized page (using an `ng-controller` attribute with `XMPPersonalizedPage` value), you can definitely use it also in an anonymous page (using `XMPAnonymousPage` value). The usage method is identical.

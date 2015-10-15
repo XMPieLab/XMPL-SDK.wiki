@@ -38,6 +38,11 @@ sent in January will show the January details, the email sent in February will s
 the February details, etc. Clicking the January statement link at any latest stage
 will still open the January statement.
 
+A PDF On Demand  touchpoint is similar to the print touchpoint except for the final
+output format and tracking. When using a print touchpoint, a recipients receives
+a hard copy of a document, whereas when working with a PDF On Demand touchpoint,
+a recipient views the document online and can optionally print it.
+
 # Initial Setup
 
 To add a PDF on Demand link to your webpage or email you must first add and configure a PDF on Demand touchpoint in your Circle project. 

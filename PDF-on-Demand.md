@@ -1,4 +1,12 @@
-You can easily add to your website or email the ability to generate a personalized PDF on Demand. For example, you have a link, that when clicked will generate a downloadable tour guide based on the recipient's selections of restaurants, attraction areas and other choices in the website, added with personal data that you already have about them in your database.
+The PDF on demand feature allows you to include a link to a personalized PDF document
+in a webpage or email. This link may reference any of your PDF on demand touchpoints in the
+project including InDesign or XLIM documents. Whenever a webpage visitor or an email
+recipient clicks such a link, a personalized PDF on Demand is available for viewing.
+
+As soon as a PDF On Demand node is added and saved in the project diagram, the PDF
+automatic link ADOR is available to be included in a webpage or an email document.
+A PDF On Demand ADOR object name consists of an “XMPie.PDF” prefix, followed by the
+touchpoint's friendly ID, for example: XMPie.PDF.P1. 
 
 # Initial Setup
 

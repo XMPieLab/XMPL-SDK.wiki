@@ -11,13 +11,21 @@ touchpoint's friendly ID, for example: XMPie.PDF.P1.
 You can use PDF on Demand as follows:
 
 **Web usage:**
-create webpages with links for downloading PDFs on demand. Webpage visitors
+Create webpages with links for downloading PDFs on demand. Webpage visitors
 can then  generate personalized documents and save them to a file or print them on
 their local printer. This is useful for scenarios such as buying concert tickets,
 creating a personalized "book" based on the visitor's website choices, etc. Since
 the PDF is created "on demand", that is, when the visitor clicks the link, it reflects
 the most up-to-date data available at production time.
 
+**Email usage:**
+Create emails with links for downloading PDFs On Demand. When a recipient
+clicks such a link, a personalized PDF is presented on demand. The PDF reflects the
+status of the data at the time the email was sent (as opposed to the status of the
+data at the time the link was clicked). This way, the PDF On Demand emulates an attachment,
+without actually being an attachment. Since the PDF is generated only for recipients
+who click the email link, this feature saves you the need to produce PDFs for your
+entire recipient list, thereby significantly reducing production and storage resources.
 
 
 

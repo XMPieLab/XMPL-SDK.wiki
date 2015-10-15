@@ -27,8 +27,16 @@ without actually being an attachment. Since the PDF is generated only for recipi
 who click the email link, this feature saves you the need to produce PDFs for your
 entire recipient list, thereby significantly reducing production and storage resources.
 
+The PDF On Demand shows time-dependent data, defined as follows:
 
+**Web usage** — The PDF On Demand shows the data available at production time. For example,
+you can use PDF On Demand to show the current bank account balance.
 
+**Email usage** — The PDF On Demand shows the data available at the time the email was
+sent. This is useful, for example, for issuing monthly bank statements. The email
+sent in January will show the January details, the email sent in February will show
+the February details, etc. Clicking the January statement link at any latest stage
+will still open the January statement.
 
 # Initial Setup
 

@@ -8,6 +8,18 @@ automatic link ADOR is available to be included in a webpage or an email documen
 A PDF On Demand ADOR object name consists of an “XMPie.PDF” prefix, followed by the
 touchpoint's friendly ID, for example: XMPie.PDF.P1. 
 
+You can use PDF on Demand as follows:
+Web usage: create webpages with links for downloading PDFs on demand. Webpage visitors
+can then  generate personalized documents and save them to a file or print them on
+their local printer. This is useful for scenarios such as buying concert tickets,
+creating a personalized "book" based on the visitor's website choices, etc. Since
+the PDF is created "on demand", that is, when the visitor clicks the link, it reflects
+the most up-to-date data available at production time.
+
+
+
+
+
 # Initial Setup
 
 To add a PDF on Demand link to your webpage or email you must first add and configure a PDF on Demand touchpoint in your Circle project. 

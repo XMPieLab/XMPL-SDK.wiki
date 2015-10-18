@@ -104,6 +104,7 @@ All the CAN SPAM fields will take the following format:
 
 #### PDF on Demand
 Create a link to a PFD on Demand touchpoint (where P1 is the Touchpoint Friendly ID).
+The PDF on Demand shows the data available at the time the email was sent. 
 
 ````html
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
@@ -177,4 +178,3 @@ Nesting is allowed.
 ~~~~html
 <text xmp-show="xmp.r[‘IsStudent’]">">{{FirstName}} , you are entitled to 20% discount <text xmp-show ="xmp.r[‘IsGraduateStudent’]"> and a second item for 50% discount</text> </text>
 ~~~~
-

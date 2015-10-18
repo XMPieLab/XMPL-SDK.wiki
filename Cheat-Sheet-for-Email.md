@@ -103,7 +103,7 @@ All the CAN SPAM fields will take the following format:
 
 
 #### PDF on Demand
-Create a link to a PFD on Demand touchpoint (where P1 is the Touchpoint Friendly ID).
+Create a link to a PDF on Demand touchpoint (where P1 is the touchpoint Friendly ID).
 The PDF on Demand shows the data available at the time the email was sent. 
 
 ````html

@@ -78,7 +78,7 @@ Create a link to an address supplied by an ADOR.
 ````
 
 #### PDF on Demand
-Create a link to a PFD on Demand touchpoint.
+Create a link to a PDF on Demand touchpoint.
 The PDF on Demand shows the data available at the time the link was clicked.
 ````
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>

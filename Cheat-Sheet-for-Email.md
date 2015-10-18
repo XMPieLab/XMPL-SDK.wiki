@@ -90,13 +90,13 @@ Create a link to an address supplied by an ADOR.
 #### Email Footer (for anti-spam legislation)
 
 ````html
-   <div style="font-size: 9px; color: #6b6b6b;">UNSUBSCRIBE<br />
-        If you do not wish to receive future email publication from us please <a xmp-href="{{xmp.r.XMPie.Email.Commercial.UnsubscribeURL}}">click here</a>.<br />
-        <br />
-        CONTACT US<br />
-        You can reply to this email, or contact us via postal mail at:<br />
-        {{ xmp.r.XMPie.Email.Sender.BusinessName}}<br />
-        {{ xmp.r.XMPie.Email.Sender.Address}} {{ xmp.r.XMPie.Email.Sender.City}}, {{ xmp.r.XMPie.Email.Sender.State}}, {{ xmp.r.XMPie.Email.Sender.ZIPCode}} {{ xmp.r.XMPie.Email.Sender.Country}}</div>
+<div style="font-size: 9px; color: #6b6b6b;">UNSUBSCRIBE<br />
+If you do not wish to receive future email publication from us please <a xmp-href="{{xmp.r.XMPie.Email.Commercial.UnsubscribeURL}}">click here</a>.<br />
+<br />
+CONTACT US<br />
+You can reply to this email, or contact us via postal mail at:<br />
+{{ xmp.r.XMPie.Email.Sender.BusinessName}}<br />
+{{ xmp.r.XMPie.Email.Sender.Address}} {{ xmp.r.XMPie.Email.Sender.City}}, {{ xmp.r.XMPie.Email.Sender.State}}, {{ xmp.r.XMPie.Email.Sender.ZIPCode}} {{ xmp.r.XMPie.Email.Sender.Country}}</div>
 ````
 
 

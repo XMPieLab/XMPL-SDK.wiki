@@ -51,7 +51,9 @@ To add a PDF on Demand link to your webpage or email you must first add and conf
 
 In the webpage or email, add the following:
 
-````<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">Get your tour guide</a>````
+````html
+<a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
+````
 
 In the above example:
 - XMPie.PDF.P1 is the name of the automatic ADOR created for that touchpoint.

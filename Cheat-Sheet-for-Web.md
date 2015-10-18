@@ -98,7 +98,7 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 # Update
 ````html
 	<form xmp-update>
-          First Name: <input type="text" xmp-write-ador="xmp.r.Fname><br/>
+          First Name: <input type="text" xmp-write-ador="xmp.r.Fname"><br/>
           Model:  
 			<select name="singleSelect" xmp-write-ador="xmp.r.Model">
 			  <option value="Defender">Defender</option>

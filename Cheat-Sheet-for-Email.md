@@ -87,7 +87,7 @@ Create a link to an address supplied by an ADOR.
 <a xmp-href="{{xmp.r.XMPieRURL}}">Visit the website</a>
 ````
 
-#### Email Footer (for anti-spam legislation)
+#### Email Footer (for anti-spam legislation e.g. CAN SPAM act)
 
 ````html
 <div style="font-size: 9px; color: #6b6b6b;">UNSUBSCRIBE<br />
@@ -99,19 +99,16 @@ You can reply to this email, or contact us via postal mail at:<br />
 {{ xmp.r.XMPie.Email.Sender.Address}} {{ xmp.r.XMPie.Email.Sender.City}}, {{ xmp.r.XMPie.Email.Sender.State}}, {{ xmp.r.XMPie.Email.Sender.ZIPCode}} {{ xmp.r.XMPie.Email.Sender.Country}}</div>
 ````
 
+Note that all these ADORs use the following format:
+````html
+{{xmp.r.XMPie.Email.Sender.Address}}
+````
+
 
 #### Unsubscribe
 
 ````html
 <a xmp-href="{{xmp.r.XMPie.Email.Commercial.UnsubscribeURL}}">Unsubscribe</a>
-````
-
-
-#### CAN SPAM Physical Location
-
-All the CAN SPAM fields will take the following format:
-````html
-{{xmp.r.XMPie.Email.Sender.Address}}
 ````
 
 

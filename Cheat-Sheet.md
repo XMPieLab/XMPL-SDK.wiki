@@ -131,6 +131,19 @@ And the form is as follows:
 ````
 
 
+#Triggered Emails
+To send an email on successful operations add the following attribute, and assign it to the email touchpoint to trigger.
+````html
+xmp-success-triggered-email='E2'
+````
+
+This is how it looks in the code:
+````html
+<input class="btn-primary" type="submit" value="save" 
+xmp-success-url="thanks.html" 
+xmp-tracking-action="form submitted" 
+xmp-success-triggered-email="E2">
+````
 # Method
 To add a method, you can use angular controllers.
 

@@ -80,7 +80,7 @@ Create a link to an address supplied by an ADOR.
 #### PDF on Demand
 Create a link to a PDF on Demand touchpoint.
 The PDF on Demand shows the data available at the time the link in the webpage was clicked.
-````
+````html
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
 <a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>
 ````

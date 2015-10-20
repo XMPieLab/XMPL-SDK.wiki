@@ -226,3 +226,12 @@ angular.module('xmp.app').directive('mychart', function() {
 }); //directive
 
 ```
+
+#Google Maps
+To add Google Maps, you may want to use the open source project
+[https://github.com/XMPieLab/XMPL-Maps](https://github.com/XMPieLab/XMPL-Maps)
+
+#Wordpress
+To add Wordpress, you may want to use the open source project
+[https://github.com/XMPieLab/XMPL-Wordpress](https://github.com/XMPieLab/XMPL-Wordpress)
+***

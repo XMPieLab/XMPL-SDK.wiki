@@ -77,7 +77,7 @@ Create a link to an address supplied by an ADOR.
 #### View in Browser
 
 ````html
-<a xmp-href="{{xmp.r.XMPie.Email.ViewInBrowser}}">View in browser</a>
+<a xmp-href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````
 
 
@@ -95,8 +95,8 @@ If you do not wish to receive future email publication from us please <a xmp-hre
 <br />
 CONTACT US<br />
 You can reply to this email, or contact us via postal mail at:<br />
-{{ XMPie.Email.Sender.BusinessName}}<br />
-{{ XMPie.Email.Sender.Address}} {{ XMPie.Email.Sender.City}}, {{ XMPie.Email.Sender.State}}, {{ XMPie.Email.Sender.ZIPCode}} {{ XMPie.Email.Sender.Country}}</div>
+{{XMPie.Email.Sender.BusinessName}}<br />
+{{XMPie.Email.Sender.Address}} {{XMPie.Email.Sender.City}}, {{XMPie.Email.Sender.State}}, {{XMPie.Email.Sender.ZIPCode}} {{XMPie.Email.Sender.Country}}</div>
 ````
 
 Note that all these ADORs use the following format:

@@ -37,7 +37,7 @@ Using assets:
 
 
 #### Style 
-Supports only class selectors.
+To switch the class of an HTML element based on the Style ADOR, have the Style ADOR return the value of the desired class.  In the example below ````MaleStyle```` or ````FemaleStyle```` or ````NoGenderStyle```` are the value set for the Style ADOR.  Set the ````xmp-class```` to the ADOR.  Note that email supports only class selectors (no expressions). 
 ````html
 <html>
 <head>
@@ -53,7 +53,7 @@ Supports only class selectors.
  <div xmp-class="xmp.r.GenderStyle">Text style varies per recipient</div>
 </body>
 ````
-Where the “MaleStyle” is the value of the GenderStyle ADOR.
+
 
 
 #### Visibility 

@@ -242,6 +242,10 @@ In some cases you may want to control the ADOR loading so that even if the image
 The `xmp-async` attribute can be added to an element (with no value) to denote asynchronous loading of this element.
 Each ADOR defined by another attribute in an element that has `xmp-async` attribute will be fetched not by the regular ADOR fetching, but rather a request is sent per `xmp-async` element for the ADORs that are referred in its attributes.
 
+For example:
+
+`<img alt="Your Text Here" xmp-image-asset="xmp.r['uimage']" xmp-async />` 
+
 Note that `xmp-async` does not affect child elements. Child elements will have their ADORs fetched with the initial load. If you want to wait for child ADORs, define them as `xmp-async` as well.
 
 While the ADORs are loaded for the element, it will change its appearance. A `DIV` element will appear next to the element, now hidden. When loading ends the element will be removed and the original element shown.
@@ -250,9 +254,7 @@ You can control the appearance of the loading element with two attributes that y
 
 - `xmp-async-busy-class` - if defined, this class name will be defined as a class for the loading element. Through this class you can control it's viewing aspects.
 - `xmp-adapt-progress-size` - if defined, the dimensions of the loading object will be equal to the dimensions of the original element at loading time.
-For example:
 
-`<img alt="Your Text Here" xmp-image-asset="xmp.r['uimage']" xmp-async />` 
 
 ###xmp-load-async-ador
 

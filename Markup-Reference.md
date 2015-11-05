@@ -251,7 +251,7 @@ You can control the appearance of the loading element with two attributes that y
 - `xmp-async-busy-class` - if defined, this class name will be defined as a class for the loading element. Through this class you can control it's viewing aspects.
 - `xmp-adapt-progress-size` - if defined, the dimensions of the loading object will be equal to the dimensions of the original element at loading time.
 For example:
-<img alt="Your Text Here" xmp-image-asset="xmp.r['uimage']" xmp-async /> 
+`<img alt="Your Text Here" xmp-image-asset="xmp.r['uimage']" xmp-async />` 
 
 ###xmp-load-async-ador
 

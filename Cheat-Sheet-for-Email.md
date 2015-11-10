@@ -24,7 +24,7 @@ About HTML email testing: After defining the HTML email body, you can test the H
 #### XMPieRecipientKey ADOR
 
 ````html
-xmp.r.XMPieRecipientKey
+{{xmp.r.XMPieRecipientKey}}
 ````
 
 

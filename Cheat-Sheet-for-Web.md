@@ -31,9 +31,10 @@ YOUR PERSONAL CONTENT HERE
 #### Text 
 
 ````html
-{{xmp.r.MyAdor}} 
+{{xmp.r['My TextAdor']}}
+{{xmp.r["My TextAdor"]}}
+{{xmp.r.MyTextAdor}}
 ````
-
 
 
 #### Graphic (Image)

@@ -156,7 +156,7 @@ Same as with HTML.
 #### Visibility
 
 ````html
-<text xmp-show “AdorName1”>Lorem Ipsum.</text>
+<text xmp-show=“AdorName1”>Lorem Ipsum.</text>
 ````
 The span tag also works in this case.
 

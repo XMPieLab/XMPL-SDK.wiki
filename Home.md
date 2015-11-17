@@ -1,4 +1,4 @@
-Welcome to XMPL SDK!   
+Welcome to XMPL SDK. XMPL technology is part of the XMPie OpenXM technology stack that includes the XMPL HTML, XMPL JavaScript and XMPL Rest API.   
 
 If you are already familiar with XMPL you may want to quickly consult our **[Cheat Sheet](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet)**.  Otherwise, read on.
 

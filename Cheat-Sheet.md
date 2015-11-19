@@ -1,5 +1,6 @@
 This page is intended for developers who are familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow, and as a source for code snippets which can be easily copied and pasted.
 
+Note that for all of the functionality to work, use an http-server, as opposed to browsing the file system.
 
 # Download the Config File
 1. In Circle, open the project that you wish to connect to.

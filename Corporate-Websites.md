@@ -6,8 +6,28 @@ The following methods and attributes add the corporate website functionality to 
 
 1. `xmp-remember-recipient` – if set, after xmp-register the recipient is stored in a cookie, and following visits to the page will remember the recipient and show personalized info.
 
+    For example:
+    ````html
+    <body ng-app="xmp.app"
+      xmp-cloak
+      xmp-remember-recipient
+      ng-controller="XMPAnonymousPage" >
+    ````
+
 2. `forgetRecipient()` - if called, clears the cookie, making the page anonymous.
+
+    For example:
+    ````html
+    <div ng-show="xmp.recipientID">
+        Hello {{xmp.r.Fname}}   <br>
+        <a href="" ng-click="forgetRecipient()">I'm not {{xmp.r.Fname}}</a>
+    </div>
+    ````
 
 3. `setRecipient(_recipientId_)` - makes the page personalized to the specified recipient.
 
 4. `rememberRecipient()` - manually force the controller to register the current recipient in the cookie (instead of using xmp-remember-recipient).
+
+
+
+

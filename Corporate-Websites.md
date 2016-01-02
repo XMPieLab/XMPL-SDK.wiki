@@ -30,18 +30,17 @@ The following methods and attributes add the corporate website functionality to 
 
 
 #Conditional Rendering
-Sometimes you want to toggle the behavior based on whether the user is still anonymous or has identified.  In the former case there is no RecipientID, while in the latter there is.  This section will explain how to do just that.
+Sometimes you need to toggle the behavior based on whether the user is still anonymous or has identified.  In the former case there is no RecipientID, while in the latter there is.  This section will explain how to do just that.
 
-You can define that a generic image will be showed for anonymous user and a uImage will be shown for identified users.  You can also define to show the generic while the uImag has not loaded yet (it loads asynchronously0.
+You can define that a generic image will be showed for anonymous user and a uImage will be shown for identified users.  You can also define to show the generic while the uImage has not loaded yet (it loads asynchronously).
 
 ````html
 <img ng-show="!xmp.recipientID || xmp.status.r.MyAdor!== 'loaded'" class="splash" src="<?php echo $post->_banner ?>" alt="XMPie"/>
 <div ng-show="xmp.recipientID && xmp.status.r.MyAdor=== 'loaded'" style="width:100%;height:700px;overflow:hidden;">
 	<img  class="splash" xmp-image-asset="xmp.r.MyAdor" alt="XMPie" style=""/>
 </div>
-````html
-
-To change the style of a tag based on whether
+````
+You can use similar expressions to control the style.  In the example below the fonts are shift to white to suit the color of the underlying uImage.
 ````html
 ng-style="!!xmp.recipientID && xmp.status.r.MyAdor=== 'loaded' && {'color':'white'}"
 ````html

@@ -43,7 +43,7 @@ You can define that a generic image will be showed for anonymous user and a uIma
 You can use similar expressions to control the style.  In the example below the fonts are shift to white to suit the color of the underlying uImage.
 ````html
 ng-style="!!xmp.recipientID && xmp.status.r.MyAdor=== 'loaded' && {'color':'white'}"
-````html
+````
 
 #WordPress
 Your website is on WordPress?  You might consider the open source project that enables XMPL in wordpress. See: [XMPL-Wordpress](https://github.com/XMPieLab/XMPL-Wordpress/wiki)

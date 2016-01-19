@@ -19,11 +19,12 @@ Use either of the following email attributes, depending on when you wish to trig
 ````
 - Add `xmp-success-triggered-email` to either a form element that has the `xmp-update`, `xmp-refer` or `xmp-register` attribute, to trigger an email when the form submit is successfully finished, or to an element with `ng-controller` of either `XMPAnonymousPage` or `XMPPersonalizedPage`, to trigger an email to be sent when successfully loaded.  For example:
 ````html
-    <form xmp-update>
-          Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
-          <input class="btn-primary" type="submit" 
-                       value="Update" xmp-tracking-action="form submitted" xmp-success-triggered-email="E1">
-    </form> 
+<form xmp-update>
+  Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
+  <input class="btn-primary" type="submit" 
+      value="Update" xmp-tracking-action="form submitted" 
+      xmp-success-triggered-email="E1">
+</form> 
 ````
 The value of the attribute should be either one of the following:
 

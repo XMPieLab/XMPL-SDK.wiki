@@ -13,9 +13,18 @@ To set up the sending of emails, you must create email touchpoints in your Circl
 # Webpage Setup
 
 Use either of the following email attributes, depending on when you wish to trigger an email to be sent:
-- Add `xmp-clicked-triggered-email` to an element that when clicked, an email will be sent.
-- Add `xmp-success-triggered-email` to either a form element that has the `xmp-update`, `xmp-refer` or `xmp-register` attribute, to trigger an email when the form submit is successfully finished, or to an element with `ng-controller` of either `XMPAnonymousPage` or `XMPPersonalizedPage`, to trigger an email to be sent when successfully loaded.
-
+- Add `xmp-clicked-triggered-email` to an element that when clicked, an email will be sent.  The attribute should be set to the email touchpoint that will be triggered.  For example:
+````html
+<button xmp-clicked-triggered-email="E2">I Like! </button>
+````
+- Add `xmp-success-triggered-email` to either a form element that has the `xmp-update`, `xmp-refer` or `xmp-register` attribute, to trigger an email when the form submit is successfully finished, or to an element with `ng-controller` of either `XMPAnonymousPage` or `XMPPersonalizedPage`, to trigger an email to be sent when successfully loaded.  For example:
+````html
+    <form xmp-update>
+          Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
+          <input class="btn-primary" type="submit" 
+                       value="Update" xmp-tracking-action="form submitted" xmp-success-triggered-email="E1">
+    </form> 
+````
 The value of the attribute should be either one of the following:
 
 1. A single ID of a touchpoint, for example "E1". This will cause the email identified by this touchpoint ID to be sent.

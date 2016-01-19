@@ -136,7 +136,30 @@ And the form is as follows:
 	</form> 
 ````
 
+#Triggered Email
+To trigger an email when a form is submitted successfully use ````xmp-success-triggered-email````
+````html
+<form xmp-update>
+  Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
+  <input class="btn-primary" type="submit" 
+      value="Update" xmp-tracking-action="form submitted" 
+      xmp-success-triggered-email="E1">
+</form> 
+````
 
+To trigger an email when the page is loaded use ````xmp-success-triggered-email````
+````html
+<body ng-app="xmp.app" 
+      ng-controller="XMPPersonalizedPage" 
+      xmp-cloak 
+      xmp-tracking-page-name="Landing"
+	  xmp-success-triggered-email="E3">
+````
+
+To trigger an email when a button is clicked use ````xmp-clicked-triggered-email````
+````html
+<button xmp-clicked-triggered-email="E2">I Like! </button>
+````
 # Method
 To add a method, you can use angular controllers.
 

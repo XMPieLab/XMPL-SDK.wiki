@@ -41,7 +41,7 @@ To switch the class of an HTML element based on the Style ADOR, have the Style A
 ````html
 <html>
 <head>
-<style xmp-email-style>
+<style xmp-email-style="true">
   .MaleStyle {color: blue;}
   .FemaleStyle {color: red;}
   .NoGenderStyle {color: black;}

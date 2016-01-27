@@ -101,7 +101,7 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 	<form xmp-update>
           First Name: <input type="text" xmp-write-ador="xmp.r.Fname"><br/>
           Model:  
-			<select name="singleSelect" xmp-write-ador="xmp.r.Model">
+			<select name="singleSelect" xmp-write-ador="xmp.r.MyAdor">
 			  <option value="Defender">Defender</option>
 			  <option value="Discovery">Discovery</option>
 			  <option value="Evoque">Evoque</option>
@@ -109,6 +109,14 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 		<input class="btn-primary" type="submit" 
                        value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
 	</form> 
+````
+
+Radio buttons get a slightly different form:
+````html
+	<input type="radio" value="Sports"  ng-model="xmp.r.MyAdor">Sports <br/>
+	<input type="radio" value="Pickup"  ng-model="xmp.r.MyAdor">Pickup <br/>
+	<input type="radio" value="Antique"  ng-model="xmp.r.MyAdor">Antique <br/>
+	<input type="hidden" xmp-write-ador="xmp.r.MyAdor">
 ````
 # Self Registration
 The self registration requires an XMPAnonymous controller:

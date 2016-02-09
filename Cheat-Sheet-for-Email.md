@@ -130,8 +130,8 @@ The PDF on Demand shows the data available at the time the email was sent.
 	<th>Last Name</th> 
    </tr>
    <tr xmp-repeat="Department in xmp.r.Departments">
- 	<td>{{Department.First Name}}</td>
-	<td>{{Department.Last Name}}</td>
+ 	<td>{{Department.FirstName}}</td>
+	<td>{{Department.LastName}}</td>
    </tr>
 </table>
 ````

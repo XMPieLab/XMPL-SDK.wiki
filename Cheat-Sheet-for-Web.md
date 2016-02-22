@@ -89,6 +89,19 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 
 #### Table ADOR
 ````html
+<table>
+   <tr>
+	<th>First Name</th>
+	<th>Last Name</th> 
+   </tr>
+   <tr xmp-repeat="Department in xmp.r.Departments">
+ 	<td>{{Department.FirstName}}</td>
+	<td>{{Department.LastName}}</td>
+   </tr>
+</table>
+````
+Or
+````html
 <ul>
     <li xmp-repeat="item in xmp.r['Fuel Consumption']">
         {{item.Date}}:  {{item.Liter}} Liters                       

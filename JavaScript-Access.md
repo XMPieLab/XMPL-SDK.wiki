@@ -119,3 +119,42 @@ Simple! Just pass the jQuery object on which the controller is set up, and you c
 It is important to note that you should run this type of code from $(document).ready or later, so that jQuery will already be loaded and functional.
 You can find an example of this usage in the JavaScript sample that shows how to access one controller data from another: [sampleParent.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sampleParent.js#L51).
 
+##Example
+The following is a complete example of how this is done.
+The below code checks the gender ADOR and navigate accordingly.
+
+**index.html**
+````html
+<!DOCTYPE html>
+<html ng-app="xmp.app">
+<head>
+    <meta charset="utf-8">
+    <title>navigate</title>
+    *******all basic scripts should come here********
+    <script src="./js/navigate.js"></script>
+</head>
+<body ng-controller="XMPPersonalizedPage" xmp-cloak="true">
+</body>
+</html>
+````
+
+**navigate.js**
+````javascript
+$(document).ready(function() {
+    var xmpControllerDriverVar = new xmpControllerDriver($('[ng-controller="XMPPersonalizedPage"]'));
+    xmpControllerDriverVar.ready(function() {
+        if (xmpControllerDriverVar.xmp.recipientFailed == true)
+            window.location="pageError.html";
+        else 
+        {
+            var resourceDriver = new xmpResourceDriver();
+            resourceDriver.getRecipientADORs(xmpControllerDriverVar.xmp.recipientID, null, function (data) {
+                if (data.gender == 'male')
+                    window.location="page1.html";
+                else
+                    window.location="page2.html";
+            }, null);
+        }
+    });
+});
+````

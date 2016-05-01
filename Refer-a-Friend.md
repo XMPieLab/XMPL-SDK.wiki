@@ -47,7 +47,7 @@ Other than this, ADOR usage is the same. The name of the ADOR should be provided
 
 # Post Submit Behavior
 
-Once the form is submitted, using a plain submit button, the XMPL infrastructure sends a recipient addition request to the XMPL server. It is very similar to how registration works, however data that is retrieved from the registration addition request about the referred recipient is saved in `xmp.referredRecipient`. In addition, the referred recipient ID is saved in `xmp.referredRecipientID` (as opposed to the recipient ID which is stored in `xmp.recipientID`).
+Once the form is submitted, using a plain submit button, the XMPL infrastructure sends a recipient addition request to the XMPL server. It is very similar to how registration works, however data that is retrieved from the registration addition request about the referred recipient is saved in `xmp.referredRecipient`. In addition, the referred recipient ID is saved in `xmp.referredID` (as opposed to the recipient ID which is stored in `xmp.recipientID`).
 
 At this point you can either choose to stay in the same page, transitioning to a "thank you" phase and/or allow to refer another recipient, or just navigate to another personalized or non-personalized page.
 
@@ -75,7 +75,7 @@ This works because when the XMPL (specifically, the `XMPPersonalizedPage` contro
 
 You can choose to stay in the same page by not providing the `xmp-success-url`. If you want to transition the page to a stage that is aware of the referred recipient data after the form has been submitted, use a similar method to the one used in registration, described [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Adding-New-Recipients-Through-Registration#transitioning-an-anonymous-page-to-a-personalized-page).
 
-To stay on the page after the form was submitted and show/hide relevant sections upon successful submission use the `ng-show` attribute with a condition on the `xmp.referredRecipientID`. The referred recipient ID becomes available only after submit, and therefore can control the different areas visibility.
+To stay on the page after the form was submitted and show/hide relevant sections upon successful submission use the `ng-show` attribute with a condition on the `xmp.referredID`. The referred recipient ID becomes available only after submit, and therefore can control the different areas visibility.
 
 # Reusing the Referred Recipient Form
 

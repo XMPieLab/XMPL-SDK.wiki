@@ -114,7 +114,7 @@ Or
 	<form xmp-update>
           First Name: <input type="text" xmp-write-ador="xmp.r.Fname"><br/>
           <input type="checkbox" xmp-write-ador="xmp.r.Gift" 
-          ng-true-value="SendGift" ng-false-value="DontSendGift"> Send me my gift card. <br>
+          xmp-true-value="SendGift" xmp-false-value="DontSendGift"> Send me my gift card. <br>
           Model:  
 			<select name="singleSelect" xmp-write-ador="xmp.r.MyAdor">
 			  <option value="Defender">Defender</option>

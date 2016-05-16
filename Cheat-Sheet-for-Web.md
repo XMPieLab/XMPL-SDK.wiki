@@ -158,6 +158,42 @@ And the form is as follows:
 	</form> 
 ````
 
+#Form Validation
+It is common for a form to use validation.  XMPL is based on Angular 1.3.0 and uses its validation technique.  Below are example of usage of validation based on control state binding and on CSS.  There are additional methods in the Angular documentation.
+
+Add this to you CSS file.
+````css
+		.error {
+			color: red;
+		}
+		.css-form input.ng-invalid.ng-dirty {
+			background-color: #FA787E; //red background
+		}
+
+		.css-form input.ng-valid.ng-dirty {
+			background-color: #78FA89; //green background
+		}
+````
+
+
+Note how the css and the various validations are integrated into the form.
+````html
+    <form name="form" xmp-update novalidate class="css-form">
+          First Name: <input type="text" xmp-write-ador="xmp.r.Fname" required ><br/>
+		  Email: <input name="email" type="email" xmp-write-ador="xmp.r.Email" required><br/>
+				<div class="error" ng-show="form.email.$dirty && form.email.$invalid">
+				  <span ng-show="form.email.$error.required">Tell us your email.</span>
+				  <span ng-show="form.email.$error.email">This is not a valid email.</span>
+				</div>
+
+        <input class="btn btn-default" type="submit"  ng-disabled="form.$invalid"
+			value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
+    </form> 
+
+````
+
+
+
 #Triggered Email
 To trigger an email when a form is submitted successfully use ````xmp-success-triggered-email````
 ````html

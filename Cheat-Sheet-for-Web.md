@@ -159,7 +159,7 @@ And the form is as follows:
 ````
 
 #Form Validation
-It is common for a form to use validation.  XMPL is based on Angular 1.3.0 and uses its validation technique.  Below are example of usage of validation based on control state binding and on CSS.  There are additional methods in the Angular documentation.
+It is common for a form to use validation.  XMPL is based on Angular 1.3.0 and uses its [validation technique](https://code.angularjs.org/1.3.0/docs/guide/forms).  Below are example of usage of validation based on control state binding and on CSS.  There are additional methods in the Angular documentation.
 
 Add this to you CSS file.
 ````css

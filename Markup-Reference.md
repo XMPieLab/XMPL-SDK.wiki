@@ -231,6 +231,18 @@ Email sending may be triggered by placing the `xmp-clicked-triggered-email` attr
 sets the status. The parameters controlling the subscription are passed via the URL of the webpage,
 and their description is out of scope of this library, but rather an internal XMPie method.
 
+Example 1
+````html
+<li><a href="" class="button special" xmp-unsubscribe="true" xmp-success-url="testOK.html" 
+xmp-failure-url="testFAIL.html" >Unsubscribe</a></li>
+`````
+
+Example 2
+````html
+<li><a href="" class="button" xmp-unsubscribe="false" xmp-success-js="alert(‘action completed successfully');" 
+xmp-failure-js="alert('action couldn’t succeed');">Subscribe</a></li>
+````
+
 #Forced Async Loading
 
 When a personalized page is loaded the ADOR references for it are scanned and later the page requests the values of these ADORs for the viewing recipient. Some ADORs, such as uImage-based image ADORs, take a long time to compute, and are therefore loaded asynchronously, automatically displaying a *loading* indicator until the image is loaded.

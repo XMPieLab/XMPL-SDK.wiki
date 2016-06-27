@@ -227,9 +227,10 @@ Email sending may be triggered by placing the `xmp-clicked-triggered-email` attr
 
 ###xmp-unsubscribe
 
-`xmp-unsubscribe` attribute should be placed on clickable content in an unsubscribe page. When the content is clicked it changes the email subscription status for the current recipient. Its value, `true` or `false`,
-sets the status. The parameters controlling the subscription are passed via the URL of the webpage,
-and their description is out of scope of this library, but rather an internal XMPie method.
+The `xmp-unsubscribe` is used by the recipient to opt-out from getting further email.
+
+The unsubscribe page is a regular XMPL personalized page.  However this unsubscribe page must not be called from the website itself, but rather from the Account Settings.  Set the URL to the page in  Circle > Build > Connect > uProduce Account > Edit > Email Settings > Unsubscribe Web address > Custom.  In the page itself `xmp-unsubscribe` attribute should be placed on clickable content in an unsubscribe page. When the content is clicked it changes the email subscription status for the current recipient. Its value, `true` or `false`,
+sets it to unsubscribe or resubscribe respectively. 
 
 Example 1
 ````html

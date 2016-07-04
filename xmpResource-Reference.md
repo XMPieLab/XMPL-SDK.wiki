@@ -242,36 +242,7 @@ a Promise object containing a single `result` member with the recipients count, 
 
 **Description**:   
 
-Retrieve the number of recipients for the project. Good for later iteration with `getRecipientADORs` using index instead of recipient IDs (from 0 to this count-1). Can also be used with `getRecipientsIDFromIndex` to fetch recipient IDs.
-
-##getRecipientsIDFromIndex
-**Prototype**: 
-````javascript
-getRecipientsIDFromIndex(
-    inIndex,
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- inIndex: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing a single `result` member with the recipient ID, for example:
-
-````javascript
-{
-    result:"Jack.Bruce"
-}
-````
-
-**Description**:   
-
-Retrieve the recipient ID for a given recipient index. The index is according to an arbitrary order of the recipient list and runs from 0 to the result of `getRecipientsCount`.
+Retrieve the number of recipients for the project. 
 
 ##getRecipientQueryStatus
 **Prototype**: 

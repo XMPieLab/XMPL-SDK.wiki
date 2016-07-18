@@ -100,15 +100,15 @@ To do so, place an `xmp-update-on-page-load` tag. For example:
                          xmp-value="1"/>
 ````
 
-The above code ensures that the ADOR `Visited` is set to `1` when the page loads.
+The above code ensures that the ADOR 'Visited' is set to `1` when the page loads.
 
-The `xmp-ador` attribute is used to provide the attribute reference, and `xmp-value` provides the value.
+The 'xmp-ador' attribute is used to provide the attribute reference, and 'xmp-value' provides the value.
 
 Note that for a personalizaed page, `xmp-update-on-page-load` is considered after the data is loaded. This allows you to use expressions. For example, to convert the indication to a counter do the following:
 
 ````html
 <xmp-update-on-page-load xmp-ador="xmp.r['Visited']" 
-                         xmp-value="{{1 + parseInt(xmp.r[`Visited`],10)}}"/>
+                         xmp-value="{{1 + parseInt(xmp.r['Visited'],10)}}"/>
 ````
 
 This should increment `Visited` on every load (make sure to preset it to 0 in the database).

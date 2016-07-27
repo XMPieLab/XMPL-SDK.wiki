@@ -23,7 +23,7 @@ Use either of the following email attributes, depending on when you wish to trig
   Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
   <input class="btn-primary" type="submit" 
       value="Update" xmp-tracking-action="form submitted" 
-      xmp-success-triggered-email="E1">
+      xmp-success-triggered-email="E1,E2">
 </form> 
 ````
 The value of the attribute should be either one of the following:

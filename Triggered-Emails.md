@@ -29,7 +29,7 @@ Use either of the following email attributes, depending on when you wish to trig
 The value of the attribute should be either one of the following:
 
 1. A single ID of a touchpoint, for example "E1". This will cause the email identified by this touchpoint ID to be sent.
-2. A comma separated list of touchpoint IDs. This will cause the all emails with the IDs to be sent.
+2. A comma separated list of touchpoint IDs, for example "E1,E2". This will cause the all emails with the IDs to be sent.
 3. The ID or IDs can be not of touchpoints, but rather of email configurations, which are defined by xmp-email elements. We will discuss this later.
 
 # Customizing the Email Touchpoints

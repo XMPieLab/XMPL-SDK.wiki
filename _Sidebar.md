@@ -42,6 +42,7 @@
 
 **[[Triggered Emails]]**
 
+**[[Form validation examples]]**
 
 
 ## Reference

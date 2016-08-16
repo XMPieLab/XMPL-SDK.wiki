@@ -32,6 +32,7 @@ To learn how to use the various library features, use these links:
 * [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code
 * [[PDF on Demand]]. Add automatically generated personalized PDFs to your webpage
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.
+* [[Form validation examples]]. Samples of validating the values users enter into form fields
 
 Technical overviews of the library:
 * [[XMPL Library Infrastructure]]. Discussion of the contents of the library

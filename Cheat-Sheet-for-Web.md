@@ -193,6 +193,7 @@ Note how the css and the various validations are integrated into the form.
 
 ````
 
+There are more form validation examples here: [[Form validation examples]]
 
 
 #Triggered Email

@@ -27,7 +27,7 @@ You can test and adjust the above sample code in a personalized or anonymous pag
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/ZOPywb?rid=Fred)
 
 #### Regular expressions (pattern matching)
-Regular expressions provide a powerful pattern matching capability that allows you to validate almost any kind of data entry. In this example the pattern needed for zipcode is 2 letters followed by either 4 or 5 digits.
+Regular expressions provide a powerful pattern matching capability that allows you to validate almost any kind of data entry. In this example the pattern needed for zipcode is 2 letters followed by either 4 or 5 digits:
 
 ````html
 <p>Zip code: <input name="zipcode" 
@@ -72,6 +72,37 @@ You can test and adjust the above sample code in a personalized or anonymous pag
 
 The above code samples also demonstrate how you can show different error messages to the user based on why the value fails validation - that there is no value when one is mandatory; or the value provided is not a valid email address.
 
+# Textarea tags
+#### Mandatory
+You can make a select tag mandatory, by simply adding the required parameter to the tag:
+
+````html
+<p>Share your life story (mandatory):<br/>
+<textarea name="story" 
+          rows="4" cols="50" 
+          xmp-write-ador="xmp.r['LifeStory']" 
+          required></textarea></p>
+````
+
+#### Max text length
+You can set the maximum length of the text entered by the user if you set the ng-maxlength parameter and set the number of characters permitted:
+
+````html
+<p>Share your life story with us (in 60 characters or less):<br/>
+<textarea name="story" 
+          rows="4" cols="50" 
+          xmp-write-ador="xmp.r['LifeStory']" 
+          ng-maxlength="60"></textarea></p>
+
+<div class="error" ng-show="form.story.$error.maxlength">
+The text is too long. Please keep yourself within the allowed length
+</div>
+````
+
+You can test and adjust the above sample code in a personalized or anonymous page:
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/mEovNO)
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/oLVVvX?rid=Fred)
+
 # Select tag
 You can make a select tag mandatory, by simply adding the required parameter to the tag:
 
@@ -90,6 +121,95 @@ You can make a select tag mandatory, by simply adding the required parameter to 
 You can test and adjust the above sample code in a personalized or anonymous page:
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/pbYwBz)
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/NAJgVm?rid=Fred)
+
+# Radio button
+For a radio button group, the "name" parameter of all radio buttons should be identical. To validate that one is selected, set the "ng-required" parameter to the same ADOR or content object name preceded by the "!" exclamation mark:
+
+````html
+<p>Favorite color:<br/>
+<label><input name="color" 
+         type="radio" 
+         value="Green" 
+         xmp-write-ador="xmp.r.FavColor" 
+         ng-required="!xmp.r.FavColor">Green, like the fields in the countryside</label><br />
+<label><input name="color" 
+         type="radio" 
+         value="Red" 
+         xmp-write-ador="xmp.r.FavColor" 
+         ng-required="!xmp.r.FavColor">Red, as the eye of the ruby</label><br />
+<label><input name="color" 
+         type="radio" 
+         value="Aubergine" 
+         xmp-write-ador="xmp.r.FavColor" 
+         ng-required="!xmp.r.FavColor">Aubergine, which is basically purple</label></p>
+
+<div class="error" xmp-show="form.color.$invalid">
+  <span>Please select one of the colors</span>
+</div>
+````
+
+You can test and adjust the above sample code in a personalized or anonymous page:
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/wWOPdX)
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/AXwbVj?rid=Fred)
+
+# Checkboxes
+To make it mandatory for customers to check at least one option in a checkbox group, some additional JavaScript is required. Note that the name of each checkbox tag should be the same, but the id should be different.
+
+Javascript code:
+````javascript
+$(document).ready(function() {
+   var myScope = angular.element(document.querySelector("body")).scope();
+   myScope.AnimalNotValid = true;
+   myScope.myFunction = function() {
+      if (myScope.xmp.r['OptLion'] || myScope.xmp.r['OptDog'] || 
+          myScope.xmp.r['OptCow'] || myScope.xmp.r['OptZebra']) {
+        myScope.AnimalNotValid = false;
+      } else {
+         myScope.AnimalNotValid = true;
+      }
+   }
+});
+````
+
+HTML markup:
+````html
+<p>Choose any or all of the following options:</p>
+<label><input name="AnimalsGroup"
+   id="OptLion"
+   type="checkbox" 
+   ng-change="myFunction()" 
+   ng-required="AnimalNotValid" 
+   xmp-write-ador="xmp.r['OptLion']" 
+   ng-checked="xmp.r.OptLion == 'True'"/>Lion</label><br />
+<label><input name="AnimalsGroup"
+   id="OptDog"
+   type="checkbox"
+   ng-change="myFunction()" 
+   ng-required="AnimalNotValid"
+   xmp-write-ador="xmp.r['OptDog']" 
+   ng-checked="xmp.r.OptDog == 'True'"/>Dog</label><br />
+<label><input name="AnimalsGroup"
+   id="OptCow" 
+   type="checkbox" 
+   ng-change="myFunction()" 
+   ng-required="AnimalNotValid"  
+   xmp-write-ador="xmp.r['OptCow']" 
+   ng-checked="xmp.r.OptCow == 'True'"/>Cow</label><br />
+<label><input name="AnimalsGroup"
+   id="OptZebra" 
+   type="checkbox" 
+   ng-change="myFunction()" 
+   ng-required="AnimalNotValid" 
+   xmp-write-ador="xmp.r['OptZebra']" 
+   ng-checked="xmp.r.OptZebra == 'True'"/>Zebra</label><br />
+  
+<div class="error" ng-show="AnimalNotValid">
+Please select at least one option
+</div>
+
+You can test and adjust the above sample code in a personalized or anonymous page:
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/BzbbNw)
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/YWggyG?rid=Fred)
 
 # Further reading
 For more information, you can refer to:

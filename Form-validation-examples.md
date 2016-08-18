@@ -152,7 +152,48 @@ You can test and adjust the above sample code in a personalized or anonymous pag
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/wWOPdX)
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/AXwbVj?rid=Fred)
 
-# Checkboxes
+# Single checkbox
+In some cases you may have one checkbox that the customer must select in order to agree or continue. This example demonstrates this. Note that some additional JavaScript is required:
+
+JavaScript code:
+````javascript
+$(document).ready(function() {
+   var myScope = angular.element(document.querySelector("body")).scope();
+   myScope.NotAgree = true;
+   myScope.myFunction = function() {
+      if (myScope.xmp.r['Agree']) {
+        myScope.NotAgree = false;
+      } else {
+         myScope.NotAgree = true;
+      }
+   }
+});
+````
+
+HTML Markup:
+````html
+<!-- one checkbox selection - mandatory -->
+<!-- Note: Requires the custom javascript to work -->
+<p>Please agree to our terms and conditions in order to continue:</p>
+<label><input name="UserAgree"
+         id="Agree"
+         type="checkbox" 
+         ng-change="myFunction()" 
+         ng-required="NotAgree" 
+         xmp-write-ador="xmp.r['Agree']" 
+         ng-checked="xmp.r.Agree == 'True'"/>I agree to the terms and conditions</label><br />
+  
+<div class="error" ng-show="NotAgree">
+Please select at least one option
+</div>
+
+<input type="submit" ng-disabled="form.$invalid || NotAgree" value="save" xmp-tracking-action="form submitted">
+````
+
+You can test and adjust the above sample code in an anonymous page:
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/NAmAvz)
+
+# Multiple checkboxes
 To make it mandatory for customers to check at least one option in a checkbox group, some additional JavaScript is required. Note that the name of each checkbox tag should be the same, but the id should be different.
 
 Javascript code:
@@ -206,6 +247,8 @@ HTML markup:
 <div class="error" ng-show="AnimalNotValid">
 Please select at least one option
 </div>
+
+<input type="submit" ng-disabled="form.$invalid || AnimalNotValid" value="save" xmp-tracking-action="form submitted">
 ````
 
 You can test and adjust the above sample code in a personalized or anonymous page:

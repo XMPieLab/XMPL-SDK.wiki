@@ -206,6 +206,7 @@ HTML markup:
 <div class="error" ng-show="AnimalNotValid">
 Please select at least one option
 </div>
+````
 
 You can test and adjust the above sample code in a personalized or anonymous page:
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/BzbbNw)

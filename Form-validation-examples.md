@@ -190,8 +190,9 @@ Please select at least one option
 <input type="submit" ng-disabled="form.$invalid || NotAgree" value="save" xmp-tracking-action="form submitted">
 ````
 
-You can test and adjust the above sample code in an anonymous page:
+You can test and adjust the above sample code in a personalized or anonymous page:
 [<img src="/XMPieLab/XMPL-SDK/blob/master/Images/sampleAnonymous.png" alt="Anonymous Sample">](http://codepen.io/scouch1/pen/NAmAvz)
+[<img src="/XMPieLab/XMPL-SDK/blob/master/Images/samplePersonalized.png" alt="Personalized Sample">](http://codepen.io/scouch1/pen/KrOBpg?rid=Fred)
 
 # Multiple checkboxes
 To make it mandatory for customers to check at least one option in a checkbox group, some additional JavaScript is required. Note that the name of each checkbox tag should be the same, but the id should be different.

@@ -28,6 +28,9 @@ Add the following attributes to the body or div tag of the section that needs to
 YOUR PERSONAL CONTENT HERE
 </body>
 ````
+
+To use a custom failure page add xmp-failure-url="error.html" to the list of attributes, where error.html is your failure page.
+
 # ADORs
 #### Text 
 There are three ways of representing an ADOR.

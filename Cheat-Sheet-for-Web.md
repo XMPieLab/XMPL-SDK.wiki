@@ -30,6 +30,7 @@ YOUR PERSONAL CONTENT HERE
 ````
 # ADORs
 #### Text 
+There are three ways of representing an ADOR.
 
 ````html
 {{xmp.r['My TextAdor']}}

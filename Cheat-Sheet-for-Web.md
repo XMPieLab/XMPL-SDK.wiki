@@ -33,7 +33,7 @@ To use a custom failure page add xmp-failure-url="error.html" to the list of att
 
 # ADORs
 #### Text 
-There are three ways of representing an ADOR.
+There are three ways of representing an ADOR.  The third notation can be used only if the ADOR name consists only of alpha numeric ascii characters.
 
 ````html
 {{xmp.r['My TextAdor']}}

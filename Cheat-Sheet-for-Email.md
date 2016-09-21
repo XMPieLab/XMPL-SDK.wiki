@@ -59,12 +59,12 @@ To switch the class of an HTML element based on the Style ADOR, have the Style A
 #### Visibility 
 Visibility can be used on either div or span tags.  The ADOR value should be true or false.  Expressions are not allowed.
 ````html
-<div xmp-show="xmp.r[‘IsStudent’]">Show if IsStudent is ‘true’.
+<div xmp-show="xmp.r['IsStudent']">Show if IsStudent is 'true'.
 </div>
 ````
 Or
 ````html
-<span xmp-show="xmp.r[‘IsStudent’]">Show if IsStudent is ‘true’.
+<span xmp-show="xmp.r['IsStudent']">Show if IsStudent is 'true'.
 </span>
 ````
 
@@ -156,7 +156,7 @@ Same as with HTML.
 #### Visibility
 
 ````html
-<text xmp-show=“AdorName1”>Lorem Ipsum.</text>
+<text xmp-show="AdorName1">Lorem Ipsum.</text>
 ````
 The span tag also works in this case.
 
@@ -186,5 +186,5 @@ To write the URL as text, use the Link ADOR as if it was a Text ADOR:
 Nesting is allowed.
 
 ~~~~html
-<text xmp-show="xmp.r[‘IsStudent’]">">{{FirstName}} , you are entitled to 20% discount <text xmp-show ="xmp.r[‘IsGraduateStudent’]"> and a second item for 50% discount</text> </text>
+<text xmp-show="xmp.r['IsStudent']">">{{FirstName}} , you are entitled to 20% discount <text xmp-show ="xmp.r['IsGraduateStudent']"> and a second item for 50% discount</text> </text>
 ~~~~

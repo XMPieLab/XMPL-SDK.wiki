@@ -116,7 +116,7 @@ In case the ADOR is not exist yet, the default value will be assigned (registrat
 
 ````html
 <form xmp-update>
-   <select xmp-write-ador="xmp.r['gender']" xmp-default-value="category2">    
+   <select xmp-write-ador="xmp.r['categoryAdor']" xmp-default-value="category2">    
          <option value="category1">category1</option>    
          <option value="category2">category2</option>
    </select>

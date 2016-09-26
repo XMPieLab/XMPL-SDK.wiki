@@ -110,7 +110,7 @@ The attribute is based on the angular `ng-modal` attribute, so that two-way bind
 
 ###xmp-default-value
 When using an `xmp-write-ador` you can, in addition, provide a `xmp-default-value` attribute which will be used to define an initial value to the referred write ADOR.
-The new attribute can be used in 3 optional forms: `xmp-update, `xmp-register` , `xmp-refer`.
+The new attribute can be used in 3 optional forms: `xmp-update`, `xmp-register` , `xmp-refer`.
 In case the value of retrieved ADOR is empty the default value will be assigned (update form).
 In case the ADOR is not exist yet, the default value will be assigned (registration form, refer form)
 

@@ -108,7 +108,20 @@ Use `xmp-write-ador` in an XMPL form to associate an input field with an ADOR. T
 
 The attribute is based on the angular `ng-modal` attribute, so that two-way binding is supported.
 
-When using an `xmp-write-ador` you can, in addition, provide a `value` attribute which will be used to define an initial value to the referred write ADOR. `value` can include an expression that will be evaluated when the recipient data loading is finished, so it can rely on retrieved ADORs for this computation.
+###xmp-default-value
+When using an `xmp-write-ador` you can, in addition, provide a `xmp-default-value` attribute which will be used to define an initial value to the referred write ADOR.
+The new attribute can be used in 3 optional forms: `xmp-update, `xmp-register` , `xmp-refer`.
+In case the value of retrieved ADOR is empty the default value will be assigned (update form).
+In case the ADOR is not exist yet, the default value will be assigned (registration form, refer form)
+
+````html
+<form xmp-update>
+   <select xmp-write-ador="xmp.r['gender']" xmp-default-value="category2">    
+         <option value="category1">category1</option>    
+         <option value="category2">category2</option>
+   </select>
+</form> 
+````
 
 ###xmp-update
 
@@ -134,6 +147,8 @@ The form should be used in the context of an `XMPAnonymousPage` controller.
 ````
 
 The form definition has `xmp-refer`, making it a refer form. The only input field refers to the `Fname` ADOR of the referred recipient via `xmp-write-ador="xmp.referredRecipient.Fname"`.
+
+
 
 #Success/Failure Behavior Modifiers
 

@@ -249,8 +249,8 @@ sets it to unsubscribe or resubscribe respectively.
 
 Example 1
 ````html
-<li><a href="" class="button special" xmp-unsubscribe="true" xmp-success-url="testOK.html" 
-xmp-failure-url="testFAIL.html" >Unsubscribe</a></li>
+<li><a href="" class="button special" xmp-unsubscribe="true" xmp-success-url="unsubscribed.html" 
+xmp-failure-url="unsuscribedFailed.html" >Unsubscribe</a></li>
 `````
 
 Example 2

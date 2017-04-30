@@ -94,6 +94,10 @@ Commonly one wants to include the referrer ID in the record of the recipients be
       xmp-cloak 
       xmp-tracking-page-name="Landing">
 	  <script>
+                //The function "angularComponentsOnReady"  is required 
+               //from xmp.min.js version 1.9.1 and above
+              var angularComponentsOnReady = function() 
+              {
 		angular.module('xmp.app').directive('referrerId', function() {
 			function link(scope, element, attrs) {
 					scope.xmpReady(function () {
@@ -106,7 +110,8 @@ Commonly one wants to include the referrer ID in the record of the recipients be
 				restrict: 'A'
 			};
 		}); //directive
-		</script>
+	    } //end angularComponentsOnReady 
+         </script>
 	  
 	Your name: {{xmp.r.Fname}}<br/>
 	Referrer ID: {{xmp.r.ReferedByID}}<br/>

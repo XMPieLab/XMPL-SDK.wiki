@@ -145,7 +145,7 @@ The below code checks the gender ADOR and navigate accordingly.
 //from xmp.min.js version 1.9.1 and above
 var xmplOnReady = function()
 {
-//on version 1.8 and above use-> $(document).ready(function() { 
+//on version 1.8 and below use-> $(document).ready(function() { 
     var xmpControllerDriverVar = new xmpControllerDriver($('[ng-controller="XMPPersonalizedPage"]'));
     xmpControllerDriverVar.ready(function() {
         if (xmpControllerDriverVar.xmp.recipientFailed == true)

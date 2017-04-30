@@ -273,6 +273,8 @@ The javascript that defines the directive, in this case running Google Charts.
 ```javascript
 google.load('visualization', '1', {packages: ['corechart', 'bar']});
 
+var angularComponentsOnReady = function() //This function is required from version 1.9.1 and above
+{
 angular.module('xmp.app').directive('mychart', function() {
     function link(scope, element, attrs) {
         var chart = function (rawElement) {
@@ -312,6 +314,8 @@ angular.module('xmp.app').directive('mychart', function() {
         restrict: 'A'
     };
 }); //directive
+
+} //end angularComponentsOnReady 
 
 ```
 

@@ -230,7 +230,8 @@ To add a method, you can use angular controllers.
 Add the script.
 ````javascript
 
-//The function "angularComponentsOnReady"  is required from xmp.min.js version 1.9.1 and above
+//The function "angularComponentsOnReady"  is required 
+//from xmp.min.js version 1.9.1 and above
 var angularComponentsOnReady = function() 
 {
             //adding a controller to xmp.app
@@ -277,7 +278,8 @@ The javascript that defines the directive, in this case running Google Charts.
 ```javascript
 google.load('visualization', '1', {packages: ['corechart', 'bar']});
 
-//The function "angularComponentsOnReady"  is required from xmp.min.js version 1.9.1 and above
+//The function "angularComponentsOnReady"  is required 
+//from xmp.min.js version 1.9.1 and above
 var angularComponentsOnReady = function() 
 {
 angular.module('xmp.app').directive('mychart', function() {

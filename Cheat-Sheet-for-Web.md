@@ -230,6 +230,9 @@ To add a method, you can use angular controllers.
 Add the script.
 ````javascript
 
+//The function "angularComponentsOnReady"  is required from xmp.min.js version 1.9.1 and above
+var angularComponentsOnReady = function() 
+{
             //adding a controller to xmp.app
             var app = angular.module('xmp.app');
             app.controller('FuelCalc', function($scope) {
@@ -246,6 +249,7 @@ Add the script.
 
             }); //controller
 
+} //end angularComponentsOnReady 
 ````
 
 Use the method in the body of the HTML.

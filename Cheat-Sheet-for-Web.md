@@ -137,7 +137,7 @@ Radio buttons get a slightly different form:
 	<input type="radio" value="Pickup"  xmp-write-ador="xmp.r.MyAdor">Pickup <br/>
 	<input type="radio" value="Antique"  xmp-write-ador="xmp.r.MyAdor">Antique <br/>
 ````
-# Self Registration
+# Self Registration (GURL)
 The self registration requires an XMPAnonymous controller:
 ````html
 <body ng-app="xmp.app"

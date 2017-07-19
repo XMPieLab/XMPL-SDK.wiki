@@ -157,7 +157,8 @@ var xmplOnReady = function()
         else 
         {
             var resourceDriver = new xmpResourceDriver();
-            resourceDriver.getRecipientADORs(xmpControllerDriverVar.xmp.recipientID, null, function (data) {
+            var inOptions= {adors: ['gender']};
+            resourceDriver.getRecipientADORs(xmpControllerDriverVar.xmp.recipientID, inOptions, function (data) {
                 if (data.gender == 'male')
                     window.location="page1.html";
                 else

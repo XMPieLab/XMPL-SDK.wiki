@@ -48,6 +48,8 @@ res.getRecipientADORs('Jane.Jones',
                       });
 ````
 
+Fore more information about the 'getRecipientADORs' method, refer to [xmpResource Reference](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference).
+
 The third parameter of the function is a callback that gets the recipient data returned for this recipient. It simply places it in the `txtArea` text area element as a value.
 
 When using the services through JavaScript, the same rules apply as when using `xmpResource`. The first call should be a login call. You can either make the call yourself (either `login` call, or `getRecipientADORs` call), or let xmpResourceDriver do it for you. Simply pass `true` as the second parameter:

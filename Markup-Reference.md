@@ -79,7 +79,7 @@ Assets are content elements, such as images and text files, that are uploaded to
 ###xmp-image-asset
 
 Use `xmp-image-asset` with an `img` element to set it with an image which is an asset from the Circle project. The value of the `xmp-image-asset` attribute is an ADOR reference, whose value for a recipient will be an asset name.
-Use this directive outside the <form> element.
+Use this directive outside the form element.
 
 For example, the following sets the image with an asset which is the value of the `xmp.r.MyAdor` ADOR:
 

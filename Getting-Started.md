@@ -69,6 +69,9 @@ Create an 'index.html' file and paste into it the following code:
 	<meta charset="utf-8">
 	<title>Sample Recipient Page</title>
 	<link href="./deps/xmp/css/xmp.css" rel="stylesheet" media="screen">
+        <script src="./deps/jquery/jquery-1.10.2.min.js"></script>
+  	<script src="./deps/xmp/js/xmp.min.js"></script>
+	<script src="./xmpcfg.js"></script>
 </head>
 <body>
 	<div ng-controller="XMPPersonalizedPage" xmp-cloak>
@@ -76,10 +79,6 @@ Create an 'index.html' file and paste into it the following code:
 		<div><img xmp-image-asset="xmp.r['MainImage']"/></div>
 	</div>
 
-
-  	<script src="./deps/jquery/jquery-1.10.2.min.js"></script>
-  	<script src="./deps/xmp/js/xmp.min.js"></script>
-	<script src="./xmpcfg.js"></script>
 </body>
 </html>
 ````

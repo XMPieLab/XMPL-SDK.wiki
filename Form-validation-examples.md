@@ -157,7 +157,7 @@ In some cases you may have one checkbox that the customer must select in order t
 
 JavaScript code:
 ````javascript
-$(document).ready(function() {
+$(window).load(function() {
    var myScope = angular.element(document.querySelector("body")).scope();
    myScope.NotAgree = true;
    myScope.myFunction = function() {
@@ -199,7 +199,7 @@ To make it mandatory for customers to check at least one option in a checkbox gr
 
 Javascript code:
 ````javascript
-$(document).ready(function() {
+$(window).load(function() {
    var myScope = angular.element(document.querySelector("body")).scope();
    myScope.AnimalNotValid = true;
    myScope.myFunction = function() {

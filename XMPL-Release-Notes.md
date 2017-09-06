@@ -1,7 +1,14 @@
-Welcome to XMPL SDK. XMPL technology is part of the XMPie OpenXM technology stack that includes the XMPL HTML, XMPL JavaScript and XMPL Rest API.   
+Version 1.9.1 (August 27, 2017)
 
-If you are already familiar with XMPL you may want to quickly consult our **[Cheat Sheet](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web)**.  Otherwise, read on.
+The following enhancement is relevant for developers who wish to access XMPL objects from their JavaScript code.
 
-XMPL is a Javascript library that adds personalization to your HTML page. Use the library's custom tags and attributes to add features such as variable text and images. Show or hide various areas of the page based on the offer that you wish to make for the target recipient. You can also change the font, color or any other style aspects with style variables.
+Versions 1.9.1 and above include two new callback functions for custom JavaScript code:
+   • angularComponenetsOnReady - for users who develop customized script and define a new directive, controller or a new 
+     Angular applicaton on top of the xmp.app application.
+     This function will be be fired once Angular xmp.app modules are ready.
+   • xmplOnReady - for users who develop customized script. 
+     This function will be fired once xmp.app directives and controllers are ready in the browser.
 
-Additional features that the library supports include:
+Webpages written using custom JavaScript code in versions 1.8 and below should not be changed. The event $(document).ready can remain as is.
+
+For more information and examples of these functions, see https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access.

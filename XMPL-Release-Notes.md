@@ -3,10 +3,10 @@
 The following enhancement is relevant for developers who wish to access XMPL objects from their JavaScript code.
 
 Version 1.9.1 and above include two new callback functions for custom JavaScript code:
-   * **angularComponenetsOnReady**- for users who develop customized script and define a new directive, controller or a new 
+   * **angularComponenetsOnReady** - for users who develop customized script and define a new directive, controller or a new 
      Angular applicaton on top of the xmp.app application.
      This function will be be fired once Angular xmp.app modules are ready.
-   * **xmplOnReady**- for users who develop customized script. 
+   * **xmplOnReady** - for users who develop customized script. 
      This function will be fired once xmp.app directives and controllers are ready in the browser.
 
 Webpages written using custom JavaScript code in versions 1.8 and below should not be changed. The event $(document).ready can remain as is.

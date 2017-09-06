@@ -6,7 +6,7 @@
 
 ## General
 
-**[[Release Notes (April 30, 2017)]](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Release-Notes)**
+**[Release Notes (April 30, 2017)](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Release-Notes)**
 
 **[[Home]]**
 

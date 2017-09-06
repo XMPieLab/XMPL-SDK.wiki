@@ -1,4 +1,4 @@
-# **Version 1.9.1 (August 27, 2017)**
+**Version 1.9.1 (August 27, 2017)**
 
 The following enhancement is relevant for developers who wish to access XMPL objects from their JavaScript code.
 

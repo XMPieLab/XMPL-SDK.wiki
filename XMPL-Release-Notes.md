@@ -11,4 +11,4 @@ Versions 1.9.1 and above include two new callback functions for custom JavaScrip
 
 Webpages written using custom JavaScript code in versions 1.8 and below should not be changed. The event $(document).ready can remain as is.
 
-For more information and examples of these functions, see https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access.
+For more information and examples of these functions, see **[JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access)** 

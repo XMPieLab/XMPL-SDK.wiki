@@ -6,7 +6,7 @@
 
 ## General
 
-**[[Release Notes (April 30, 2017)]]**
+**[[XMPL Release Notes]]**
 
 **[[Home]]**
 

@@ -1,1 +1,1 @@
-[Up-to-date Cheat Sheet](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web)
+[Click here for the up-to-date Cheat Sheet](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web)

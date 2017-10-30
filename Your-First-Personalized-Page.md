@@ -15,7 +15,7 @@ The HTML tag attribute 'ng-app' ties the page to the XMPie angular application '
 
 For those familiar with AngularJS, 'xmp.app' is an application tying together the directives, controllers and services that the XMPie infrastructure provides. 
 
-Placing this attribute and value is mandatory for using XMPL, unless your are defining your own AngularJS application.
+Placing this attribute and value is mandatory for using XMPL, unless you are defining your own AngularJS application.
 
 # The Header
 

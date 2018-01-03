@@ -59,7 +59,7 @@ Normally for these kinds of practices you will want to provide a set value, inst
 
 ````html
 <input type="hidden" xmp-write-ador="xmp.r['Update Form Submitted']" 
-       value="true">
+       xmp-default-value="true">
 ````
 
 In this example we have an input field that if placed inside a form will cause the ADOR `Update Form Submitted` to have the value of `true`, if the form is submitted.

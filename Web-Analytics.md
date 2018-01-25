@@ -18,7 +18,7 @@ An example page that utilized most of the tracking options is [**"update.html"**
 
 # The Basics
 
-To set up tracking for an XMPL page you must start with defining an `xmp-tracking-page-name` for the top level XMPL element. This would be the element for which you defined the `ng-controller` attribute with either `XMPPersonalizedPage` or `XMPAnonymousPage`.     
+To set up tracking for an XMPL page you must start with defining an `xmp-tracking-page-name` for the top level XMPL element. This would be the element for which you defined the `ng-controller` attribute with `XMPPersonalizedPage` .     
 The value of `xmp-tracking-page-name` should be a meaningful name. You can use the webpage file name, or any logical name that would indicate its functionality in a report.
 
 For example, in [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html#L11) the name "recipient update" is used:

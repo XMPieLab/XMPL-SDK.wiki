@@ -41,7 +41,7 @@ Assuming that we have the `XMPAnonymousPage` controller value set up, it is quit
             Last Name : <input type="text" xmp-write-ador="xmp.r['Last Name']"  size="30">
         </li>
     </ul>
-    <input class="btn-primary" type="submit" value="save">
+    <input class="btn-primary" ng-click="forgetRecipient()" type="submit" value="save">
 </form>	 
 ````
 

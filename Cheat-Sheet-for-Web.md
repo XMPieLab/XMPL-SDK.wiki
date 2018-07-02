@@ -153,6 +153,22 @@ And the form is as follows:
                        value="save" xmp-success-url="thanks.html">
 	</form> 
 ````
+
+In a GURL, the second time the form is used (on the same browser), to make sure the form is cleared of the previous data, add the forgetRecipient() function to the submit button. In this way the previous values in the form are cleared, and the form functions as a GURL each time:
+````html
+        <form xmp-register xmp-success-url="index.html">
+            <ul>
+                <li>
+                    First Name : <input type="text" xmp-write-ador="xmp.r['First Name']"  size="30">
+                </li>
+                <li>
+                    Last Name : <input type="text" xmp-write-ador="xmp.r['Last Name']"  size="30">
+                </li>
+            </ul>
+            <input class="btn-primary" ng-click="forgetRecipient()" type="submit" value="save">
+        </form>
+````
+
 # Refer a Friend
 ````html
 	<form xmp-refer>

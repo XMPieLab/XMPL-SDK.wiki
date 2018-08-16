@@ -74,6 +74,20 @@ Create a link to an address supplied by an ADOR.
 <a xmp-href="{{xmp.r['Blog']}}">users blog</a>
 ````
 
+#### Link Tracking Name
+Requires XES version 3.5 and above. Assign each link a tracking name in order to easily identify specific links in your email. Tracking data can be retrieved from the Tracking database.
+````html
+<a xmp-tracking-action="ViewInBrowser" href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
+````
+Spaces and special characters are not allowed in the value of the xmp-tracking-action.
+
+#### Disable Link Tracking
+Requires XES version 3.5 and above. If tracking email activity is enabled, all links in the email are tracked. To prevent tracking of a specific link, add
+````html
+< a xmp-no-track="1" href="{{XMPie.Email.ViewInBrowser}}">View in Browser</a>
+````
+Note that "1" indicates no tracking and it is not a customizable value.
+
 #### View in Browser
 
 ````html

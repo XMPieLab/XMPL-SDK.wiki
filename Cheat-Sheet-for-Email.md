@@ -196,6 +196,9 @@ To write the URL as text, use the Link ADOR as if it was a Text ADOR:
 {{xmp.r.XMPieRURL}}
 ````
 
+#### Link Tracking
+Not supported in Text emails.
+
 #### Nesting
 Nesting is allowed.
 

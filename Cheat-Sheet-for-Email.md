@@ -84,7 +84,7 @@ Spaces and special characters are not allowed in the value of the xmp-tracking-a
 #### Disable Link Tracking
 Requires XES version 3.5 and above. If tracking email activity is enabled, all links in the email are tracked. To prevent tracking of a specific link, add
 ````html
-< a xmp-no-track="1" href="{{XMPie.Email.ViewInBrowser}}">View in Browser</a>
+<a xmp-no-track="1" href="{{XMPie.Email.ViewInBrowser}}">View in Browser</a>
 ````
 Note that "1" indicates no tracking and it is not a customizable value.
 

@@ -216,7 +216,7 @@ Note how the css and the various validations are integrated into the form.
 There are more form validation examples here: [[Form validation examples]]
 
 
-#Triggered Email
+# Triggered Email
 To trigger an email when a form is submitted successfully use ````xmp-success-triggered-email````
 ````html
 <form xmp-update>

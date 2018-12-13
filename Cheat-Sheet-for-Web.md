@@ -276,6 +276,136 @@ Use the method in the body of the HTML.
 </div>
 ````
 
+# Sign-In
+
+Sign-in allows the user to gain access to secured pages by providing a username and password.
+````html
+<body ng-controller="XMPPersonalizedPage">
+    
+    <form xmp-signin xmp-success-url="index.html" xmp-failure-js="onError()">
+        <ul>
+            <li>
+                Username : <input type="text" xmp-username>
+            </li>
+            <li>
+                Password : <input type="password" xmp-password>
+            </li>
+        </ul>
+        <input type="submit" value="Sign-In">
+    </form> 
+
+    <script>
+        function onError(){
+            var resposeData = window.XMPLLastHttpError.data;
+            var errorCode = resposeData.ErrorCode;
+            var displayMessage = resposeData.DisplayMessage;
+            alert(displayMessage);
+        }
+    </script>
+</body>
+````
+
+# Sign-Out
+
+Sign-out allows the user to sign out from his/her authentication session.
+````html
+<input type="submit" value="Sign-Out"  xmp-signout>
+````
+ 
+# Password Field in Registration Form
+
+In order to mark an input as a password field in the Registration form, use the “XMPie.Web.NewPassword” fixed ADOR name. For example:
+````html
+<form xmp-register>
+    <input type="password" xmp-write-ador="xmp.r['XMPie.Web.NewPassword']"> 
+</form>
+````
+
+# Password Field in Update Form
+
+You can allow the user to change his/her password after authentication.
+In order to mark an input as the new password field in the Update form, use the “XMPie.Web.NewPassword” fixed ADOR name.
+In order to mark an input as the existing password field in the Update form, use the “XMPie.Web.ExistingPassword'” fixed ADOR name.
+For example:
+````html
+<form xmp-update>
+        <ul>
+            <li>
+                Username : <input type="text" xmp-write-ador="xmp.r['UsernameAdor']">
+            </li>
+            <li>
+                Existing Password : <input type="password" xmp-write-ador="xmp.r['XMPie.Web.ExistingPassword']">
+            </li>
+            <li>
+                New Password : <input type="password" xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
+            </li>
+        </ul>
+        <input type="submit" value="Update">
+</form> 
+````
+ 
+# Automatic Sign-In of New Registered User
+On the Registration form you can set newly registered users to be automatically signed in using 
+xmp-signin-auto. For example:
+````html
+<form xmp-register xmp-signin-auto></form>
+````
+
+# Automatic Redirect to Login Page
+You can set all personal pages to automatically redirect to the login page if the user is not authenticated.
+1.	Create a file named “xmpcustom.js” in your site folder.
+2.	In this file add a link (relative or absolute link) to login page in the following format:
+````javascript
+var xmpcustom = {
+  loginUrl: 'https://Domain/Site/login.html'
+}
+````
+4.	In all personal pages add, the following link to xmpcustom.js:
+````html
+<script src="xmpcustom.js" type="text/javascript"></script>
+````html
+ 
+# Confirm Password
+In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.
+1.	Add the xmp-password attribute to the password input that is connected to the XMPie.Web.NewPassword write ADOR.
+2.	Add the xmp-confirm-password attribute to the second input where the user will re-enter the password..
+3.	In addition, add xmp-failure-js to set the error function.
+Example:
+````html
+<input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
+<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()">
+````
+
+# Reset Browser Current to Recipient
+1.	Add “xmp-clear-all-cookies-onload” to the body tag. On page load, the current recipient will be reset.
+````html
+<body ng-controller="XMPAnonymousPage" xmp-clear-all-cookies-onload >
+````
+
+2.	Add “xmp-clear” to the button. On button click, the current recipient will be reset.
+````html
+<button xmp-clear>Clear</button>
+````
+
+# Error Handling
+To control the error display on your page use:
+•	XMPLLastHttpError – Includes the error code and the display message. For more details about XMPL error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from Circle > Library > Web area.
+•	xmp-prevent-default-error-handle – Prevents the default error page from being displayed when an error occurs.
+````html
+<body ng-controller="XMPPersonalizedPage" xmp-prevent-default-error-handle>
+...
+<form xmp-update xmp-success-js="onSuccess()" xmp-failure-js="onError()">
+...
+<script>
+    function onError(){
+        var resposeData = window.XMPLLastHttpError.data;
+        var errorCode = resposeData.ErrorCode;
+        var displayMessage = resposeData.DisplayMessage;
+        alert(displayMessage);
+    }
+</script>
+````html
+
 # Directive / Google Charts
 Below is an explanation how to add a Google Chart directive. However, it explains how to add a directive in general.
 

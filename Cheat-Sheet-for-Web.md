@@ -276,7 +276,8 @@ Use the method in the body of the HTML.
 </div>
 ````
 
-# Sign-In
+# User Authentication - SecURL
+#### Sign-In
 
 Sign-in allows the user to gain access to secured pages by providing a username and password.
 ````html
@@ -305,27 +306,27 @@ Sign-in allows the user to gain access to secured pages by providing a username 
 </body>
 ````
 
-# Sign-Out
+#### Sign-Out
 
 Sign-out allows the user to sign out from his/her authentication session.
 ````html
 <input type="submit" value="Sign-Out"  xmp-signout>
 ````
  
-# Password Field in Registration Form
+#### Password Field in Registration Form
 
-In order to mark an input as a password field in the Registration form, use the “XMPie.Web.NewPassword” fixed ADOR name. For example:
+In order to mark an input as a password field in the Registration form, use the ````XMPie.Web.NewPassword```` fixed ADOR name. For example:
 ````html
 <form xmp-register>
     <input type="password" xmp-write-ador="xmp.r['XMPie.Web.NewPassword']"> 
 </form>
 ````
 
-# Password Field in Update Form
+#### Password Field in Update Form
 
 You can allow the user to change his/her password after authentication.
-In order to mark an input as the new password field in the Update form, use the “XMPie.Web.NewPassword” fixed ADOR name.
-In order to mark an input as the existing password field in the Update form, use the “XMPie.Web.ExistingPassword'” fixed ADOR name.
+In order to mark an input as the new password field in the Update form, use the ````XMPie.Web.NewPassword```` fixed ADOR name.
+In order to mark an input as the existing password field in the Update form, use the ````XMPie.Web.ExistingPassword```` fixed ADOR name.
 For example:
 ````html
 <form xmp-update>
@@ -344,16 +345,16 @@ For example:
 </form> 
 ````
  
-# Automatic Sign-In of New Registered User
+#### Automatic Sign-In of New Registered User
 On the Registration form you can set newly registered users to be automatically signed in using 
-xmp-signin-auto. For example:
+````xmp-signin-auto````. For example:
 ````html
 <form xmp-register xmp-signin-auto></form>
 ````
 
-# Automatic Redirect to Login Page
+#### Automatic Redirect to Login Page
 You can set all personal pages to automatically redirect to the login page if the user is not authenticated.
-1.	Create a file named “xmpcustom.js” in your site folder.
+1.	Create a file named ````xmpcustom.js```` in your site folder.
 2.	In this file add a link (relative or absolute link) to login page in the following format:
 ````javascript
 var xmpcustom = {
@@ -365,11 +366,11 @@ var xmpcustom = {
 <script src="xmpcustom.js" type="text/javascript"></script>
 ````html
  
-# Confirm Password
+#### Confirm Password
 In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.
-1.	Add the xmp-password attribute to the password input that is connected to the XMPie.Web.NewPassword write ADOR.
-2.	Add the xmp-confirm-password attribute to the second input where the user will re-enter the password..
-3.	In addition, add xmp-failure-js to set the error function.
+1.	Add the ````xmp-password```` attribute to the password input that is connected to the ````XMPie.Web.NewPassword```` write ADOR.
+2.	Add the ````xmp-confirm-password```` attribute to the second input where the user will re-enter the password..
+3.	In addition, add ````xmp-failure-js```` to set the error function.
 Example:
 ````html
 <input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
@@ -377,20 +378,20 @@ Example:
 ````
 
 # Reset Browser Current to Recipient
-1.	Add “xmp-clear-all-cookies-onload” to the body tag. On page load, the current recipient will be reset.
+1.	Add ````xmp-clear-all-cookies-onload```` to the body tag. On page load, the current recipient will be reset.
 ````html
 <body ng-controller="XMPAnonymousPage" xmp-clear-all-cookies-onload >
 ````
 
-2.	Add “xmp-clear” to the button. On button click, the current recipient will be reset.
+2.	Add ````xmp-clear```` to the button. On button click, the current recipient will be reset.
 ````html
 <button xmp-clear>Clear</button>
 ````
 
 # Error Handling
 To control the error display on your page use:
-•	XMPLLastHttpError – Includes the error code and the display message. For more details about XMPL error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from Circle > Library > Web area.
-•	xmp-prevent-default-error-handle – Prevents the default error page from being displayed when an error occurs.
+•	````XMPLLastHttpError```` – Includes the error code and the display message. For more details about XMPL error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from Circle > Library > Web area.
+•	````xmp-prevent-default-error-handle```` – Prevents the default error page from being displayed when an error occurs.
 ````html
 <body ng-controller="XMPPersonalizedPage" xmp-prevent-default-error-handle>
 ...

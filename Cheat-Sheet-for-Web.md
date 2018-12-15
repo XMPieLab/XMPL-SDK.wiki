@@ -312,7 +312,7 @@ Sign-out allows the user to sign out from his/her authentication session.
 ````html
 <input type="submit" value="Sign-Out"  xmp-signout>
 ````
- 
+
 #### Password Field in Registration Form
 
 In order to mark an input as a password field in the Registration form, use the ````XMPie.Web.NewPassword```` fixed ADOR name. For example:
@@ -344,7 +344,7 @@ For example:
         <input type="submit" value="Update">
 </form> 
 ````
- 
+
 #### Automatic Sign-In of New Registered User
 On the Registration form you can set newly registered users to be automatically signed in using 
 ````xmp-signin-auto````. For example:
@@ -361,10 +361,10 @@ var xmpcustom = {
   loginUrl: 'https://Domain/Site/login.html'
 }
 ````
-4.	In all personal pages add, the following link to xmpcustom.js:
+3.	In all personal pages add, the following link to xmpcustom.js:
 ````html
 <script src="xmpcustom.js" type="text/javascript"></script>
-````html
+````
  
 #### Confirm Password
 In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.

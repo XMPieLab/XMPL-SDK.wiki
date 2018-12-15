@@ -390,8 +390,8 @@ Example:
 
 # Error Handling
 To control the error display on your page use:
-•	````XMPLLastHttpError```` – Includes the error code and the display message. For more details about XMPL error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from Circle > Library > Web area.
-•	````xmp-prevent-default-error-handle```` – Prevents the default error page from being displayed when an error occurs.
+1. ````XMPLLastHttpError```` – Includes the error code and the display message. For more details about XMPL error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from Circle > Library > Web area.
+2. ````xmp-prevent-default-error-handle```` – Prevents the default error page from being displayed when an error occurs.
 ````html
 <body ng-controller="XMPPersonalizedPage" xmp-prevent-default-error-handle>
 ...

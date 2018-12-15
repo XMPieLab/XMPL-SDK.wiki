@@ -405,7 +405,7 @@ To control the error display on your page use:
         alert(displayMessage);
     }
 </script>
-````html
+````
 
 # Directive / Google Charts
 Below is an explanation how to add a Google Chart directive. However, it explains how to add a directive in general.

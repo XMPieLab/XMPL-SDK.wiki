@@ -49,7 +49,7 @@ Additional points:
 * The user’s authentication session is valid for 60 minutes.
 * Sign-In form calls Sign-In API: POST v1/projects/auth/signIn
 * The API returns a ````securityToken````
-* For control of error display in your page you can use use xmp-failure-js on the form, with XMPLLastHttpError in the javascript function, and xmp-prevent-default-error-handle on the body.
+* For control of error display in your page check [[Error Handling]] page.
 
 # Sign-Out
 Sign-out allows the user to sign out from his/her authentication session.

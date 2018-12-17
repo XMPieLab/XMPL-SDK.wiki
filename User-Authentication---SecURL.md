@@ -78,3 +78,38 @@ Additional points:
 * XMPL protects the password ADOR and never passes/exposes it. You cannot use the Password ADOR name.
 * Password (and optionally Username) is also mandatory in the Refer-a-Friend form (xmp-refer). 
 * For control of error display in your page check [[Error Handling]] page.
+
+# Automatic Sign-In of New Registered User
+On the Registration form you can set newly registered users to be automatically signed in using 
+````xmp-signin-auto````. For example:
+````html
+<form xmp-register xmp-signin-auto></form>
+````
+
+# Automatic Redirect to Login Page
+You can set all personal pages to automatically redirect to the login page if the user is not authenticated.
+1.	Create a file named ````xmpcustom.js```` in your site folder.
+2.	In this file add a relative or absolute link to the login page in the following format:
+````html
+var xmpcustom = {
+  loginUrl: 'https://Domain/Site/login.html'
+}
+````
+
+3.	In all personal pages, add the following link to ````xmpcustom.js````:
+````html
+<script src="xmpcustom.js" type="text/javascript"></script>
+````
+If you don’t set this option, if the user is not authenticated, he/she will be prompted with an error message.
+
+# Confirm Password
+In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.
+1.	Add the ````xmp-password attribute```` to the password input that is connected to the ````XMPie.Web.NewPassword```` write ADOR.
+2.	Add the ````xmp-confirm-password```` attribute to the second input where the user will re-enter the password.
+3.	In addition, add ````xmp-failure-js```` to set the error function.
+Example:
+````html
+<input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
+<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" >
+````
+When an error occurs, a css class ````xmp-confirm-error```` is added to the confirm password input, and the function set in ````xmp-failure-js```` is called.

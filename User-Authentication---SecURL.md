@@ -77,4 +77,4 @@ Additional points:
 * A new user must also enter a username only if the Username ADOR is selected in Circle. Use the username ADOR name selected in Circle.
 * XMPL protects the password ADOR and never passes/exposes it. You cannot use the Password ADOR name.
 * Password (and optionally Username) is also mandatory in the Refer-a-Friend form (xmp-refer). 
-* For control of error display in your page, you can use ````xmp-failure-js```` on the form, with XMPLLastHttpError in the javascript function, and xmp-prevent-default-error-handle on the body.
+* For control of error display in your page check [[Error Handling]] page.

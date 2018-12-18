@@ -33,6 +33,9 @@ To learn how to use the various library features, use these links:
 * [[PDF on Demand]]. Add automatically generated personalized PDFs to your webpage
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.
 * [[Form validation examples]]. Samples of validating the values users enter into form fields
+* [[User Authentication SecURL]]. Protects unauthorized users from accessing private recipient information
+* [[Error Handling]]. Control the error display on the page
+* [[Reset Browser to Current Recipient]]. Allows to work with multiple recipients in the same browser session
 
 Technical overviews of the library:
 * [[XMPL Library Infrastructure]]. Discussion of the contents of the library

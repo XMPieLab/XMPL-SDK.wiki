@@ -11,7 +11,7 @@ To add User Authentication to your webpage, you must first [**Enable User Authen
  
 # Sign-In
 Sign-in allows the user to gain access to secured pages by providing a username and password.
-One option to sign in the user is by providing an interactive form. You can define an HTML form, let the user type in the authentication data, and use the XMPL tags to both associate username and password with these values. Consider the following example: 
+One option to sign in the user is by providing an interactive form. You can define an HTML form, let the user type in the authentication data, and use the XMPL tags to associate both username and password with these values. Consider the following example: 
 ````html
 <body ng-controller="XMPPersonalizedPage">
     

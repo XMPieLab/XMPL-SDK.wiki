@@ -377,7 +377,7 @@ Example:
 <input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()">
 ````
 
-# Reset Browser Current to Recipient
+# Reset Browser to Current Recipient
 1.	Add ````xmp-clear-all-cookies-onload```` to the body tag. On page load, the current recipient will be reset.
 ````html
 <body ng-controller="XMPAnonymousPage" xmp-clear-all-cookies-onload >

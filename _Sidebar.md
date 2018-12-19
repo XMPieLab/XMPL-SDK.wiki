@@ -51,7 +51,7 @@
 
 **[[Form validation examples]]**
 
-**[[User Authentication SecURL]]**
+**[[User Authentication (SecURL)]]**
 
 **[[Error Handling]]**
 

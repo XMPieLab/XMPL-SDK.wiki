@@ -21,21 +21,21 @@ Use the following links to get started:
 * [[Your First Personalized Page]]. How to create a simple personalized webpage
 
 To learn how to use the various library features, use these links:    
-* [[Webpage Personalization]]. Personalize a webpage using ADORs
-* [[Updating Recipient Data]]. Update recipient data
-* [[Adding New Recipients through Registration]]. Create registration forms
-* [[Refer a Friend]]. Create pages that enable recipients to refer others to your site
-* [[Social Media Tags]]. Add social media sharing to your webpage
-* [[Web Analytics]]. Gather information about user interaction with the site
-* [[XMPL Controllers]]. Gain a deep look into objects that control the XMPL page behavior, and learn how to utilize them for implementation of advanced behavior
-* [[XMPL Services]]. Learn how to use XMPL services in your page code
-* [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code
-* [[PDF on Demand]]. Add automatically generated personalized PDFs to your webpage
+* [[Webpage Personalization]]. Personalize a webpage using ADORs.
+* [[Updating Recipient Data]]. Update recipient data.
+* [[Adding New Recipients through Registration]]. Create registration forms.
+* [[Refer a Friend]]. Create pages that enable recipients to refer others to your site.
+* [[Social Media Tags]]. Add social media sharing to your webpage.
+* [[Web Analytics]]. Gather information about user interaction with the site.
+* [[XMPL Controllers]]. Gain a deep look into objects that control the XMPL page behavior, and learn how to utilize them for implementation of advanced behavior.
+* [[XMPL Services]]. Learn how to use XMPL services in your page code.
+* [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code.
+* [[PDF on Demand]]. Add automatically-generated personalized PDFs to your webpage.
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.
-* [[Form validation examples]]. Samples of validating the values users enter into form fields
-* [[User Authentication SecURL]]. Protects unauthorized users from accessing private recipient information.
-* [[Error Handling]]. Controls the error display on the page.
-* [[Reset Browser to Current Recipient]]. Allows to work with multiple recipients in the same browser session
+* [[Form validation examples]]. Samples of validating the values users enter into form fields.
+* [[User Authentication SecURL]]. Protect unauthorized users from accessing private recipient information.
+* [[Error Handling]]. Control the error display on the page.
+* [[Reset Browser to Current Recipient]]. Allow to work with multiple recipients in the same browser session.
 
 Technical overviews of the library:
 * [[XMPL Library Infrastructure]]. Discussion of the contents of the library

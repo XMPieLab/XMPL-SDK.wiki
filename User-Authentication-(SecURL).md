@@ -37,12 +37,14 @@ One option to sign in the user is by providing an interactive form. You can defi
     </script>
 </body>
 ````
-The form tag has two attributes:
+The form tag has the following attributes:
 1.	````xmp-signin```` - Marks the form for sign-in. When the form is submitted upon a submit button click, the username and password are sent to the server.
 If the username and password match the recipient, the server returns a security token ````securityToken```` that is saved in a cookie session for 60 minutes.
 2.	````xmp-success-url```` - Provides the URL to navigate to after the form is successfully submitted. You may omit this attribute to remain in the same page after the form is submitted.
 3.	 ````xmp-failure-js```` – Provides the Javascript function to run upon failure. You can get the error and error code from xmpl javascript object ````XMPLLastHttpError```` For more details about Error codes, refer to XMPL Rest API help. You can access the XMPL Rest API help from the Circle > Library > Web area.
 All attributes from the Update form apply here as well: the method of defining a redirect URL for success and running Javascript functions upon success and failure. If you are not familiar with these, refer to Updating Recipient Data.
+
+
 Additional points:
 * ````xmp-signin```` can be used only in a personal page (that requires a recipient ID), therefore it must be under ````ng-controller="XMPPersonalizedPage"````
 * Username is optional – you can select whether to use it in Circle.

@@ -57,7 +57,7 @@ To switch the class of an HTML element based on the Style ADOR, have the Style A
 
 
 #### Visibility 
-Visibility can be used on either div or span tags.  The ADOR value should be true or false.  Expressions are not allowed.
+Visibility can be used on either div or span tags. The ADOR must by a Visibility ADOR, and the value can only be true or false. Expressions are not allowed.
 ````html
 <div xmp-show="xmp.r['IsStudent']">Show if IsStudent is 'true'.
 </div>

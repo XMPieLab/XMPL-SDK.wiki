@@ -61,6 +61,7 @@ Consider the following example:
 ````
 
 You can use ````xmp-signout```` to mark an input or link as the sign-out controller that will sign out the user from the authentication session.
+
 Additional points:
 * The ````securityToken```` is deleted from the cookie.
 * The Sign-out form calls Sign-out API: POST v1/projects/auth/signOut

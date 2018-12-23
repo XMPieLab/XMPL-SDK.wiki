@@ -378,12 +378,21 @@ Example:
 ````
 
 # Reset Browser to Current Recipient
-1.	Add ````xmp-clear-all-cookies-onload```` to the body tag. On page load, the current recipient will be reset.
+
+Use one of the following options:
+
+Option 1
+
+
+Add ````xmp-clear-all-cookies-onload```` to the body tag. On page load, the current recipient will be reset.
 ````html
 <body ng-controller="XMPAnonymousPage" xmp-clear-all-cookies-onload >
 ````
 
-2.	Add ````xmp-clear```` to the button. On button click, the current recipient will be reset.
+Option 2
+
+
+Add ````xmp-clear```` to the button. On button click, the current recipient will be reset.
 ````html
 <button xmp-clear>Clear</button>
 ````

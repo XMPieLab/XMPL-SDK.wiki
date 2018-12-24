@@ -19,11 +19,23 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 </head>
 ````
 # Body or div
-Add the following attributes to the body or div tag of the section that needs to be personalized:
+Add the following attributes to the body or div tag of the section that needs to be personalized.
+Landing pages:
 ````html
 <body ng-app="xmp.app" 
       ng-controller="XMPPersonalizedPage" 
-      xmp-cloak 
+      xmp-cloak
+      xmp-clear-all-cookies-onload
+      xmp-tracking-page-name="Landing">
+YOUR PERSONAL CONTENT HERE
+</body>
+````
+
+Internal pages:
+````html
+<body ng-app="xmp.app" 
+      ng-controller="XMPPersonalizedPage" 
+      xmp-cloak
       xmp-tracking-page-name="Landing">
 YOUR PERSONAL CONTENT HERE
 </body>

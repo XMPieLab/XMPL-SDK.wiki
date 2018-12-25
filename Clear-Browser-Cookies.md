@@ -1,5 +1,5 @@
 In order to ensure that the recipient is remembered when he/she opens a different page or reopens the site, the browser saves the current recipient ID in cookies. 
-If you want to insert or work with multiple recipients in the same browser session, you can clear browser cookies using one the following ways:
+If you want to insert or work with multiple recipients in the same browser, you can clear browser cookies using one the following ways:
 
 
 Option 1

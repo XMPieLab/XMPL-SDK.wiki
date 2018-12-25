@@ -14,7 +14,7 @@ Add ````xmp-clear-all-cookies-onload```` to the body tag. On page load, the brow
 Option 2
 
 
-Add ````xmp-clear```` to the button. On button click, the browser cookies are cleared..
+Add ````xmp-clear```` to the button. On button click, the browser cookies are cleared.
 ````html
 <button xmp-clear>Clear</button>
 ````

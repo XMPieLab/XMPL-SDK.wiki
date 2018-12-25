@@ -49,13 +49,13 @@
 
 **[[Triggered Emails]]**
 
-**[[Form validation examples]]**
+**[[Form Validation Examples]]**
 
 **[[User Authentication (SecURL)]]**
 
 **[[Error Handling]]**
 
-**[[Reset Browser to Current Recipient]]**
+**[[Clear Browser Cookies]]**
 
 ## Reference
 **[[Markup Reference]]**

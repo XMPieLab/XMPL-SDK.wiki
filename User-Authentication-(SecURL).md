@@ -6,6 +6,8 @@ When using User Authentication, the system prompts the recipient, when trying to
 
 Once User Authentication is enabled in Circle, all XMPL Rest API calls will require a security token for the project, and the site will not work without user login.
 
+IMPORTANT: SecURL is not supported in Template-Instance and Campaign-on-Demand (uStore).  
+
 Video: [Authentication on personalized websites](http://campus.xmpie.com/DocVideo.aspx?id=bba3c526-481d-417f-a601-8976b45768f3&auth=247171117022079038241252218022082235067146166182)
 
 # Initial Setup

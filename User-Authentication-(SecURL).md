@@ -107,7 +107,9 @@ var xmpcustom = {
 ````html
 <script src="xmpcustom.js" type="text/javascript"></script>
 ````
-If you don’t set this option, if the user is not authenticated, he/she will be prompted with an error message.
+If you don’t set this option, if the user is not authenticated, he/she will be prompted with an error message and will not be redirected to the login page.
+
+If you do set this message but do not want to display the error message, add ````xmp-prevent-default-error-handle```` to the body tag.
 
 # Confirm Password
 In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.

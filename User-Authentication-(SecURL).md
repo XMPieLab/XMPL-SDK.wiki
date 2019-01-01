@@ -119,8 +119,13 @@ In the Registration and Refer-a-friend forms you can add a confirm user password
 Example:
 ````html
 <input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
+````
 Confirmation fields can be:
-<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" > where "onConfirmError" is an example of a function that you created. Or
+````html
+<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" >
+````
+The "onConfirmError" is an example of a function that you created. Or:
+````html
 <input type="password" xmp-confirm-password xmp-failure-js="alert('Passwords do not match!')" >
 ````
 When an error occurs, a css class ````xmp-confirm-error```` is added to the confirm password input, and the function set in ````xmp-failure-js```` is called.

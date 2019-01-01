@@ -86,6 +86,28 @@ Additional points:
 * Password (and optionally Username) is also mandatory in the Refer-a-Friend form (xmp-refer). 
 * For control of error display in your page check [[Error Handling]] page.
 
+# Password Field in Update Form
+You can allow the user to change his/her password after authentication.
+In order to mark an input as the new password field in the Update form, use the ````XMPie.Web.NewPassword```` fixed ADOR name.
+In order to mark an input as the existing password field in the Update form, use the ````XMPie.Web.ExistingPassword```` fixed ADOR name.
+For example:
+````html
+<form xmp-update>
+        <ul>
+            <li>
+                Username : <input type="text" xmp-write-ador="xmp.r['UsernameAdor']">
+            </li>
+            <li>
+                Existing Password : <input type="password" xmp-write-ador="xmp.r['XMPie.Web.ExistingPassword']">
+            </li>
+            <li>
+                New Password : <input type="password" xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
+            </li>
+        </ul>
+        <input type="submit" value="Update">
+</form> 
+````
+
 # Automatic Sign-In of New Registered User
 On the Registration form you can set newly registered users to be automatically signed in using 
 ````xmp-signin-auto````. For example:

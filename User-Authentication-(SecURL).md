@@ -61,7 +61,7 @@ Additional points:
 Sign-out allows the user to sign out from his/her authentication session.
 Consider the following example:
 ````html
-<input type="submit" value="Sign-Out"  xmp-signout>
+<input type="submit" value="Sign-Out" xmp-success-url="login.html?rid={{xmp.recipientID}}" xmp-signout>
 ````
 
 You can use ````xmp-signout```` to mark an input or link as the sign-out controller that will sign out the user from the authentication session.

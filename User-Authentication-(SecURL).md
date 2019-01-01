@@ -122,7 +122,7 @@ Start by adding the following line:
 ````html
 <input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
 ````
-Continue with confirmation fields. One option is to use a function that you created (The "onConfirmError" is an example of a function that you created):
+Continue with confirmation fields. One option is to use a function that you created (the "onConfirmError" is an example of a function that you created):
 ````html
 <input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" >
 ````

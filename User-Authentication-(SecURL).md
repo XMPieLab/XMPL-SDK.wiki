@@ -115,10 +115,12 @@ If you do set this message but do not want to display the error message, add ```
 In the Registration and Refer-a-friend forms you can add a confirm user password input, in which case the user will need to enter the password twice in order to register.
 1.	Add the ````xmp-password attribute```` to the password input that is connected to the ````XMPie.Web.NewPassword```` write ADOR.
 2.	Add the ````xmp-confirm-password```` attribute to the second input where the user will re-enter the password.
-3.	In addition, add ````xmp-failure-js```` to set the error function.
+3.	In addition, add ````xmp-failure-js```` to set the error function. You can either create your own error function and call it, or display an alert. 
 Example:
 ````html
 <input type="password" xmp-password xmp-write-ador="xmp.r['XMPie.Web.NewPassword']">
-<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" >
+Confirmation fields can be:
+<input type="password" xmp-confirm-password xmp-failure-js="onConfirmError()" > where "onConfirmError" is an example of a function that you created. Or
+<input type="password" xmp-confirm-password xmp-failure-js="alert('Passwords do not match!')" >
 ````
 When an error occurs, a css class ````xmp-confirm-error```` is added to the confirm password input, and the function set in ````xmp-failure-js```` is called.

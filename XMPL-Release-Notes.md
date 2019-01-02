@@ -1,3 +1,9 @@
+### Version 3.0 (December 25, 2018)
+
+XMPL Server & Client 3.0, together with Circle 4.7, support SecURL which offers user authentication in personalized URLs. When the recipient attempts to access a PURL, he/she is prompted to sign in and provide user authentication. This protects unauthorized users from accessing private recipient information which is stored in ADORs.  
+
+For information on implementing SecURL, see **[JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication)**
+
 ### Version 1.9.1 (April 30, 2017)
 
 The following enhancement is relevant for developers who wish to access XMPL objects from their JavaScript code.

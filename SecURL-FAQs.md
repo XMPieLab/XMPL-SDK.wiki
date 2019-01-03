@@ -4,3 +4,9 @@ It is recommended that all links to the site go to the sign-in page.
 
 The sign-in page in SecURL was designed to redirect to a specific landing page that you choose. This landing page is defined as the success URL in the sign-in page. All successful authentications will always redirect to the same success URL. 
 [Learn more](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-(SecURL)#sign-in)
+
+
+#### Can I redirect new registrants from the self-registration page to their PURL?
+
+
+Yes. On the registration form you can set newly registered users to be automatically signed in using xmp-signin-auto="true". Learn more

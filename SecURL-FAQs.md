@@ -11,3 +11,7 @@ The sign-in page in SecURL was designed to redirect to a specific landing page t
 
 Yes. On the registration form you can set newly registered users to be automatically signed in using ````xmp-signin-auto="true"````. [Learn more](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-(SecURL)#automatic-sign-in-of-new-registered-user)
 
+
+#### What happens if a recipient forgets his/her password?
+
+The "Forgot Password" functionality hasn't yet been implemented.

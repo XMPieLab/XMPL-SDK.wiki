@@ -49,9 +49,9 @@ link to the PDF-on-Demand.
 
 This is the expected behavior of SecURL. It protects the ADOR which is flagged as the SecURL password and does not allow passing it.
 
-### Why are sometimes touchpoints not synchronized with the website?
+### Why are touchpoints not synchronized with the website?
 
-This can happen when you work with both custom and managed websites, even when each is defined in a different project.
+This can sometimes happen when you work with both custom and managed websites, even when each is defined in a different project.
 
 This can be solved by running the following command in the XMPL server: ````iisreset````
 

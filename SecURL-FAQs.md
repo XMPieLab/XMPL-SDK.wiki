@@ -13,7 +13,7 @@ Yes. On the registration form you can set newly registered users to be automatic
 
 ### Why is the User Name optional in the SecURL setup in Circle?
 
-Every PURL, even without SecURL, has the protection of an RID. SecURL adds another factor of protection, which is the password. If you wish, you can add an additional factor by enabling User Name.
+Every PURL, even without SecURL, has the protection of an RID. SecURL adds another protection factor, which is the password. If you wish, you can add an additional factor by enabling User Name.
 
 
 ### What happens if a recipient forgets his/her password?

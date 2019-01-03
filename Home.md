@@ -33,7 +33,7 @@ To learn how to use the various library features, use these links:
 * [[PDF on Demand]]. Add automatically-generated personalized PDFs to your webpage.
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.
 * [[Form validation examples]]. Samples of validating the values users enter into form fields.
-* [[User Authentication SecURL]]. Protect unauthorized users from accessing private recipient information.
+* [[User Authentication (SecURL)]]. Protect unauthorized users from accessing private recipient information.
 * [[Error Handling]]. Control the error display on the page.
 * [[Clear Browser Cookies]]. Work with multiple recipients in the same browser session.
 

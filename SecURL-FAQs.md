@@ -1,4 +1,4 @@
-#### When creating links to my site, should I link directly to the landing page or the sign-in page?
+### When creating links to my site, should I link directly to the landing page or the sign-in page?
 
 It is recommended that all links to the site go to the sign-in page.
 
@@ -12,6 +12,6 @@ The sign-in page in SecURL was designed to redirect to a specific landing page t
 Yes. On the registration form you can set newly registered users to be automatically signed in using ````xmp-signin-auto="true"````. [Learn more](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-(SecURL)#automatic-sign-in-of-new-registered-user)
 
 
-#### What happens if a recipient forgets his/her password?
+### What happens if a recipient forgets his/her password?
 
 The "Forgot Password" functionality hasn't yet been implemented.

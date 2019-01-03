@@ -3,6 +3,7 @@
 XMPL Server & Client 3.0, together with Circle 4.7, support SecURL which offers user authentication in personalized URLs. When the recipient attempts to access a PURL, he/she is prompted to sign in and provide user authentication. This protects unauthorized users from accessing private recipient information which is stored in ADORs.  
 
 For information on implementing SecURL, see [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-%28SecURL%29).
+Video: [Authentication on personalized websites](http://campus.xmpie.com/DocVideo.aspx?id=bba3c526-481d-417f-a601-8976b45768f3&auth=247171117022079038241252218022082235067146166182)
 
 ### Version 1.9.1 (April 30, 2017)
 

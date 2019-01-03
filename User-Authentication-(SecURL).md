@@ -10,6 +10,8 @@ IMPORTANT: SecURL is not supported in Template-Instance and Campaign-on-Demand (
 
 Video: [Authentication on personalized websites](http://campus.xmpie.com/DocVideo.aspx?id=bba3c526-481d-417f-a601-8976b45768f3&auth=247171117022079038241252218022082235067146166182)
 
+[SecURL FAQs](https://github.com/XMPieLab/XMPL-SDK/wiki/SecURL-FAQs)
+
 # Initial Setup
 To add User Authentication to your webpage, you must first [**Enable User Authentication for your Circle project**](https://help.xmpie.com/Circle/Help/en/Build/Security/Circle_Security.htm), and install the latest XMPL version.
  

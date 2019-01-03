@@ -112,7 +112,7 @@ For example:
 On the Registration form you can set newly registered users to be automatically signed in using 
 ````xmp-signin-auto````. For example:
 ````html
-<form xmp-register xmp-signin-auto></form>
+<form xmp-register xmp-signin-auto="true"></form>
 ````
 
 # Automatic Redirect to Login Page

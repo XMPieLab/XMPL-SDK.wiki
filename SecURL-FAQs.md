@@ -26,3 +26,11 @@ It is recommended that all links to the site go to the login page.
 ### Can I personalize my login page? For example, Hello {first_name}
 
 No. The whole point of security is not to reveal any personal information until after authentication.
+
+
+### Is a PDF-on-Demand also protected like the rest of the site?
+
+When opening a PDF-on-Demand from an email, you are redirected to the document without
+passing through the secured site. The PDF-on-Demand is therefore not protected by
+SecURL. It is recommended to provide a link to a secure page, which contains a download
+link to the PDF-on-Demand.

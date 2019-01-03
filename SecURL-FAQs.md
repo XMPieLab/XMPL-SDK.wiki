@@ -25,5 +25,4 @@ It is recommended that all links to the site go to the login page.
 
 ### Can I personalize my login page? For example, Hello {first_name}
 
-
 No. The whole point of security is not to reveal any personal information until after authentication.

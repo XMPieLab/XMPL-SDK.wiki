@@ -9,4 +9,4 @@ The sign-in page in SecURL was designed to redirect to a specific landing page t
 #### Can I redirect new registrants from the self-registration page to their PURL?
 
 
-Yes. On the registration form you can set newly registered users to be automatically signed in using xmp-signin-auto="true". Learn more
+Yes. On the registration form you can set newly registered users to be automatically signed in using ````xmp-signin-auto="true"````. Learn more

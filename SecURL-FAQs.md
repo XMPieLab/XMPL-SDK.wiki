@@ -23,7 +23,7 @@ The "Forgot Password" functionality hasn't yet been implemented.
 
 ### Why do my pages flicker before I reach the login page?
 
-When you try to open a PURL and are then redirected to the login page, you will see the PURL for a brief moment before being redirected. In certain pages you may even see an error message before the redirection. 
+When you try to open a PURL and are then redirected to the sign-in page, you will see the PURL for a brief moment before being redirected. In certain pages you may even see an error message before the redirection. 
 
 It is recommended that all links to the site go to the login page.
 

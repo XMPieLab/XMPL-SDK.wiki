@@ -21,3 +21,9 @@ The "Forgot Password" functionality hasn't yet been implemented.
 When you try to open a PURL and are then redirected to the login page, you will see the PURL for a brief moment before being redirected. In certain pages you may even see an error message before the redirection. 
 
 It is recommended that all links to the site go to the login page.
+
+
+### Can I personalize my login page? For example, Hello {first_name}
+
+
+No. The whole point of security is not to reveal any personal information until after authentication.

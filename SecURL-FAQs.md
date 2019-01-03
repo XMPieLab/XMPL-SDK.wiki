@@ -44,3 +44,7 @@ When opening a PDF-on-Demand from an email, you are redirected to the document w
 passing through the secured site. The PDF-on-Demand is therefore not protected by
 SecURL. It is recommended to provide a link to a secure page, which contains a download
 link to the PDF-on-Demand.
+
+### Whenever I try to display the Password ADOR in a webpage, no value is returned. 
+
+This is the expected behavior of SecURL. It protects the ADOR which is flagged as the SecURL password and does not allow passing it.

@@ -4,7 +4,7 @@ XMPL Server & Client 3.0, together with Circle 4.7, support SecURL which offers 
 
 For information on implementing SecURL, see [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-%28SecURL%29).
 
-See:
+See also:
 
 * Video: [Authentication on personalized websites](http://campus.xmpie.com/DocVideo.aspx?id=bba3c526-481d-417f-a601-8976b45768f3&auth=247171117022079038241252218022082235067146166182)
 

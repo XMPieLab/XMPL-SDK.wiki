@@ -23,6 +23,11 @@ When you try to open a PURL and are then redirected to the login page, you will 
 It is recommended that all links to the site go to the login page.
 
 
+### Why is personalized information not displayed in the PURLs?
+
+This can happen when you work with multiple recipients in the same browser. To avoid it, add the tag for clearing browser cookies when loading the login page. [Learn more](https://github.com/XMPieLab/XMPL-SDK/wiki/Clear-Browser-Cookies)
+
+
 ### Can I personalize my login page? For example, Hello {first_name}
 
 No. The whole point of security is not to reveal any personal information until after authentication.

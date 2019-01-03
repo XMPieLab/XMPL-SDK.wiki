@@ -115,17 +115,17 @@ On the Registration form you can set newly registered users to be automatically 
 <form xmp-register xmp-signin-auto="true"></form>
 ````
 
-# Automatic Redirect to Login Page
-You can set all personal pages to automatically redirect to the login page if the user is not authenticated.
-1.	Create a file named ````xmpcustom.js```` in your site folder.
-2.	In this file add a relative or absolute link to the login page in the following format:
+# Setting up the xmpcustom.js File
+Using the xmpcustom.js file, you set all personal pages to automatically redirect to the login page if the user is not authenticated.
+1.	Using any text editor, create a file named ````xmpcustom.js```` in the root directory of your website.
+2.	In this file create a link to the login page in the following format:
 ````html
 var xmpcustom = {
   loginUrl: 'https://Domain/Site/login.html'
 }
 ````
 
-3.	In all personal pages, add the following link to ````xmpcustom.js````:
+3.	In all pages, add a link to the ````xmpcustom.js```` file using the following:
 ````html
 <script src="xmpcustom.js" type="text/javascript"></script>
 ````

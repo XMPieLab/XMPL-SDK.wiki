@@ -20,7 +20,7 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 ````
 # Body or div
 Add the following attributes to the body or div tag of the section that needs to be personalized.
-Landing pages:
+Landing pages (the page you link to with the recipient ID):
 ````html
 <body ng-app="xmp.app" 
       ng-controller="XMPPersonalizedPage" 
@@ -36,7 +36,7 @@ Internal pages:
 <body ng-app="xmp.app" 
       ng-controller="XMPPersonalizedPage" 
       xmp-cloak
-      xmp-tracking-page-name="Landing">
+      xmp-tracking-page-name="PageName">
 YOUR PERSONAL CONTENT HERE
 </body>
 ````

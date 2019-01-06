@@ -25,6 +25,7 @@ Landing pages:
 <body ng-app="xmp.app" 
       ng-controller="XMPPersonalizedPage" 
       xmp-cloak
+      xmp-clear-all-cookies-onload
       xmp-tracking-page-name="Landing">
 YOUR PERSONAL CONTENT HERE
 </body>

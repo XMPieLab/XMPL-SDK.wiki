@@ -20,7 +20,6 @@ The body tag for an anonymous page:
 ````html
 <body ng-app="xmp.app" 
       ng-controller="XMPAnonymousPage" 
-      xmp-cloak
       xmp-clear-all-cookies-onload>
       YOUR PERSONAL CONTENT HERE
 </body>

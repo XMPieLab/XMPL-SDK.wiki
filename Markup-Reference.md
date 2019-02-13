@@ -14,9 +14,9 @@ Setup related attributes. For more information on setting up an XMPL page, refer
 - `XMPAnonymousPage`, which implements an anonymous webpage. The page visitor is not an existing recipient. The page will usually contain a registration form to allow the adding more recipients.
 
 
-#Basics
+# Basics
 
-###{{XXXX}}
+### {{XXXX}}
 
 Using double curly brackets as an attribute value, or in text content, will be translated to the value of the expression that is between the brackets. For Example, `{{xmp.r['First Name']}}`, will be translated to the value of the `First Name` ADOR for the viewing recipient.
 
@@ -72,11 +72,11 @@ The above HTML segment creates a list with an item per row of `xmp.r['Courses']`
 
 Note that you can also use the regular ADORs within the context of a Table ADOR, providing personalized customization.
 
-#Assets
+# Assets
 
 Assets are content elements, such as images and text files, that are uploaded to the Circle campaign. You can use these assets in your HTML by adding assets-specific attributes, such as `xmp-image-asset`, and providing as their values ADORs that when personalized, will have the name of those assets.
 
-###xmp-image-asset
+### xmp-image-asset
 
 Use `xmp-image-asset` with an `img` element to set it with an image which is an asset from the Circle project. The value of the `xmp-image-asset` attribute is an ADOR reference, whose value for a recipient will be an asset name.
 Use this directive outside the form element.
@@ -87,19 +87,19 @@ For example, the following sets the image with an asset which is the value of th
 <img xmp-image-asset="xmp.r.MyAdor"/>
 ````
 
-###xmp-text-asset
+### xmp-text-asset
 
 Use `xmp-text-asset` with an HTML element to set its internal text to be the content of a text asset. The text asset is hosted on the Circle project, and the value of the attribute is an ADOR name. When the page is loaded, The ADOR is evaluated for the recipient and the result value is an asset name. The asset is then fetched, and the text becomes the element text.
 
-###xmp-html-asset
+### xmp-html-asset
 
 Use `xmp-html-asset` with an HTML element to set its inner HTML to be the content of an HTML asset. The HTML asset is hosted on the Circle project, and the value of the attribute is an ADOR name. When the page is loaded, The ADOR is evaluated for the recipient and the result value is an asset name. The asset is then fetched, and the HTML content becomes the element internal HTML.
 
-#Forms
+# Forms
 
 There are several built-in forms that XMPL provides. The forms can be used to register a new recipient, update the data of an existing recipient, or refer the campaign to a friend. Each form contains multiple input fields that are connected to matching ADORs (write ADORs) using the `xmp-write-ador` attribute. When the form is submitted by clicking a submit button in the form (there is no need to define a click event or target, this is done automatically), the relevant activity is carried out (e.g. create a new recipient). As a result of the activity you may want to redirect the viewer to another page, or run a method. To learn about available options for post submit behavior, see [Success/Failure Behavior Modifiers](https://github.com/XMPieLab/XMPL-SDK/wiki/Markup-reference#successfailure-behavior-modifiers).
 
-###xmp-write-ador
+### xmp-write-ador
 
 Use `xmp-write-ador` in an XMPL form to associate an input field with an ADOR. The attribute should be placed on an HTML input or selected element and its value should be an ADOR reference. The ADOR must have a write expression (meaning it has to be a write ADOR). For example, the following binds the input field to `xmp.r.Fname`:
 
@@ -109,7 +109,7 @@ Use `xmp-write-ador` in an XMPL form to associate an input field with an ADOR. T
 
 The attribute is based on the angular `ng-modal` attribute, so that two-way binding is supported.
 
-###xmp-default-value
+### xmp-default-value
 When using an `xmp-write-ador` you can, in addition, provide a `xmp-default-value` attribute which will be used to define an initial value to the referred write ADOR.
 The new attribute can be used in 3 optional forms: `xmp-update`, `xmp-register` , `xmp-refer`.
 In case the value of retrieved ADOR is empty the default value will be assigned (update form).
@@ -124,17 +124,17 @@ In case the ADOR is not exist yet, the default value will be assigned (registrat
 </form> 
 ````
 
-###xmp-update
+### xmp-update
 
 `xmp-update` is an XMPL attribute that you can add to a form element. When the form submit button is clicked, the recipient data is updated. Use this form to provide editing capabilities to the recipient data. `xmp-write-ador` attributes determine the specific ADORs that are affected by this form.
 
-###xmp-register
+### xmp-register
 
 `xmp-register` is An XMPL attribute that you can add to a form element. When the form submit button is clicked, a new recipient is added with the form data as its initial values, per the defined `xmp-write-ador` attribute inputs. Use this form to register a new recipient.
 
 The form should be used in the context of an `XMPAnonymousPage` controller.
 
-###xmp-refer
+### xmp-refer
 
 `xmp-refer` is very similar to `xmp-register` in that it creates a form that can be used to register a new recipient. However, this form is filled by an existing recipient, to recommend the website/webpage to another person. The `xmp-write-ador` attributes now refer to `xmp.referredRecipient` as receptors of the ADOR values, and when submitted the form creates a new recipient based on them. For example:
 
@@ -151,7 +151,7 @@ The form definition has `xmp-refer`, making it a refer form. The only input fiel
 
 
 
-#Success/Failure Behavior Modifiers
+# Success/Failure Behavior Modifiers
 
 The attributes described in this section determine the behavior of the page in four possible scenarios:
 
@@ -166,31 +166,31 @@ You may define these attributes on the relevant object, that is on the form elem
 
 Particularly to forms, you may choose to define the attributes on the submit button(s) instead of on the form. Using this method you can define different behaviors for multiple submit buttons in the same form.
 
-###xmp-success-triggered-email
+### xmp-success-triggered-email
 
 `xmp-success-triggered-email` can be added to trigger an email to be sent when an activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email, or a shared email configuration ID as defined by an `xmp-email` element. You can also define customization on top of the predefined value (for example, you can override the From address for the email). For more details, refer to [[Triggered Emails]].
 
-###xmp-success-url
+### xmp-success-url
 
 Add `xmp-success-url` to an element so that when the matching action successfully completes, the viewer will be navigated to a new website. The URL is defined by the value of the attribute.
 
-###xmp-failure-url
+### xmp-failure-url
 
 Add `xmp-failure-url` to an element so that when the matching action fails to complete, the viewer will be navigated to a new website. The URL is defined by the value of the attribute.
 
-###xmp-success-track-action
+### xmp-success-track-action
 
 Add `xmp-success-track-action` to create a tracked event upon successful completion of the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
 
-###xmp-failure-track-action
+### xmp-failure-track-action
 
 Add `xmp-failure-track-action` to create a tracked event upon failure to complete the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
 
-###xmp-success-js
+### xmp-success-js
 
 Add `xmp-success-js` to run javascript code upon successful completion of the activity. The attribute value should be javascript code to run (similarly to the `onclick` attribute).
 
-###xmp-success-ng
+### xmp-success-ng
 
 Add `xmp-success-ng` to run javascript code upon successful completion of the activity in the angular scope context of the relevant element. This should allow you to use the scope values (such as the `xmp` data structure).
 

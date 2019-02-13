@@ -4,11 +4,11 @@ The following provides a full reference for all markup that you can add to your 
 
 Setup related attributes. For more information on setting up an XMPL page, refer to [[Your First Personalized Page]].
 
-###ng-app
+### ng-app
 
 `ng-app` attribute marks the angular application. It should be placed on the topmost element that includes the angular application, e.g. the `HTML` or `BODY` tags. To use the default XMPL application, it's value should be `xmp.app` 
 
-###ng-controller
+### ng-controller
 `ng-controller` attribute marks the controller that implements the element behavior, where the element is the one on which the attribute is placed. Two possible controllers are available with XMPL:
 - `XMPPersonalizedPage`, which implements a personalized webpage. It identifies the recipient based on the page URL or cookies, and fetches ADORs during page load.
 - `XMPAnonymousPage`, which implements an anonymous webpage. The page visitor is not an existing recipient. The page will usually contain a registration form to allow the adding more recipients.

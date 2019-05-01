@@ -63,21 +63,21 @@ The `xmp-email` element can have all the customization attributes discussed abov
 The following is an example definition of `xmp-email`:
 
 ````html
-<xmp-email id="update"
+<xmp-email id="customE4"
        xmp-touchpoint="E4"
 	   xmp-subject="update for  {{xmp.recipientID}} successful"
 	   xmp-to="admin@xmpie_service.com"
 />
 ````
 
-The configuration uses touchpoint `E4`, and defines customization for the subject of the email and the target email address. It's ID is `update`. This email is intended to be sent to the site administrator when a new person registers.
+The configuration uses touchpoint `E4`, and defines customization for the subject of the email and the target email address. It's ID is `customE4`. This email is intended to be sent to the site administrator when a new person registers.
 
 Usage for this configuration is defined in the registration form, which can be found [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L14):
 
 ````html
- <form xmp-update xmp-success-triggered-email="update" xmp-success-url="index.html">
+ <form xmp-update xmp-success-triggered-email="customE4" xmp-success-url="index.html">
 ````
 
-`xmp-success-triggered-email` uses `update` as its value, which means that the sent email will be according to the configuration defined in the email configuration with `update` id.
+`xmp-success-triggered-email` uses `customE4` as its value, which means that the sent email will be according to the configuration defined in the email configuration with `customE4` id.
 
 Note that you need to use the same attribute to define reference to an email configuration or to a touchpoint ID. First the email configurations are checked for the referred ID. If there is no match, it is assumed that this is a touchpoint ID.

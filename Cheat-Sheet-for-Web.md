@@ -263,7 +263,7 @@ xmp-clicked-trigger="X3,X4"
 
 #### Deprecated directives
 The following triggered email directives are deprecated from XMPL version 3.1, but are still supported.
-For future projects, please use the new directives listed above.
+For future projects, please use the new directives listed above.  
 ````xmp-success-triggered-email```` ````xmp-clicked-triggered-email````
 
 # Method

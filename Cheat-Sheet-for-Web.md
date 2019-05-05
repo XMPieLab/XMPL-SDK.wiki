@@ -228,30 +228,44 @@ Note how the css and the various validations are integrated into the form.
 There are more form validation examples here: [[Form validation examples]]
 
 
-# Triggered Email
-To trigger an email when a form is submitted successfully use ````xmp-success-triggered-email````
+# Triggered Touchpoint
+To trigger an Email or External touchpoints, when a form is submitted successfully use ````xmp-success-trigger````
 ````html
 <form xmp-update>
   Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
   <input class="btn-primary" type="submit" 
       value="Update" xmp-tracking-action="form submitted" 
-      xmp-success-triggered-email="E1">
+      xmp-success-trigger="E1">
 </form> 
 ````
 
-To trigger an email when the page is loaded use ````xmp-success-triggered-email````
+To trigger a touchpoint when the page is loaded use ````xmp-success-trigger````
 ````html
 <body ng-app="xmp.app" 
       ng-controller="XMPPersonalizedPage" 
       xmp-cloak 
       xmp-tracking-page-name="Landing"
-	  xmp-success-triggered-email="E3">
+	  xmp-success-trigger="E3">
 ````
 
-To trigger an email when a button is clicked use ````xmp-clicked-triggered-email````
+To trigger a touchpoint when a button is clicked use ````xmp-clicked-trigger````
 ````html
-<button xmp-clicked-triggered-email="E2">I Like! </button>
+<button xmp-clicked-trigger="E2">I Like! </button>
 ````
+
+You can also trigger more than one touchpoint by separating then with a comma
+````html
+xmp-success-trigger="E1,E2,X1"
+````
+````html
+xmp-clicked-trigger="X3,X4"
+````
+
+####Deprecated directives
+The following triggered email directives are deprecated from XMPL version 3.1, but are still supported.
+For future projects, please use the new directives listed above.
+````xmp-success-triggered-email```` ````xmp-clicked-triggered-email````
+
 # Method
 To add a method, you can use angular controllers.
 

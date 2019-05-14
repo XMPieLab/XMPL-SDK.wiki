@@ -4,7 +4,7 @@ Deprecated:
 
 ### December 25, 2018
 
-[Triggered touchpoint] (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
+[Triggered touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
 
 
 ### Version 1.9.1 (April 30, 2017)

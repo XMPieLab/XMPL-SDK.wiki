@@ -10,7 +10,6 @@ Deprecated: [Triggered email directives](https://github.com/XMPieLab/XMPL-SDK/wi
 Added: [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-%28SecURL%29)
 
 
-
 ### Version 1.9.1 (April 30, 2017)
 
 Added: [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access)

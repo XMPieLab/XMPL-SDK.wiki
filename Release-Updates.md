@@ -5,8 +5,7 @@ Added: [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/
 
 ### Version 1.9.1 (April 30, 2017)
 
-Added: New callback functions for custom JavaScript code
-[JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access)
+Added: [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access)
 
 
 The following enhancement is relevant for developers who wish to access XMPL objects from their JavaScript code.

@@ -14,6 +14,8 @@
 
 **[[Cheat Sheet for Email]]**
 
+**[[Deprecated]]**
+
 ## User Manual
 **[[Getting Started]]**   
 

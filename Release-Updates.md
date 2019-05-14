@@ -1,6 +1,7 @@
 ### May 19, 2019
 
 Added: [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
+Deprecated triggered email directives: ````xmp-success-triggered-email```` ````xmp-clicked-triggered-email````
 
 
 ### December 25, 2018

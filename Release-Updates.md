@@ -7,7 +7,7 @@ Deprecated: [Triggered email directives](https://github.com/XMPieLab/XMPL-SDK/wi
 
 ### December 25, 2018
 
-Added: [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-%28SecURL%29)
+Added: XMPL 3.0, [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/User-Authentication-%28SecURL%29)
 
 
 ### April 30, 2017

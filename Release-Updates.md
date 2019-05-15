@@ -1,6 +1,6 @@
 ### May 19, 2019
 
-Added: Version 3.1, [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
+Added: XMPL 3.1, [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
 
 Deprecated: [Triggered email directives](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#deprecated-directives)
 
@@ -12,4 +12,4 @@ Added: [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/
 
 ### April 30, 2017
 
-Added: Version 1.9.1, [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-controller)
+Added: JQuery 1.9.1, [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-controller)

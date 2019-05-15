@@ -12,4 +12,4 @@ Added: [User Authentication (SecURL)](https://github.com/XMPieLab/XMPL-SDK/wiki/
 
 ### April 30, 2017
 
-Added: Version 1.9.1, [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access)
+Added: Version 1.9.1, [New callback functions for custom JavaScript code](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-controller)

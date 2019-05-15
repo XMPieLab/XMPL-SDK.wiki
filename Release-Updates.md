@@ -1,6 +1,6 @@
 ### May 19, 2019
 
-Added: [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
+Added: Version 3.1, [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)
 
 Deprecated: [Triggered email directives](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#deprecated-directives)
 

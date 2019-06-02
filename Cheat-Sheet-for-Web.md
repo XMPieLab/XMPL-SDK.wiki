@@ -229,7 +229,7 @@ There are more form validation examples here: [[Form validation examples]]
 
 
 # Triggered Touchpoint
-To trigger an Email or External touchpoint on submitting a form, use ````xmp-success-trigger````
+To trigger an email or external touchpoint on submitting a form, use ````xmp-success-trigger````
 ````html
 <form xmp-update>
   Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
@@ -260,6 +260,8 @@ xmp-success-trigger="E1,E2,X1"
 ````html
 xmp-clicked-trigger="X3,X4"
 ````
+
+Note: For every page that uses an external touchpoint, make sure you change the XMPL script calls to **3.1**.
 
 #### Deprecated directives
 The following triggered email directives are deprecated from XMPL version 3.1, but will still function: 

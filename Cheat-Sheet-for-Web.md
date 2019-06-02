@@ -261,7 +261,7 @@ xmp-success-trigger="E1,E2,X1"
 xmp-clicked-trigger="X3,X4"
 ````
 
-**Note:** The XMPL script calls must be changed to **3.1** in every webpage that uses an external touchpoint. 
+**Note:** A prerequisite for external touchpoint is XMPL 3.1. Make sure that your script calls refer to **3.1** in every webpage that uses an external touchpoint. 
 
 #### Deprecated directives
 The following triggered email directives are deprecated from XMPL version 3.1, but will still function: 

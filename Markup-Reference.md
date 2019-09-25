@@ -178,14 +178,6 @@ Add `xmp-success-url` to an element so that when the matching action successfull
 
 Add `xmp-failure-url` to an element so that when the matching action fails to complete, the viewer will be navigated to a new website. The URL is defined by the value of the attribute.
 
-### xmp-success-track-action
-
-Add `xmp-success-track-action` to create a tracked event upon successful completion of the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
-
-### xmp-failure-track-action
-
-Add `xmp-failure-track-action` to create a tracked event upon failure to complete the activity. The attribute value should have the tracked action name. For more information, refer to [[Web Analytics]].
-
 ### xmp-success-js
 
 Add `xmp-success-js` to run javascript code upon successful completion of the activity. The attribute value should be javascript code to run (similarly to the `onclick` attribute).

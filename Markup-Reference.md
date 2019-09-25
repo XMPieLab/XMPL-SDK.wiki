@@ -231,15 +231,15 @@ Extra attributes on the element are used to define the message and reference URL
 
 # Email
 
-Email sending may be triggered by placing the `xmp-clicked-triggered-email` attribute on areas where a click triggers the sending of an email, as well as defining `xmp-success-trigger` on the form/page controller. The attributes below control email sending.
+Email sending may be triggered by placing the `xmp-clicked-trigger` attribute on areas where a click triggers the sending of an email, as well as defining `xmp-success-trigger` on the form/page controller. The attributes below control email sending.
 
 ### xmp-email
 
 `xmp-email` elements define shared configurations of email sending. You define them with an ID that is used for the email sending attributes to refer to these configurations. To learn more about `xmp-email` shared configurations, refer to [Shared Email Configurations](https://github.com/XMPieLab/XMPL-SDK/wiki/Triggered-Emails#shared-email-configurations).
 
-### xmp-clicked-triggered-email
+### xmp-clicked-trigger
 
-`xmp-clicked-triggered-email` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email touchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects, such as the "from" and "to" addresses. Read more about sending triggered emails in [[Triggered Emails]].
+`xmp-clicked-trigger` attribute can be placed on a clickable element to trigger email sending when that element is clicked.  The value of this attribute should be either an email touchpoint ID, or a shared configuration ID defined by `xmp-email` elements. Other attributes may be used to customize aspects, such as the "from" and "to" addresses. Read more about sending triggered emails in [[Triggered Emails]].
 
 ### xmp-unsubscribe
 

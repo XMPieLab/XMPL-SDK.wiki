@@ -166,9 +166,9 @@ You may define these attributes on the relevant object, that is on the form elem
 
 Particularly to forms, you may choose to define the attributes on the submit button(s) instead of on the form. Using this method you can define different behaviors for multiple submit buttons in the same form.
 
-### xmp-success-triggered-email
+### xmp-success-trigger
 
-`xmp-success-triggered-email` can be added to trigger an email to be sent when an activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email, or a shared email configuration ID as defined by an `xmp-email` element. You can also define customization on top of the predefined value (for example, you can override the From address for the email). For more details, refer to [[Triggered Emails]].
+`xmp-success-trigger` can be added to trigger an email or external touchpoint to be sent when an activity completes successfully. The attribute value can be an Email Touchpoint ID to use for sending the email, or a shared email configuration ID as defined by an `xmp-email` element. You can also define customization on top of the predefined value (for example, you can override the From address for the email). For more details, refer to [[Triggered Emails]].
 
 ### xmp-success-url
 

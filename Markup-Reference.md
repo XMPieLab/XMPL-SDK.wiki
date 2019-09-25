@@ -231,7 +231,7 @@ Extra attributes on the element are used to define the message and reference URL
 
 # Email
 
-Email sending may be triggered by placing the `xmp-clicked-triggered-email` attribute on areas where a click triggers the sending of an email, as well as defining `xmp-success-triggered-email` on the form/page controller. The attributes below control email sending.
+Email sending may be triggered by placing the `xmp-clicked-triggered-email` attribute on areas where a click triggers the sending of an email, as well as defining `xmp-success-trigger` on the form/page controller. The attributes below control email sending.
 
 ### xmp-email
 

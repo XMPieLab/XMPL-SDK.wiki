@@ -210,7 +210,7 @@ The attribute value should be javascript code to run (similarly to the `ng-click
 
 ### xmp-tracking-page-name
 
-`xmp-tracking-page-name` attribute should be placed on the top level element, containing the controller element (with either `XMPAnonymousPage` or `XMPPersonalizedPage`). Its value will be the page name for purposes of tracking. Any tracking that is done in the page, either via `xmp-tracking-action`, `xmp-success-track-action` or `xmp-failure-track-action`, will have this attribute value as the page name.
+`xmp-tracking-page-name` attribute should be placed on the top level element, containing the controller element (with either `XMPAnonymousPage` or `XMPPersonalizedPage`). Its value will be the page name for purposes of tracking. Any tracking that is done in the page via `xmp-tracking-action` will have this attribute value as the page name.
 
 ### xmp-tracking-action
 

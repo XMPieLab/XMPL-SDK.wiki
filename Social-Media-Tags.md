@@ -47,8 +47,8 @@ Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%
     xmp-facebook-share
     xmp-appID = "THE_APP_ID"
     xmp-caption = "registration page"
-    xmp-name = "uCreate Digital Rocks"
-    xmp-description = "uCreate Digital is XMPie web tech"
+    xmp-name = "XMPie Rocks"
+    xmp-description = "XMPie and VDP"
     xmp-target-link = "http://localhost:8080/register.html"
     xmp-thumbnail = "http://localhost:8080/images/{{xmp.r['Image2']}}"
 ></button>

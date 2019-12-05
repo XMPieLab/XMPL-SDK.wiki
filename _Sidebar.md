@@ -59,6 +59,8 @@
 
 **[[Clear Browser Cookies]]**
 
+**[[Browser Support]]**
+
 ## Reference
 **[[Markup Reference]]**
 

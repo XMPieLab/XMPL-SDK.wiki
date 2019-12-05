@@ -12,9 +12,9 @@ Add the following references to the jQuery javascript file, the XMPL library jav
 ````html
 <head>
         <!-- XMPie XMPL library -->
-        <link href="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1/xmp/css/xmp.css" rel="stylesheet" media="screen">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-        <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1/xmp/js/xmp.min.js"></script>
+        <link href="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/css/xmp.css" rel="stylesheet" media="screen">
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/js/xmp.min.js"></script>
         <script src="./xmpcfg.js"></script>
 </head>
 ````

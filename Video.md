@@ -1,6 +1,5 @@
-In order to use an ADOR in a video tag, 
-
-add ````ng-if```` and ````ng-src```` with ````| xmpTrustUrl```` as shown in this example:
+In order to use an ADOR in a video tag add 
+````ng-if```` and ````ng-src```` with ````| xmpTrustUrl```` as shown in this example:
 
 
  

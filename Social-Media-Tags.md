@@ -46,11 +46,7 @@ Form [**"index.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%
 <button type="button" class="btn xmp-facebook-share-btn" 
     xmp-facebook-share
     xmp-appID = "THE_APP_ID"
-    xmp-caption = "registration page"
-    xmp-name = "XMPie Rocks"
-    xmp-description = "XMPie and VDP"
     xmp-target-link = "http://localhost:8080/register.html"
-    xmp-thumbnail = "http://localhost:8080/images/{{xmp.r['Image2']}}"
 ></button>
 ````
 
@@ -60,13 +56,9 @@ Let's look into the button attributes:
 
 1. `xmp-facebook-share` - the basic attribute making this a Facebook feed post button.
 2. `xmp-appID` - the posting application ID. This will be an ID issued by Facebook for the posting entity application. We will create one later.
-3. `xmp-caption` - the title to appear below the link (defined with `xmp-target-link`). It should describe the link. This tag is optional and if not provided will be filled with the URL link.
-4. `xmp-name` - the name of the link attachment. It is the top title of the message.
-5. `xmp-description` - detailed description of the posted link. It is optional. If it is not provided, we will use scraping from the linked webpage.
-6. `xmp-target-link` - the URL to be shared. This is the webpage that is shared. This should be an absolute URL, which the Facebook users can reach.
-7. `xmp-thumbnail` - the image to place in the message (absolute URL). It is optional. If none exists, we will use scraping to find images to post.
+3. `xmp-target-link` - the URL to be shared. This is the webpage that is shared. This should be an absolute URL, which the Facebook users can reach.
 
-All fields can use personalization values, with literal ADOR references to create a personalized message.
+Read about how your content appears on Facebook at https://developers.facebook.com/docs/sharing/webmasters 
 
 You can also use an element version of this tag, where xmp-facebook-share appears as an element. See the example [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/index.html#L88).
 
@@ -82,13 +74,12 @@ Let's assume that you or the company for which you develop the site have a Faceb
 
 1. Go to the developer applications area at [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/). You may need to register if this is the first time that you develop anything based on Facebook. When you are done, return to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/).
 2. Click the "Add a New App" button.
-3. A dialog box will open asking you to choose the type of application. We are looking at a website here, so select "Website"
-4. In the dialog box, enter a descriptive name for your new application. For example: *XMPie Xbliffer*. Then click "Create New Facebook App ID".
-6. Choose a category according to what best fits your website. Keep the "Is this a testing app of another app?" button to "no". Then click "Create App ID". After a few moments the application is ready. You can provide Facebook some information about your application in the opened webpage, and follow the quick start, or just click "Skip Quick Start" at the top to get to the application details page.
+3. In the dialog box, enter a descriptive name for your new application. For example: *XMPie Xbliffer*. Then click "Create App ID".
+4. On the sidebar select Settings > Basic, and then click + Add Platform at the bottom of the page.  
+A dialog box opens asking you to choose the type of application. Select Website. 
+5. Add the site URL, and then click Save Changes. 
 
 One more thing you must do is register a domain to associate with the App ID. This should be the same domain from which you will launch the website.
-
-To do this start from the application webpage, which you either received when you finished creating the new application, or by going to [https://developers.facebook.com/apps/](https://developers.facebook.com/apps/) and selecting your application. Then click the "Settings" tab on the left side tab list.
 
 The browser window should look like this:
 ![](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/facebookRegistration.png)

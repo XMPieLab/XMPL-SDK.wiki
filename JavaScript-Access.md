@@ -128,6 +128,7 @@ From version 1.9.1 and above there are 2 new callback functions:
 ##Example
 The following is a complete example of how this is done.
 The below code checks the gender ADOR and navigate accordingly.
+Notice: ng-app should be on html tag (not on body tag) when using xmplOnReady()
 
 **index.html**
 ````html

@@ -79,6 +79,7 @@ Requires XES version 3.5 and above. Assign each link a tracking name in order to
 ````html
 <a xmp-tracking-action="ViewInBrowser" href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````
+Link tags can include the numbers 0–9, the letters A–Z (both uppercase and lowercase), hyphens (-) and underscores (_).
 Spaces and special characters are not allowed in the value of the xmp-tracking-action.
 
 #### Disable Link Tracking

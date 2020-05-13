@@ -75,7 +75,7 @@ Create a link to an address supplied by an ADOR.
 ````
 
 #### Link Tracking Name
-Requires XES version 3.5 and above. Assign each link a tracking name in order to easily identify specific links in your email. Tracking data can be retrieved from the Tracking database.
+Requires XES version 3.5 and above. Circle automatically assigns each link a tracking name. If you wish you may define your own tracking name in order to easily identify specific links in your email. 
 ````html
 <a xmp-tracking-action="ViewInBrowser" href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````

@@ -439,6 +439,20 @@ trackEvent(
     [inRunWhenFailed])`
 ````
 
+````javascript
+var pageName = 'Tracking page'; 
+var actionName = 'load page'; 
+res.trackEvent(actionName, { 
+	sync: true, 
+	recipientID: res.recipientID, 
+	properties: res.addDefaultTrackingParameters({ 
+		PageName: pageName, 
+		ActionName: actionName, 
+		ActionParams: new Date().getTime(), 
+	}) 
+}); 
+````
+
 **Parameters**:
 - `inEventType`: event type.
 - `inOptions`: [optional,null] Options object contain extra data about the event and `access` data. Its members can be:
@@ -578,58 +592,3 @@ Change the subscription status for the recipient. Provide the recipient ID and w
 #Debugging
 `xmpResource` provides `debug` and `error` methods which work similar to the ones that browser provide. The main difference is that `debug` will log messages when `debugEnabled` was set to true on `xmpResource`.
 
-# Extra Circle Token
-
-For some methods it is required that the access token defined in the access object is built in this manner:
-
-````javascript
-accessToken = circleToken__originalAccessToken
-````
-
-Quite simply - the access token retrieved from the xmpcfg configuration needs a little extra in the form of `circleToken` which should be pre-pended to it and double underscored separate between them.
-
-Retrieving a circle token requires that you make a REST call to Circle API (not XMPL server!) that involve a circle user login. In return you will get the circle token that you can use with the special methods as an extra to the access token.
-
-The REST call should be to the URL : *CIRCLE_API_BASE_URL/v1/system/login*
-where *CIRCLE_API_BASE_URL* is the base API URL for circle.
-It should be with **POST** method and should have the following body:
-
-````javascript
-{
-    UserName:CIRCLE_USER,
-    UserPassword:CIRCLE_PASSWORD
-}
-````
-
-The return result, if login is successful, looks like this:
-
-````javascript
-{
-   Value: THE_CIRCLE_TOKEN
-}
-````
-
-Take this result, perform URI decoding on it (long story), and you can now prepend it to the access token.
-
-It is important to note that is *perfectly* ok to prepend the circle token also to methods that *don't* require it. They will simply ignore it. That's why you don't have to delve on which methods require it, and which do not, if you happen to have it.
-
-The circle token is temporary and will be expired in around an hour. If you plan a prolonged usage and want to avoid another login, use the refresh API for circle.   
-The URL for it is *CIRCLE_API_BASE_URL/v1/system/renewlogin*
-
-It should be with **POST** method and should have the following body:
-
-````javascript
-{
-    securityToken:CURRENT_CIRCLE_TOKEN
-}
-````
-
-The result, if refresh is successful, would be:
-
-````javascript
-{
-    Value: THE_NEW_CIRCLE_TOKEN
-}
-````
-
-Again, you should URI-decode it to use it with the access token.

@@ -33,8 +33,6 @@
 
 **[[Social Media Tags]]**  
 
-**[[XMPL Controllers]]**  
-
 
 **[Corporate Website](https://github.com/XMPieLab/XMPL-SDK/wiki/Corporate-Websites)**
 

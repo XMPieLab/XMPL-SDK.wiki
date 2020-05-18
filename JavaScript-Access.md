@@ -111,7 +111,7 @@ Also in these cases you can to run `login` and ask it to decipher the recipient 
 
 # Access the XMPL Controller
 
-Let's say you have an XMPL page, and you have some JavaScript code that should access this controller for its `xmp` structure (for details, see [XMPL Controllers](https://github.com/XMPieLab/XMPL-SDK/wiki/XMPL-Controllers#the-xmp-data-structure)). The XMPL library provides a driver for the controllers, and you should be able to initialize it with a controller as follows:
+Let's say you have an XMPL page, and you have some JavaScript code that should access this controller for its `xmp` structure. The XMPL library provides a driver for the controllers, and you should be able to initialize it with a controller as follows:
 
 ````javascript
 new xmpControllerDriver(

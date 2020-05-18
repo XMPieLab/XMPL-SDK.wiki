@@ -84,7 +84,7 @@ Note that initially (As the page loads) the access data contains only the `url` 
 ````javascript
 getRecipientADORs(
     inRecipientID,
-    [inOptions],
+    inOptions,
     [inRunWhenSuccess],
     [inRunWhenFailed])`
 ````
@@ -94,6 +94,19 @@ getRecipientADORs(
 - `inOptions`: options object. See below for details
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
+
+````javascript
+var inOptions = { 
+	access : {  
+		url: 'YYYYY', 
+		accessToken: 'XXXXX',  
+		serviceToken: 'ZZZZZ' 
+	}, 
+	adors: ['firstName', 'lastName', 'Age'], 
+	resolved : ['Gender'], 
+	async: true/false 
+} 
+````
 
 **Return value**:    
 a Promise object containing a key value mapping where the key is the ADOR name, and the value is the result. For example:
@@ -122,19 +135,6 @@ later that ID may be requeried mutliple times with `getRecipientQueryStatus`. 		
 * `login` [optional] - login data, for login + query
 * `resolved` [optional] - array of ador names. Adors in this list should go through asset resolving. Note that it may be that 'resolved' will appear but 'adors' will not
 * `noCache` [optional] - boolean. don't use cache for this retrieve
-
-````javascript
-var inOptions = { 
-	access : {  
-		url: 'YYYYY', 
-		accessToken: 'XXXXX',  
-		serviceToken: 'ZZZZZ' 
-	}, 
-	adors: ['firstName', 'lastName', 'Age'], 
-	resolved : ['Gender'], 
-	async: true/false 
-} 
-````
 
 returned result, if non-async, is a dictionary of key-value, where a key is ADOR name, and value is the ADOR value. If async, will return job id, status, and if done, also the dictionary with key-value providing the ADOR names/values.
 

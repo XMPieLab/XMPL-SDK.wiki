@@ -14,14 +14,21 @@ In the following section we will see how this works.
 To get the services of XMPL, the `xmpResource` service, from plain JavaScript, just include the `xmp.min.js` and use the `xmpResourceDriver` class. You can see an example of how to use it in [nonAngular.html](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/nonAngular.html#L22):
 
 ````html
-<script>
-    var res = new xmpResourceDriver({configuration:xmpcfg},true,true);
-    res.ready(function(){
-    	res.getRecipientADORs(
-                res.recipientID,
-                null,
-                function(data){$('#txtArea').val(JSON.stringify(data))});
-    });
+<script> 
+	var xmplOnReady = function () { 
+		var res = new xmpResourceDriver({ configuration: xmpcfg }, true, true); 
+		res.ready(function () { 
+			var inOptions = { 
+				adors: ['firstName', 'lastName', 'Gender', 'Age'], 
+			} 
+			res.getRecipientADORs(res.recipientID, inOptions, 
+				function (data) { 
+					$('#txtArea').val(JSON.stringify(data)) 
+				} 
+			); 
+		}); 
+	} 
+</script> 
 ....
 ````	
 

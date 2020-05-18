@@ -45,9 +45,7 @@ The `url` member holds the address of the XMPL server, more precisely its REST s
 
 You can get a definition of the access object to use for your project from Circle. Download an `xmpcfg.js` file from Circle as explained [here](https://github.com/XMPieLab/XMPL-SDK/wiki/Getting-Started#2-download-the-configuration-file) and open it in a text editor to review the `url` and `accessToken`.
 
-Looking into `xmpcfg.js` you will see that `serviceToken` is missing. `serviceToken` is not initially provided. It is something that you get by making a first login call to `xmpResource`. Prior to using any other method of `xmpResource` in a page you must call its `login` method, to retrieve a `serviceToken`. Then set this token as the `serviceToken` member of the access data object, and you are ready to make other calls.
-
-Another note. For some methods (where specified) your `accessToken` member is not just the identifier provided in the `xmpcfg.js` file. Rather, to make the call you are required to also prefix the access token with a temporary `circle` token that is dependent on a user login. This is not the case for most methods, and is explained below in [Extra Circle token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token).
+Looking into `xmpcfg.js` you will see that `serviceToken` is missing. `serviceToken` is not initially provided. It is something that you get by making a first login call to `xmpResource`.
 
 #Configuration and Properties
 	
@@ -78,47 +76,7 @@ Any of the initial configuration options becomes a member of the same name of `x
 The `xmpResource` methods carry out some data retrieve or manipulation over the data at the remote server. Using an underlying AngularJS `resource` object, They are all performing asynchronous HTTP calls (at least by default) and return *promise* objects. If you are familiar with Angular JS *promise* objects, you can use the result like you do with other *promise* objects. In addition any such method accepts callback for both success and failure scenarios, and allow you to implement using the call result in this manner instead of *promises*.
 
 All methods require the existence of access data, either as a default defined in `xmpResource.access` member (which you setup through `config` or directly on the member) OR that you passed to the method as an option.
-Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining it with `login` to save the need for two calls - but other cases **require** an initial call to login. Important - call `login` only once. When you already have the `serviceToken` then for the page session it is no longer required to make another call.
-
-##Login 
-
-**Prototype**: 
-````javascript
-login(
-    [inChachedServiceToken],
-    [inCachedRID],
-    [inWithRIDDeciphering],
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inChachedServiceToken`: [optional, null] A cached service token from a previous call to login (made in a previous page), server may return it if not expired 
-- `inCachedRID`: [optional, null] A cached recipient ID from a previous call to login (made in a previous page), if passed then RID deciphering will use it as the returned RID in case one cannot be deciphered from the URL
-- `inWithRIDDeciphering`: [optional, false], Boolean, determining whether login should try to decipher a recipient ID from the page URL in addition to returning the service Token. This is good for pages using URLs in the form of XMPie page URLs, in which case the call can retrieve the intended recipient ID.
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used for the login instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object with the following members:
-````javascript
-{
-    serviceToken:the_service_token,
-    recipientID:the_recipient_id
-} 
-````
-
-`serviceToken` has the fresh service token, that should be added to the access object.
-`recipientID` has the recipient ID in case `inWithRIDDeciphering` is true.
-
-**Description**:      
-Login is the first call to the service, aiming to get a service token.
-In addition, if passing a site URL it can retrieve a recipient ID from it, if formed like XMPie purls.
-The method accepts previous cached RID and service token - pass null if there's no such cache. `inWithRIDDeciphering` will tell the method to ask for RID deciphering from the current site url. Pass false if you don't want such deciphering - do that, as the server will fail if the URL misfits.
-
-For the sake of convenience, `xmpResoruce.access.serviceToken` is set with the retrieved token. This will allow calling	later methods without having to pass it in the options structure (as is the case for service URL and access token which are normally	configured in the initial configure method).
+Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining it with `login` to save the need for two calls
 
 #Get Recipient Data
 ##getRecipientADORs
@@ -133,7 +91,7 @@ getRecipientADORs(
 
 **Parameters**:
 - `inRecipientID`: The recipient ID of the recipient for whom to get the ADORs
-- `inOptions`: [optional, null] options object. See below for details
+- `inOptions`: options object. See below for details
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
 
@@ -158,13 +116,25 @@ The result returns `first name` and `last name` ADORs, which are regular values,
 getRecipientADORs requests ADOR values for `inRecipientID` per the `inOptions` options structure provided.
 options may have:    
 * `access` [optional] - access data for the call. If null will use the service default.
-* `adors` [optional] - array of requested ADORs. if not provided, all ADORs will be retrieved
+* `adors` - array of requested ADORs.
 * `async` [optional] - if not passed, a result is returned that when complete will have the recipient data key/value object. if true, an async request will start a query job on the server, and return with a job ID. 
 later that ID may be requeried mutliple times with `getRecipientQueryStatus`. 					`getRecipientQueryStatus` will return a status. when the status is ready it will also return the key value pair that are the recipient values for the ADORs list.
 * `login` [optional] - login data, for login + query
 * `resolved` [optional] - array of ador names. Adors in this list should go through asset resolving. Note that it may be that 'resolved' will appear but 'adors' will not
 * `noCache` [optional] - boolean. don't use cache for this retrieve
-* `idIsIndex` [optional] - boolean. Notes that the recipient ID passed is actually not its ID, but rather its index in the arbitrary collection of recipients. This should be used for simple iterations, from 0 to the recipients count which can be retrieved through `getRecipientsCount`.
+
+````javascript
+var inOptions = { 
+	access : {  
+		url: 'YYYYY', 
+		accessToken: 'XXXXX',  
+		serviceToken: 'ZZZZZ' 
+	}, 
+	adors: ['firstName', 'lastName', 'Age'], 
+	resolved : ['Gender'], 
+	async: true/false 
+} 
+````
 
 returned result, if non-async, is a dictionary of key-value, where a key is ADOR name, and value is the ADOR value. If async, will return job id, status, and if done, also the dictionary with key-value providing the ADOR names/values.
 
@@ -217,33 +187,6 @@ When using this form of login the return result will be an object with two membe
 
 * `result` - ADORs collection.
 
-##getRecipientsCount
-**Prototype**: 
-````javascript
-getRecipientsCount(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing a single `result` member with the recipients count, for example:
-
-````javascript
-{
-    result:30
-}
-````
-
-**Description**:   
-
-Retrieve the number of recipients for the project. 
-
 ##getRecipientQueryStatus
 **Prototype**: 
 ````javascript
@@ -295,187 +238,6 @@ After receiving an ADOR value that is an asset name from `getRecipientADORs` you
 #Getting Project Data
 The following methods provide information about the project which is not related to a particular recipient - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
-##getSchema
-**Prototype**: 
-````javascript
-getSchema(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing the project schema, example:
-
-````javascript
-{
-    "adors":[
-       {"name":"first name","type":"text","io":2},
-       {"name":"last name","type":"text","io":2},
-       {"name":"email","type":"text","io":2},
-       {"name":"siteProfileImg","type":"image","io":0},
-       {"name":"siteIntroductionText","type":"text file"},
-       {"name":"isStudent", "type":"visibility","io":2},
-       {"name":"facebook", "type":"link"},
-       {"name":"courses", "type":"table",
-              "columns":[
-                     {"name":"name","type":"text"},
-                     {"name":"hours","type":"text"}
-              ]},
-]}
-````
-The return object contains a single entry named "adors" that has the adors for the plan. It is an array ordered per the plan ADORs order. Each item defines a single ADOR in a descriptor object that has the following fields:
-- `name`: name of the ADOR
-- `type`: type of ADOR. can be one of - `text`, `image`, `text file`, `style`, `visibility`, `table`, `link`
-- `io`: read/write aspects for ADOR. 0 means ready only, 1 means write only, 2 means both read and write. if omitted, the default is 0.
-- `columns`: for table ADORs only. an array of ADORs that form the table columns.
-
-**Description**:       
-
-Retrieve the plan schema, list of ADORs. These ADORs can be used for retrieving recipient data.
-
-##getDocuments
-**Prototype**: 
-````javascript
-getDocuments(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing a list of documents available for PDF generation, where the key is the document ID and value contains informative data, currently just the label for the document. For example:
-
-````javascript
-{
-    "1":{
-        "label":"welcome.indd"
-    },
-    "2":{
-        "label":"thankyou.indd",
-    }
-}
-````
-
-**Description**:      
-Retrieve a list of documents that are available for generation of PDF documents. You can start such generation by calling `startGenerationJob` with the desired document ID and a recipient ID to personalize this document for.
-
-##getEmailTouchpoints
-**Prototype**: 
-````javascript
-getEmailTouchpoints(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing a list of email touch-points for the project. You can use these touch-points for sending emails via `sendEmail`. For example,
-
-````javascript
-{
-	"E4":{
-		"label":"recipient details update"
-	},
-	"E5":{
-		"label":"new recipient administrator notification"
-	}
-}
-
-````
-
-The keys for the return values are email touchpoint IDs. the values are descriptor objects that provide the label for the touchpoint.
-
-**Description**:      
-Retrieve a list of available email toucpoints for this project for. You can use the IDs as input parameters for `sendEmail` to send emails (!).
-
-##getEmailDocuments
-**Prototype**: 
-````javascript
-getEmailDocuments(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing a list of email documents for the project (text and html files). This has meaning mainly if you wish to download and upload them later, as emails themselves are sent through email touch points, and not documents. An example for such return value:
-
-````javascript
-{
-    "1":{
-        "label":"newcustomer.htm",
-        "type":"htm"
-    },
-    "2":{
-        "label":"existingcustomer.htm",
-        "type":"htm"
-    },
-    "3":{
-        "label":"customer.txt",
-        "type":"txt"
-    }
-}
-````
-
-The keys for the return values are email document IDs. the values are descriptor objects that provide the label for the document and its type - either `txt` or `htm`.
-
-**Description**:      
-Retrieve a list of email documents. Later usage of those documents is a bit outside of the scope of the `xmpResource` service, and revolves mainly around editing these documents. The rest of the editing workflow should be done, currently, using the REST protocol of XMPL directly rather than relying on `xmpResource` services.
-
-It is required to call this method with an extra circle token as the access token. Read [Extra Circle Token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
-
-##getEmailFooters
-**Prototype**: 
-````javascript
-getEmailFooters(
-    [inOptions],
-    [inRunWhenSuccess],
-    [inRunWhenFailed])`
-````
-
-**Parameters**:
-- `inIndex`: [number], a recipient index, per an arbitrary order of the recipient list, that you want to return the recipient ID for.
-- `inOptions`: [optional,null] Options object can contains a single `access` member which may be used instead of the default pre-configured access object.
-- `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
-- `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
-
-**Return value**:    
-a Promise object containing data about the configured email footers for email documents as defined in the project. For example:
-
-````javascript
-{
-    "htm" : "<div>…..</div”,
-    "txt" : "UNSUBSCRIBE\nIf you do not wish….."
-}
-````
-The result object contains at most two keys - `htm` and `txt` - where each value is the footer to place in emails of that type (meaning - either html or text).
-
-**Description**:   
-Retrieve email footers defined for this project. This has to do mainly with applications looking to edit email documents and allow placing the pre-defined email footers as the project user intended them to be.
-
-It is required to call this method with an extra circle token as the access token. Read [Extra Circle Token](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference#extra-circle-token) for details.
-
 #Changing Recipient Data
 
 ##saveRecipientADORs
@@ -487,6 +249,20 @@ saveRecipientADORs(
     [inOptions],
     [inRunWhenSuccess],
     [inRunWhenFailed])`
+````
+
+````javascript
+res.saveRecipientADORs(res.recipientID, adors, 
+{ 
+	retrieveADORs: ['firstName', 'lastName', 'Gender', 'Age'], 
+	resolvedADORs: [] 
+}, 
+function (data) { 
+	$('#result').text(data.firstName + ' ' + data.lastName + ' successfully updated'); 
+}, 
+function (data) { 
+	$('#result').text('Something went wrong'); 
+}); 
 ````
 
 **Parameters**:
@@ -514,6 +290,24 @@ addRecipient(
     [inRunWhenFailed])`
 ````
 
+````javascript
+res.addRecipient({ 
+	adors: { 
+		firstName: firstname, 
+		lastName: lastname, 
+		Gender: gender, 
+		Age: age 
+	}, 
+	retrieveADORs: ['firstName', 'lastName', 'Gender', 'Age'], 
+	resolvedADORs: [] 
+}, 
+function(data) { 
+	$('#result').text(result.values.firstName + ' ' + result.values.lastName + ' successfully added'); 
+}, 
+function(data) { 
+	$('#result').text('Something went wrong'); 
+}); 
+````
 **Parameters**:
 - `inOptions`: Options object is mandatory this time containing the data of the recipient and other fields. `inOptions` has the following keys:
   - `adors` - key value object defining the ADOR names and values that serve as the new recipient initial values.

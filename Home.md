@@ -27,7 +27,6 @@ To learn how to use the various library features, use these links:
 * [[Refer a Friend]]. Create pages that enable recipients to refer others to your site.
 * [[Social Media Tags]]. Add social media sharing to your webpage.
 * [[Web Analytics]]. Gather information about user interaction with the site.
-* [[XMPL Services]]. Learn how to use XMPL services in your page code.
 * [[JavaScript Access]]. Access the XMPL services and controller data from your JavaScript code.
 * [[PDF on Demand]]. Add automatically-generated personalized PDFs to your webpage.
 * [[Triggered Emails]]. Set up automatic email sending triggered by click events, form submits or page load events.

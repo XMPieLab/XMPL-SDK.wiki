@@ -37,8 +37,6 @@
 **[Corporate Website](https://github.com/XMPieLab/XMPL-SDK/wiki/Corporate-Websites)**
 
 
-**[[XMPL Services]]**
-
 **[[JavaScript Access]]**  
 
 **[[XMPL Library Infrastructure]]**  

@@ -1,3 +1,9 @@
+### May 26, 2020
+
+Corrected: Corrected examples and samples.
+
+Added: Auto-naming email links...
+
 ### May 19, 2019
 
 Added: XMPL 3.1, [Triggered External Touchpoint](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#triggered-touchpoint)

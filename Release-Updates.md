@@ -2,7 +2,7 @@
 
 Corrected: Corrected examples and samples.
 
-Added: Auto-naming email links...
+Added: Auto-naming email links. [See topic] (https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
 
 ### May 19, 2019
 

@@ -2,6 +2,9 @@
 
 Corrected: Corrected examples and samples.
 
+In [JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access), the example for getting XMPL ADORs has been updated in the “Access the XMPL Services in a Non-XMPL Page” section.
+
+
 Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
 
 ### May 19, 2019

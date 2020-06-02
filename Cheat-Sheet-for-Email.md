@@ -79,7 +79,7 @@ Requires XES version 3.5 and above. Circle automatically assigns each link a tra
 ````html
 <a xmp-tracking-action="ViewInBrowser" href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````
-Link tags can include the numbers 0–9, the letters A–Z (both uppercase and lowercase), hyphens (-) and underscores (_).
+Link tags can include the numbers 0–9, the letters A–Z (both uppercase and lowercase, English only), hyphens (-) and underscores (_).
 Spaces and special characters are not allowed.
 
 #### Disable Link Tracking

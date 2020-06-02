@@ -1,5 +1,7 @@
 ### May 26, 2020
 
+Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
+
 Corrected: Corrected examples and samples.
 
 * In the [JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access) page, the example for getting XMPL ADORs has been updated in the [Access the XMPL Services in a Non-XMPL Page”](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-services-in-a-non-xmpl-page) section.
@@ -9,8 +11,6 @@ Corrected: Corrected examples and samples.
 * All files of the [Getting Started Site](https://github.com/XMPieLab/XMPL-SDK/tree/master/Getting%20Started%20Site) project have been updated.
 
 * All [Sample Site](https://github.com/XMPieLab/XMPL-SDK/tree/master/Sample%20Site) examples have been updated.
-
-Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
 
 ### May 19, 2019
 

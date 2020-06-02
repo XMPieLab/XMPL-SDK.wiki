@@ -6,6 +6,7 @@ Corrected: Corrected examples and samples.
 
 * In the [xmpResource Reference](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference) page, examples were added for the following methods: saveRecipientADORs, addRecipient, trackEvent.
 
+* All files of the [Getting Started Site](https://github.com/XMPieLab/XMPL-SDK/tree/master/Getting%20Started%20Site) project have been updated.
 
 Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
 

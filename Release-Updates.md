@@ -1,11 +1,10 @@
 ### May 26, 2020
 
 Corrected: Corrected examples and samples.
-*
-In the [JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access) page, the example for getting XMPL ADORs has been updated in the [Access the XMPL Services in a Non-XMPL Page”](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-services-in-a-non-xmpl-page) section.
 
-*
-In the [xmpResource Reference](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference) page, examples were added for the following methods: saveRecipientADORs, addRecipient, trackEvent.
+* In the [JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access) page, the example for getting XMPL ADORs has been updated in the [Access the XMPL Services in a Non-XMPL Page”](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-services-in-a-non-xmpl-page) section.
+
+* In the [xmpResource Reference](https://github.com/XMPieLab/XMPL-SDK/wiki/xmpResource-Reference) page, examples were added for the following methods: saveRecipientADORs, addRecipient, trackEvent.
 
 
 Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)

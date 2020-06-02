@@ -1,7 +1,7 @@
 ### May 26, 2020
 
 Corrected: Corrected examples and samples.
-
+* Bullet list
 In the [JavaScript Access](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access) page, the example for getting XMPL ADORs has been updated in the [Access the XMPL Services in a Non-XMPL Page”](https://github.com/XMPieLab/XMPL-SDK/wiki/JavaScript-Access#access-the-xmpl-services-in-a-non-xmpl-page) section.
 
 

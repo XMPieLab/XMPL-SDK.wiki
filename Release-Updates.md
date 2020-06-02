@@ -8,6 +8,8 @@ Corrected: Corrected examples and samples.
 
 * All files of the [Getting Started Site](https://github.com/XMPieLab/XMPL-SDK/tree/master/Getting%20Started%20Site) project have been updated.
 
+* All [Sample Site](https://github.com/XMPieLab/XMPL-SDK/tree/master/Sample%20Site) examples have been updated.
+
 Added: [Auto-naming email links](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Email#link-tracking-name)
 
 ### May 19, 2019

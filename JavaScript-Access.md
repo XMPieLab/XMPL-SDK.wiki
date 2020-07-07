@@ -125,7 +125,6 @@ Simple! Just pass the jQuery object on which the controller is set up, and you c
 2. `scope` - the controller AngularJS scope. You can use it to make *calls* to the controller methods.
 
 It is important to note that you should run this type of code from $(document).ready or later, so that jQuery will already be loaded and functional.
-You can find an example of this usage in the JavaScript sample that shows how to access one controller data from another: [sampleParent.js](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/js/sampleParent.js#L51).
 
 From version 1.9.1 and above there are 2 new callback functions:
 - angularComponenetsOnReady is a variable that will be used by a user who develop customized script and defined new directive, controller or new angular applicaton on top of xmp.app application, will be be fired once angular xmp.app modules are ready

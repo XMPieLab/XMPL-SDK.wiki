@@ -30,11 +30,15 @@ About HTML email testing: After defining the HTML email body, you can test the H
 
 
 #### Graphic (Image)
-Using assets:
+Using graphic assets and a Graphic ADOR:
 ````html
 <img xmp-image-asset="xmp.r.MyAdor"/>  
 ````
-
+Using a URL in Text ADOR:
+````html
+<img xmp-image-asset="xmp.r.MyAdor"/>
+<img src="{{xmp.r.MyAdor}}"/>
+````
 
 #### Style 
 To switch the class of an HTML element based on the Style ADOR, have the Style ADOR return the value of the desired class.  In the example below ````MaleStyle```` or ````FemaleStyle```` or ````NoGenderStyle```` are the value set for the Style ADOR.  Set the ````xmp-class```` to the ADOR.  Note that email supports only class selectors (no expressions). 

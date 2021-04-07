@@ -53,6 +53,11 @@ There are three ways of representing an ADOR.  The third notation can be used on
 {{xmp.r.MyTextAdor}}
 ````
 
+#### XMPieRecipientKey ADOR
+
+````html
+{{xmp.r.XMPieRecipientKey}}
+````
 
 #### Graphic (Image)
 Using assets:

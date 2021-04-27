@@ -1,4 +1,4 @@
-#Anonymous Controller
+# Anonymous Controller
 An anonymous controller is used for web pages that are generic -- that are not aware of the recipient visiting them.    Note that during the visit of an anonymous controller the recipient might be revealed (by registration of the recipient, or by passing the recipient as a parameter from an external source).  Once the recipient is identified the page becomes a personalized page. This is commonly used in corporate websites.
 
 #Corporate Website
@@ -29,7 +29,7 @@ The following methods and attributes add the corporate website functionality to 
 4. `rememberRecipient()` - manually force the controller to register the current recipient in the cookie (instead of using xmp-remember-recipient).
 
 
-#Conditional Rendering
+# Conditional Rendering
 Sometimes you need to toggle the behavior based on whether the user is still anonymous or has identified.  In the former case there is no RecipientID, while in the latter there is.  This section will explain how to do just that.
 
 You can define that a generic image will be showed for anonymous user and a uImage will be shown for identified users.  You can also define to show the generic while the uImage has not loaded yet (it loads asynchronously).

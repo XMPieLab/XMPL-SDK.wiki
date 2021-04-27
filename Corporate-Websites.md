@@ -1,7 +1,7 @@
 # Anonymous Controller
 An anonymous controller is used for web pages that are generic -- that are not aware of the recipient visiting them.    Note that during the visit of an anonymous controller the recipient might be revealed (by registration of the recipient, or by passing the recipient as a parameter from an external source).  Once the recipient is identified the page becomes a personalized page. This is commonly used in corporate websites.
 
-#Corporate Website
+# Corporate Website
 The following methods and attributes add the corporate website functionality to the anonymous controller.
 
 1. `xmp-remember-recipient` – if set, after xmp-register the recipient is stored in a cookie, and following visits to the page will remember the recipient and show personalized info.
@@ -45,5 +45,5 @@ You can use similar expressions to control the style.  In the example below the 
 ng-style="!!xmp.recipientID && xmp.status.r.MyAdor=== 'loaded' && {'color':'white'}"
 ````
 
-#WordPress
+# WordPress
 Your website is on WordPress?  You might consider the open source project that enables XMPL in wordpress. See: [XMPL-Wordpress](https://github.com/XMPieLab/XMPL-Wordpress/wiki)

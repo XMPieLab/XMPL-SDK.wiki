@@ -2,9 +2,9 @@ We have an exciting campaign, with flashing graphics and astounding interactivit
 
 We now need to analyze it. For example, we want to learn how many people reached the important pages and what did they do on them; does user behavior differ according to age group; do certain users want to receive a specific type of offering, while others a different one. 
 
-We can perform such analysis using XMPie's Marketing Console application, and the ability of XMPL-based sites to gather information.
+We can perform such analysis using XMPie's Circle Analytics, and the ability of XMPL-based sites to gather information.
 
-Performing analysis with XMPie's Marketing Console is very useful because you can use all the information from the user database. This means presenting it in reports as well as making queries based on it. This is a result of having the recipient data available *in addition* to the website behavior data.
+Performing analysis with XMPie's Circle Analytic is very useful because you can use all the information from the user database. This means presenting it in reports as well as making queries based on it. This is a result of having the recipient data available *in addition* to the website behavior data.
 
 In this entry we will discuss how to gather website behavior data in order to generate interesting reports.
 
@@ -13,6 +13,7 @@ The options for tracking are as follows:
 1. Track page entry and exit.
 2. Track success and failure to submit update, registration and referral forms.
 3. Track interaction with various page elements.
+4. Track source and media.
 
 An example page that utilized most of the tracking options is [**"update.html"**](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/update.html).
 
@@ -83,3 +84,13 @@ The value for the `xmp-tracking-action` has three parameters separated by a comm
 1. The first parameter has the action name for tracking. It is a logical name for the action. If omitted (attribute has an empty value), XMPL will use a logical name for the element, such as `Checkbox` if the element is a checkbox, or `Textbox` if the element is a text box.
 2. The second parameter defines the event type name. This is a generic logical name for the type of event that occurred. If omitted, the default event name will be `Performed Action`, unless the element on which the attribute is placed is an anchor (`a` element), in which case the name will be `Navigated`.
 3. The third parameter is another optional parameter that provides a miscellaneous parameter. It can help you further separate different activities on the page. If omitted, null is passed for this parameter tracking action.
+
+# Tracking Source and Media in the Web URL
+Circle Web analytics can be enhanced by tracking the source and media performance for referring traffic to the website. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation) and the media is the type of touchpoint media (e.g., email, SMS, webpage, social media, print document's QR Code). To track such information, include these parameters in the web URL: xmpmedia for the media type and xmpsrc for the name. Alternatively, if you have PersonalEffect 10.2 or later, you can use web ADORs which automatically include these parameters in the web URL.
+
+Examples:
+````html
+https://mycompanydomain.com/mycampaign?xmpmedia=Email&xmpsrc=E1-Invitiation
+https://mycompanydomain.com/mycampaign?xmpmedia=Social&xmpsrc=Facebook
+https://mycompanydomain.com/mycampaign?rid=MyRecipientKey&xmpmedia=Web&xmpsrc=CompanySite
+````

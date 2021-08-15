@@ -45,6 +45,7 @@ To use a custom failure page add xmp-failure-url="error.html" to the list of att
 
 # Web URL Source and Media Parameters
 Web analytics can be enhanced by tracking the source and media performance for referring traffic to the website. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation) and the media is the type of touchpoint media (e.g., email, SMS, webpage, social media, print document's QR Code). To track such information, include these parameters in the web URL: xmpmedia for the media type and xmpsrc for the name. Alternatively, if you have PersonalEffect 10.2 or later, you can use web ADORs which automatically include these parameters in the web URL.
+
 Examples:
 ````html
 https://mycompanydomain.com/mycampaign?xmpmedia=Email&xmpsrc=E1-Invitiation

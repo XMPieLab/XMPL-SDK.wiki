@@ -86,7 +86,7 @@ The value for the `xmp-tracking-action` has three parameters separated by a comm
 3. The third parameter is another optional parameter that provides a miscellaneous parameter. It can help you further separate different activities on the page. If omitted, null is passed for this parameter tracking action.
 
 # Tracking Source and Media in the Web URL
-Circle Web analytics can be enhanced by tracking the source and media performance for referring traffic to the website. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation) and the media is the type of touchpoint media (e.g., email, SMS, webpage, social media, print document's QR Code). 
+Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your media performed best. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code). 
 
 To track such information, include these parameters in the web URL: `xmpmedia` for the media type and `xmpsrc` for the name. Alternatively, if you have PersonalEffect 10.2 or later, you can use web ADORs which automatically include these parameters in the web URL.
 

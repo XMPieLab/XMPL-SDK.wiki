@@ -4,7 +4,7 @@ We now need to analyze it. For example, we want to learn how many people reached
 
 We can perform such analysis using XMPie's Circle Analytics, and the ability of XMPL-based sites to gather information.
 
-Performing analysis with XMPie's Circle Analytic is very useful because you can use all the information from the user database. This means presenting it in reports. This is a result of having the recipient data available *in addition* to the website behavior data.
+Performing analysis with XMPie's Circle Analytics is very useful because you can use all the information from the user database. This means presenting it in reports. This is a result of having the recipient data available *in addition* to the website behavior data.
 
 In this entry we will discuss how to gather website behavior data in order to generate interesting reports.
 
@@ -85,14 +85,25 @@ The value for the `xmp-tracking-action` has three parameters separated by a comm
 2. The second parameter defines the event type name. This is a generic logical name for the type of event that occurred. If omitted, the default event name will be `Performed Action`, unless the element on which the attribute is placed is an anchor (`a` element), in which case the name will be `Navigated`.
 3. The third parameter is another optional parameter that provides a miscellaneous parameter. It can help you further separate different activities on the page. If omitted, null is passed for this parameter tracking action.
 
-# Tracking Source and Media in the Web URL
-Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your media performed best. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code). 
+# Tracking Referral Source and Media
+Circle Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your campaign touchpoints, or media performed best. For example, the source could be the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code). 
 
-To track such information, include these parameters in the web URL: `xmpmedia` for the media type and `xmpsrc` for the name. Alternatively, if you have PersonalEffect 10.2 or later, you can use web ADORs which automatically include these parameters in the web URL.
+![Alt](https://github.com/xmpieLab/XMPL-SDK/blob/master/Images/CircleAnalyticsReferrals.jpg "Referral source and media shown in Circle Web Analytics")
+
+If you have PersonalEffect 10.2 or later, you can use Web ADORs (shown below in the Circle Email Editor) which are created automatically and will include referral tracking parameters in the web URL by default. 
+
+![Alt](https://github.com/xmpieLab/XMPL-SDK/blob/master/Images/pe10WebAdors.jpg "Special Web ADORs shown in the Circle Email Editor")
+
+If you do not yet have PersonalEffect 10.2 or later, you can still track the referral source and media information by including these parameters in the web URL: `xmpmedia` for the media type and `xmpsrc` for the name. 
 
 Examples:
 ````html
-https://mycompanydomain.com/mycampaign?xmpmedia=Email&xmpsrc=E1-Invitiation
-https://mycompanydomain.com/mycampaign?xmpmedia=Social&xmpsrc=Facebook
-https://mycompanydomain.com/mycampaign?rid=MyRecipientKey&xmpmedia=Web&xmpsrc=CompanySite
+https://mycompanydomain.com/mycampaign/MyRecipientKey?xmpmedia=SocialMedia&xmpsrc=Facebook
+https://mycompanydomain.com/mycampaign/index.html?rid=MyRecipientKey&xmpmedia=Web&xmpsrc=CompanySite
+https://mycompanydomain.com/mycampaign?xmpsrc=E1
 ````
+
+Notes:
+* The parameters can be added to friendly or unfriendly URLs
+* If you are using the Circle Touchpoint ID, you only need to add the `xmpsrc` parameter. The media is automatically identified by the touchpoint type.
+* Custom values can be added for either source or media parameters. For example `SocialMedia` shown in the above Circle Analytics image does not correspond to a Circle Touchpoint media type.

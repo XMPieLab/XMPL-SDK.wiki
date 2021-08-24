@@ -43,18 +43,6 @@ YOUR PERSONAL CONTENT HERE
 
 To use a custom failure page add xmp-failure-url="error.html" to the list of attributes, where error.html is your failure page.
 
-# Web URL Source and Media Parameters
-Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your media performed best. The source is the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code). 
-
-To track such information, include these parameters in the web URL: `xmpmedia` for the media type and `xmpsrc` for the name. Alternatively, if you have PersonalEffect 10.2 or later, you can use web ADORs which automatically include these parameters in the web URL.
-
-Examples:
-````html
-https://mycompanydomain.com/mycampaign?xmpmedia=Email&xmpsrc=E1-Invitiation
-https://mycompanydomain.com/mycampaign?xmpmedia=Social&xmpsrc=Facebook
-https://mycompanydomain.com/mycampaign?rid=MyRecipientKey&xmpmedia=Web&xmpsrc=CompanySite
-````
-
 # ADORs
 #### Text 
 There are three ways of representing an ADOR.  The third notation can be used only if the ADOR name consists only of alpha numeric ascii characters.
@@ -120,7 +108,6 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 <a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>
 ````
 
-
 #### Table ADOR
 ````html
 <table>
@@ -142,6 +129,22 @@ Or
     </li>
 </ul>
 ````
+
+# Website Referral Source and Media Parameters
+Circle Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your campaign touchpoints, or media performed best. For example, the source could be the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code).
+
+Tracking the media and source of the website visit is achieve by using URL parameters: `xmpmedia` for the media type and `xmpsrc` for the name.
+
+If you have PersonalEffect 10.2 or later, you can use Special Web ADORs that are created automatically and will include referral tracking parameters in the web URL by default. Alternatively, you can manually add parameters to the URL.
+
+Examples:
+````html
+https://mycompanydomain.com/mycampaign/MyRecipientKey?xmpmedia=SocialMedia&xmpsrc=Facebook
+https://mycompanydomain.com/mycampaign/index.html?rid=MyRecipientKey&xmpmedia=Web&xmpsrc=CompanySite
+https://mycompanydomain.com/mycampaign?xmpsrc=E1
+````
+
+For more information about Web Analytics and the referral source and media parameters, refer to [Web Analytics](https://github.com/XMPieLab/XMPL-SDK/wiki/Web-Analytics).
 
 # Update
 ````html

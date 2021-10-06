@@ -270,6 +270,8 @@ To trigger a touchpoint on page load, use ````xmp-success-trigger````
 	  xmp-success-trigger="E3">
 ````
 
+**Note:** The value of `xmp-tracking-page-name` can include the numbers 0–9, the letters A–Z (both uppercase and lowercase, English only), hyphens (-), underscores (_) and spaces.  Special characters are not allowed.
+
 To trigger a touchpoint on clicking a button, use ````xmp-clicked-trigger````
 ````html
 <button xmp-clicked-trigger="E2">I Like! </button>
@@ -282,8 +284,6 @@ xmp-success-trigger="E1,E2,X1"
 ````html
 xmp-clicked-trigger="X3,X4"
 ````
-
-**Note:** The value of `xmp-tracking-page-name` can include the numbers 0–9, the letters A–Z (both uppercase and lowercase, English only), hyphens (-), underscores (_) and spaces.  Special characters are not allowed.
 
 **Note:** A prerequisite for external touchpoint is XMPL 3.1. In every webpage that uses an external touchpoint, make sure that the library references in the head tag refer to XMPL **3.1**. 
 

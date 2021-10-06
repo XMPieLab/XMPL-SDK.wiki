@@ -41,6 +41,8 @@ YOUR PERSONAL CONTENT HERE
 </body>
 ````
 
+Note: The value of xmp-tracking-page-name can include the numbers 0–9, the letters A–Z (both uppercase and lowercase, English only), hyphens (-), underscores (_) and spaces.  Special characters are not allowed.
+
 To use a custom failure page add xmp-failure-url="error.html" to the list of attributes, where error.html is your failure page.
 
 # ADORs

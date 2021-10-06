@@ -283,6 +283,8 @@ xmp-success-trigger="E1,E2,X1"
 xmp-clicked-trigger="X3,X4"
 ````
 
+**Note:** The value of `xmp-tracking-page-name` can include the numbers 0–9, the letters A–Z (both uppercase and lowercase, English only), hyphens (-), underscores (_) and spaces.  Special characters are not allowed.
+
 **Note:** A prerequisite for external touchpoint is XMPL 3.1. In every webpage that uses an external touchpoint, make sure that the library references in the head tag refer to XMPL **3.1**. 
 
 #### Deprecated directives

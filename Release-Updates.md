@@ -1,8 +1,8 @@
 ### January 9, 2022
 
-Added: [Call to Action (CTA)](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters).
+Added: 
  
-Ability to tag an important action/link as a CTA (e.g., xmp-tracking-action="form submitted:CTA")
+Ability to tag an important action/link as a [Call to Action (CTA)](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters) e.g., xmp-tracking-action="form submitted:CTA"
 
 ### August 15, 2021
 

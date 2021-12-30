@@ -6,7 +6,7 @@
 
 ## General
 
-**[Release Updates (15-Aug-2021)](https://github.com/XMPieLab/XMPL-SDK/wiki/Release-Updates)**
+**[Release Updates (9-Jan-2022)](https://github.com/XMPieLab/XMPL-SDK/wiki/Release-Updates)**
 
 **[[Home]]**
 

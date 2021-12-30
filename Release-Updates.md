@@ -1,3 +1,7 @@
+### January 9, 2022
+
+Added: Ability to tag important actions/links as the Call to Action (CTA) [Call to Action](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters)
+
 ### August 15, 2021
 
 Added: [Website Referral Source and Media Parameters](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters)

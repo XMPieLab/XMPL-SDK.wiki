@@ -100,6 +100,7 @@ Show a tag only if the expression is true:
 Create a link to an address supplied by an ADOR.
 ````html
 <a xmp-href="{{xmp.r['Blog']}}">users blog</a>
+<a xmp-href="{{xmp.r['Suppliers']}}" xmp-tracking-action="List of Suppliers:CTA">List of Suppliers</a>
 ````
 
 #### PDF on Demand
@@ -108,6 +109,7 @@ The PDF on Demand shows the data available at the time the link in the webpage w
 ````html
 <a xmp-href="{{xmp.r['XMPie.PDF.P1']}}">View the PDF</a>
 <a xmp-href="{{xmp.r['XMPie.PDF.P2']}}">Get your coupons</a>
+<a xmp-href="{{xmp.r['XMPie.PDF.P3']}}" xmp-tracking-action="Get your ticket:CTA" target="_blank">Get your ticket</a>
 ````
 
 #### Table ADOR

@@ -161,7 +161,7 @@ For more information about Web Analytics and the referral source and media param
 			  <option value="Evoque">Evoque</option>
 			</select>
 		<input class="btn-primary" type="submit" 
-                       value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
+                       value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted:CTA">
 	</form> 
 ````
 
@@ -242,7 +242,7 @@ Note how the css and the various validations are integrated into the form.
 				</div>
 
         <input class="btn btn-default" type="submit"  ng-disabled="form.$invalid"
-			value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted">
+			value="save" xmp-success-url="thanks.html" xmp-tracking-action="form submitted:CTA">
     </form> 
 
 ````
@@ -256,7 +256,7 @@ To trigger an email or external touchpoint on submitting a form, use ````xmp-suc
 <form xmp-update>
   Email: <input type="text" xmp-write-ador="xmp.r.Email"><br/>
   <input class="btn-primary" type="submit" 
-      value="Update" xmp-tracking-action="form submitted" 
+      value="Update" xmp-tracking-action="form submitted:CTA" 
       xmp-success-trigger="E1">
 </form> 
 ````

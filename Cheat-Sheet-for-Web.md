@@ -99,7 +99,7 @@ Show a tag only if the expression is true:
 #### Link
 Create a link to an address supplied by an ADOR.
 ````html
-<a xmp-href="{{xmp.r['Blog']}}">users blog</a>
+<a xmp-href="{{xmp.r['Blog']}}"> xmp-tracking-action="Blog">Go to my blog</a>
 <a xmp-href="{{xmp.r['Suppliers']}}" xmp-tracking-action="List of Suppliers:CTA">List of Suppliers</a>
 ````
 

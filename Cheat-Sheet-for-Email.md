@@ -27,8 +27,6 @@ About HTML email testing: After defining the HTML email body, you can test the H
 {{xmp.r.XMPieRecipientKey}}
 ````
 
-
-
 #### Graphic (Image)
 Using graphic assets and a Graphic ADOR:
 ````html
@@ -41,7 +39,7 @@ Using a URL in Text ADOR:
 ````
 
 #### Style 
-To switch the class of an HTML element based on the Style ADOR, have the Style ADOR return the value of the desired class.  In the example below ````MaleStyle```` or ````FemaleStyle```` or ````NoGenderStyle```` are the value set for the Style ADOR.  Set the ````xmp-class```` to the ADOR.  Note that email supports only class selectors (no expressions). 
+Emails sent with XMPie Email Services (XES) can contain Style ADORs. To switch the class of an HTML element based on the Style ADOR, have the Style ADOR return the value of the desired class.  In the example below ````MaleStyle```` or ````FemaleStyle```` or ````NoGenderStyle```` are the value set for the Style ADOR.  Set the ````xmp-class```` to the ADOR.  Note that email supports only class selectors (no expressions). 
 ````html
 <html>
 <head>
@@ -58,10 +56,8 @@ To switch the class of an HTML element based on the Style ADOR, have the Style A
 </body>
 ````
 
-
-
 #### Visibility 
-Visibility can be used on either div or span tags. The ADOR must by a Visibility ADOR, and the value can only be true or false. Expressions are not allowed.
+Emails sent with XMPie Email Services (XES) can contain Visibility ADORs. Visibility can be used on either div or span tags. The ADOR must by a Visibility ADOR, and the value can only be true or false. Expressions are not allowed.
 ````html
 <div xmp-show="xmp.r['IsStudent']">Show if IsStudent is 'true'.
 </div>
@@ -95,10 +91,10 @@ Note that "1" indicates no tracking and it is not a customizable value.
 
 #### View in Browser
 
+An automated "View in Browser" link can be added to emails sent with XMPie Email Services (XES). By default the link will be available for 30 days.
 ````html
 <a xmp-href="{{XMPie.Email.ViewInBrowser}}">View in browser</a>
 ````
-
 
 #### XMPie RURL
 
@@ -142,6 +138,8 @@ The PDF on Demand shows the data available at the time the email was sent.
 
 #### Table ADOR
 
+Emails sent with XMPie Email Services (XES) can contain HTML tables:
+
 ````html
 <table>
    <tr>
@@ -174,6 +172,8 @@ Same as with HTML.
 
 #### Visibility
 
+Text emails sent with XMPie Email Services (XES) can contain Visibility ADORs:
+
 ````html
 <text xmp-show="AdorName1">Lorem Ipsum.</text>
 ````
@@ -186,6 +186,8 @@ Not supported in Text emails.
 Not supported in Text emails.
 
 #### Table ADOR
+
+Text emails sent with XMPie Email Services (XES) can include Table ADORs to create space- or tab-separated lists:
 
 ````html
 <text xmp-repeat="Department in xmp.r.Departments">

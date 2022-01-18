@@ -102,6 +102,7 @@ Create a link to an address supplied by an ADOR.
 <a xmp-href="{{xmp.r['Blog']}}"> xmp-tracking-action="Blog">Go to my blog</a>
 <a xmp-href="{{xmp.r['Suppliers']}}" xmp-tracking-action="List of Suppliers:CTA">List of Suppliers</a>
 ````
+Note that clicks of links and buttons can be tracked in Circle Analytics by adding the xmp-tracking-action="" parameter to the tag. If your page has many links and buttons to track, you can add ":CTA" to the end of the action name on the button or link which is the page's main Call To Action. In Circle Analytics you can then choose to report on clicks of all page links, or on only the main Call To Action.
 
 #### PDF on Demand
 Create a link to a PDF on Demand touchpoint.

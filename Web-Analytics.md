@@ -78,14 +78,15 @@ You can also use this parameter to determine the event type that will be registe
 <input type="text" 
        xmp-write-ador="xmp.r['First Name']"  
        size="30" 
-       xmp-tracking-action="first name edited,value edited,hello world">
+       xmp-tracking-action="first name edited,value edited,hello world:CTA">
 ````
 
-The value for the `xmp-tracking-action` has three parameters separated by a comma:
+The value for the `xmp-tracking-action` has three parameters separated by a comma, and an optional parameter at the end `:CTA` to identify the action as the primary call to action on the page:
 
 1. The first parameter has the action name for tracking. It is a logical name for the action. If omitted (attribute has an empty value), XMPL will use a logical name for the element, such as `Checkbox` if the element is a checkbox, or `Textbox` if the element is a text box.
 2. The second parameter defines the event type name. This is a generic logical name for the type of event that occurred. If omitted, the default event name will be `Performed Action`, unless the element on which the attribute is placed is an anchor (`a` element), in which case the name will be `Navigated`.
 3. The third parameter is another optional parameter that provides a miscellaneous parameter. It can help you further separate different activities on the page. If omitted, null is passed for this parameter tracking action.
+4. Adding `:CTA` to the end of the xmp-tracking-action will identify the action as the main call to action on the page. While your web page can have many links and buttons that you are tracking, usually, the page will have one main purpose or call to action. For example, to get the customer to buy a product, register to attend an event, or to download a brochure. In Circle Analytics you can then choose to report on clicks of all page links, or on only the main Call To Action.
 
 # Tracking Referral Source and Media
 Circle Web analytics can be enhanced by tracking the source which referred traffic to the website, so that you can assess which of your campaign touchpoints, or media performed best. For example, the source could be the touchpoint from which the web URL is clicked in order to arrive at the website (e.g., E1-Invitation), and the media is the type of touchpoint media (email, SMS, webpage, social media, print document's QR Code). 

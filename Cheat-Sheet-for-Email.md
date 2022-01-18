@@ -89,6 +89,10 @@ Requires XES version 3.5 and above. If tracking email activity is enabled, all l
 ````
 Note that "1" indicates no tracking and it is not a customizable value.
 
+#### Link source and media tracking ####
+Circle Web Analytics can be used to track the source and media of links that lead customers to personalized web pages. Circle Email Touchpoints will automatically add source and media parameters that will be used for tracking. If desired, you can override the default settings. For more information, refer to the [Cheat Sheet for Web](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters).
+
+
 #### View in Browser
 
 An automated "View in Browser" link can be added to emails sent with XMPie Email Services (XES). By default the link will be available for 30 days.

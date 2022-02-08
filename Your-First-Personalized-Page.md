@@ -90,8 +90,8 @@ You may, though, use the literal access method we saw earlier for text ADORs to 
 The bottom of the body contains references to scripts used by the webpage:
 
 ````html
-    <script src="./deps/jquery/jquery-1.10.2.min.js"></script>
-    <script src="./deps/xmp/js/xmp.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/js/xmp.min.js"></script>
     <script src="./xmpcfg.js"></script>
 ````
 

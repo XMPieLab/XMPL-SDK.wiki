@@ -85,7 +85,7 @@ The `MainImage` ADOR is used as the value of an `xmp-image-asset` attribute of a
 
 You may, though, use the literal access method we saw earlier for text ADORs to set the `src` attribute of an image. This is useful if you want to show a different website image per the viewing recipient. As opposed to that, `xmp-image-asset` is used specifically for assets that are hosted on the uProduce server.
 
-##Scripts
+## Scripts
 
 The bottom of the body contains references to scripts used by the webpage:
 

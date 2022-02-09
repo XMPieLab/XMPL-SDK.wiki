@@ -88,6 +88,7 @@ At first, you will see nothing. You will have to add a Recipient ID to the file 
 In the address bar of the browser change "index.html" to "index.html?rid=Jane.Jones" and press Enter. 
 The web page should now look like this:    
 ![HelloWorld](https://raw.githubusercontent.com/XMPieLab/XMPL-SDK/master/Images/HelloWorld.png)
+![Screenshot_1](https://user-images.githubusercontent.com/55182060/153208674-33ee2a49-43c2-40fa-b106-bf5f62b43c77.jpg)
 
 You can see other personalized pages by providing a different recipient ID. Try for example
 "index.html?rid=Mike.McAndrews" or "index.html?rid=Gina.Green"

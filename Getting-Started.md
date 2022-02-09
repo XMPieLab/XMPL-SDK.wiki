@@ -69,16 +69,15 @@ Create an 'index.html' file and paste into it the following code:
 	<meta charset="utf-8">
 	<title>Sample Recipient Page</title>
 	<link href="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/css/xmp.css" rel="stylesheet" media="screen">
-        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-  	<script src="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/js/xmp.min.js"></script>
-	<script src="./xmpcfg.js"></script>
 </head>
 <body>
 	<div ng-controller="XMPPersonalizedPage" xmp-cloak>
 		<div>hello {{xmp.r['First Name']}} {{xmp.r['Last Name']}}</div>
-		<div><img xmp-image-asset="xmp.r['MainImage']"/></div>
+		<div><img xmp-image-asset="xmp.r['MyImage']"/></div>
 	</div>
-
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  	<script src="https://ajax.xmcircle.com/ajax/libs/xmpl/3.1.4/xmp/js/xmp.min.js"></script>
+	<script src="./xmpcfg.js"></script>
 </body>
 </html>
 ````

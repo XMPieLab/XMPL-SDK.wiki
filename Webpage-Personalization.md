@@ -66,7 +66,7 @@ Variable images can either come from the uProduce server, as assets, or reside o
 
 ````html
 <!-- fetching an asset from the server -->
-<img xmp-image-asset="xmp.r['MainImage']"/>
+<img xmp-image-asset="xmp.r['MyImage']"/>
 <!-- fetching an asset from the site images folder, using the ADOR to determine the value -->
 <img xmp-src="images/{{xmp.r['Image2']}}"/>
 ````

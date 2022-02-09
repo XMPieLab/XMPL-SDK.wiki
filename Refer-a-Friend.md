@@ -26,11 +26,6 @@ The following is an example of a simple refer form:
                                 xmp-write-ador="xmp.referredRecipient['Last Name']"  
                                 size="30">
         </li>
-        <li>
-	    Email : <input type="text" 
-                                xmp-write-ador="xmp.referredRecipient['Email']"  
-                                size="30">
-        </li>
     </ul>	        		
     <input type="submit" value="save">
 </form>				

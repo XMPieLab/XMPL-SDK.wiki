@@ -198,7 +198,7 @@ Add `xmp-failure-ng` to run javascript code upon successful completion of the ac
 
 The attribute value should be javascript code to run (similarly to the `ng-click` attribute).
 
-#Tracking
+# Tracking
 
 ### xmp-tracking-page-name
 

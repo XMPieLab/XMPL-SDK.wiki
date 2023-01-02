@@ -1,4 +1,4 @@
-**Attention: A new generation of XMPL, [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki), is now available.**
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 The following provides a full reference for all markup that you can add to your webpage when including XMPL.
 

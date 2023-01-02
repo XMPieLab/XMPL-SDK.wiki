@@ -1,3 +1,5 @@
+### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 This page contains a range of code samples that demonstrate different form field validation techniques available with XMPL.
 
 # Input type='text'

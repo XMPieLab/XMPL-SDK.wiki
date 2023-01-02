@@ -1,4 +1,4 @@
-### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 The following tutorial will take you through the basics of creating a personalized webpage with XMPL.
 The tutorial uses materials which can be downloaded from [this link](https://github.com/XMPieLab/uCreateXMJS-SDK/zipball/master).

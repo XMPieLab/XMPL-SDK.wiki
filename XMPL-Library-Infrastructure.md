@@ -1,3 +1,5 @@
+### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 This entry discusses two elements of a personalized site that are required for its setup:
 * the XMPL library
 * the xmpcfg.js configuration file

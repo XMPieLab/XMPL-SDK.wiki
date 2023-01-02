@@ -1,3 +1,5 @@
+### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 Let's go a little bit into how an XMPL page receives and updates its data and how do the HTML directives work.
 
 

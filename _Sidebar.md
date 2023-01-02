@@ -3,7 +3,7 @@
 
 
 ##
-XMPL-NG is now available in Beta. Contact product@xmcircle.com to join the Beta.
+**NOTE:** XMPL-NG is now available in Beta. Contact product@xmcircle.com to join the Beta.
 ##
 
 ## General

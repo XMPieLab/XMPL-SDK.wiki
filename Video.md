@@ -1,4 +1,4 @@
-### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 In order to use an ADOR in a video tag add 
 ````ng-if```` and ````ng-src```` with ````| xmpTrustUrl```` as shown in this example:

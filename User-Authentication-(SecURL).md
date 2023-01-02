@@ -1,3 +1,5 @@
+### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 User Authentication protects unauthorized users from accessing private recipient information which is stored in ADORs.
 
 User Authentication is used to increase online security. Protecting your Personalized URLs (PURLs) in this way is an important step towards GDPR compliance, and is typically used in conjunction with HTTPS and SecureID.

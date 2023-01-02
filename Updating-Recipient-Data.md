@@ -1,3 +1,5 @@
+### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 In this entry we will look into the options for updating recipient data with XMPL tags.
 
 Two methods are available:    

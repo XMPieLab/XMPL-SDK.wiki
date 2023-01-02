@@ -2,9 +2,8 @@
 ![](https://cdn1.iconfinder.com/data/icons/hawcons/32/698627-icon-111-search-24.png)**
 
 
-##
-## **XMPL-NG Beta is here!** 
 
+## **XMPL-NG Beta is here!** 
 [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
 Contact product@xmcircle.com to join the Beta.
 ##

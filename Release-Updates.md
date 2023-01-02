@@ -1,3 +1,7 @@
+### January 15,2023
+
+[XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+
 ### January 9, 2022
 
 Added: Ability to tag an important action/link as a [Call to Action (CTA)](https://github.com/XMPieLab/XMPL-SDK/wiki/Cheat-Sheet-for-Web#website-referral-source-and-media-parameters) by appending ":CTA" to the xmp-tracing-action name. 

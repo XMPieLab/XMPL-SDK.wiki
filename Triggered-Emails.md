@@ -1,4 +1,4 @@
-### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 You can have the XMPie system send emails as a response to events that occur on your XMPL webpage. For example, when a person submits a registration form you can trigger an email that will be sent to your site administrator; or you can send a thank you email when someone submits a refer-a-friend form, to thank them for recommending the site to their friend.
 

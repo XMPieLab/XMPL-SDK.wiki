@@ -1,4 +1,4 @@
-### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 One method of adding new recipients to your database is by providing a registration page through which new viewers can register themselves and become recipients.
 

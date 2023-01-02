@@ -1,4 +1,4 @@
-### Attention: [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
+**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
 
 XMPL provides the ability to extend your recipient base by creating pages that allow an existing recipient to recommend the company, site or product to a friend.
      

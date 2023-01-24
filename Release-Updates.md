@@ -1,4 +1,4 @@
-### January 15,2023
+### January 22,2023
 
 [XMPL-NG (Beta)](https://github.com/XMPieLab/XMPL-NG/wiki) is now available. 
 Contact [product@xmcircle.com](mailto:product@xmcircle.com) to join the Beta.

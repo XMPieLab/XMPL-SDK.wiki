@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 Let's go a little bit into how an XMPL page receives and updates its data and how do the HTML directives work.
 

@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 In this entry we will look into a basic personalized page. To set it up review the [[Getting Started]] entry. The webpage can be also found [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Getting%20Started%20Site/index.html).
 

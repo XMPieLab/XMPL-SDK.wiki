@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 In order to ensure that the recipient is remembered when he/she opens a different page or reopens the site, the browser saves the current recipient ID in cookies. 
 If you want to insert or work with multiple recipients in the same browser, you can clear browser cookies using one the following ways:

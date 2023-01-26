@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 This page contains a range of code samples that demonstrate different form field validation techniques available with XMPL.
 

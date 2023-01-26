@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 This page acts as a quick reminder for the email creation workflow, and as a source for code snippets which can be easily copied and pasted.
 

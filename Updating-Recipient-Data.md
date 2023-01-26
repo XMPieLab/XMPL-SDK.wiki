@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 In this entry we will look into the options for updating recipient data with XMPL tags.
 

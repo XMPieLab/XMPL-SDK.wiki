@@ -3,12 +3,11 @@
 ![](https://cdn1.iconfinder.com/data/icons/hawcons/32/698627-icon-111-search-24.png)**
 
 
+## XMPL V3
 
 
 >**New!!** Take a look at [XMPL V5 Beta](https://github.com/XMPieLab/XMPL-NG)
 
-
-## XMPL V3
 
 **[Release Updates (22-Jan-2022)](https://github.com/XMPieLab/XMPL-SDK/wiki/Release-Updates)**
 

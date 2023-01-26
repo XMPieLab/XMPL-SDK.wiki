@@ -1,4 +1,6 @@
-**Attention: A new generation of XMPL is now available. See [XMPL-NG](https://github.com/XMPieLab/XMPL-NG/wiki).**
+>You're currently viewing **XMPL V3**
+
+>Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
 By default, all errors are displayed to the user in a full error page.
 To control the error display on the page, use ````xmp-failure-js```` on the form, with ````XMPLLastHttpError```` in the javascript function, and ````xmp-prevent-default-error-handle```` to the body tag.

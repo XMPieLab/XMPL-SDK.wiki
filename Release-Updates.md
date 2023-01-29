@@ -1,7 +1,6 @@
 ### January 22,2023
 
-[XMPL V5 (Beta)](https://github.com/XMPieLab/XMPL-V5/wiki) is now available. Feedback is welcome! <br />
-Contact [product@xmcircle.com](mailto:product@xmcircle.com)
+[XMPL V5 (Beta)](https://github.com/XMPieLab/XMPL-V5/wiki) is now available. Feedback is welcome! Contact [product@xmcircle.com](mailto:product@xmcircle.com)
 
 ### January 9, 2022
 

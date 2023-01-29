@@ -1,6 +1,6 @@
 ### January 22,2023
 
-[XMPL V5 (Beta)](https://github.com/XMPieLab/XMPL-V5/wiki) is now available.The main benefit is that this library works in any Javascript library including Angular and React. Since it's in beta, your feedback is welcome! Contact [product@xmcircle.com](mailto:product@xmcircle.com).
+[XMPL V5 (Beta)](https://github.com/XMPieLab/XMPL-V5/wiki) is now available. The main benefit is that this library works in any Javascript library including Angular and React. Since it's in beta, your feedback is welcome! Contact [product@xmcircle.com](mailto:product@xmcircle.com).
 
 ### January 9, 2022
 

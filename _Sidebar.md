@@ -6,7 +6,7 @@
 ## XMPL V3
 
 
->**New!!** Take a look at [XMPL V5 Beta](https://github.com/XMPieLab/XMPL-V5)
+>**New!!** Take a look at [XMPL V5 Beta](https://github.com/XMPieLab/XMPL-V5/wiki)
 
 
 **[Release Updates (22-Jan-2022)](https://github.com/XMPieLab/XMPL-SDK/wiki/Release-Updates)**

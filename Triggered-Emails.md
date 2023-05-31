@@ -33,34 +33,3 @@ The value of the attribute should be either one of the following:
 1. A single ID of a touchpoint, for example "E1". This will cause the email identified by this touchpoint ID to be sent.
 2. A comma separated list of touchpoint IDs, for example "E1,E2". This will cause the all emails with the IDs to be sent.
 3. The ID or IDs can be not of touchpoints, but rather of email configurations, which are defined by xmp-email elements. We will discuss this later.
-
-# Shared Email Configurations
-
-If you are triggering the sending of emails from multiple areas on the page, and would like to share common configurations, you can define `xmp-email` elements and use their IDs instead of an email touchpoint. You can see an example usage [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L28).
-
-The `xmp-email` element can have all the customization attributes discussed above. In addition, it MUST have two other attributes:
-
-- `id` - The configuration ID. This will be used instead of a touchpoint ID as the value of `xmp-success-trigger` or `xmp-clicked-trigger` to denote that the email should be sent according to this configuration.
-- `xmp-touchpoint` - touchpoint ID to use for sending emails.
-
-The following is an example definition of `xmp-email`:
-
-````html
-<xmp-email id="customE4"
-       xmp-touchpoint="E4"
-	   xmp-subject="update for  {{xmp.recipientID}} successful"
-	   xmp-to="admin@xmpie_service.com"
-/>
-````
-
-The configuration uses touchpoint `E4`, and defines customization for the subject of the email and the target email address. It's ID is `customE4`. This email is intended to be sent to the site administrator when a new person registers.
-
-Usage for this configuration is defined in the registration form, which can be found [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L14):
-
-````html
- <form xmp-update xmp-success-trigger="customE4" xmp-success-url="index.html">
-````
-
-`xmp-success-trigger` uses `customE4` as its value, which means that the sent email will be according to the configuration defined in the email configuration with `customE4` id.
-
-Note that you need to use the same attribute to define reference to an email configuration or to a touchpoint ID. First the email configurations are checked for the referred ID. If there is no match, it is assumed that this is a touchpoint ID.

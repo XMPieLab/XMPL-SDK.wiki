@@ -34,25 +34,6 @@ The value of the attribute should be either one of the following:
 2. A comma separated list of touchpoint IDs, for example "E1,E2". This will cause the all emails with the IDs to be sent.
 3. The ID or IDs can be not of touchpoints, but rather of email configurations, which are defined by xmp-email elements. We will discuss this later.
 
-# Customizing the Email Touchpoints
-
-In addition to just indicating the email touchpoint that you want to be sent, you can also define other properties of the email, using other attributes on top of `xmp-clicked-trigger` or `xmp-success-trigger`. For example, using the attribute `xmp-from` on the same node you can determine the from email address of the email. 
-Attributes that you will not define will take their defaults from the touchpoint definition.    
-The following provides a full list of the attributes that you can use:
-
-- `xmp-subject` - email subject
-- `xmp-from` - from email address
-- `xmp-from-name` - from display name
-- `xmp-reply-to` - reply to email address
-- `xmp-to` - to email address
-- `xmp-to-name` - to display name
-- `xmp-cc` - cc email address
-- `xmp-cc-name` - cc display name
-- `xmp-bcc` - bcc email address
-- `xmp-bcc-name` - bcc display name
-
-You can provide values to these attribute that are either constants like `me@example.com`, or expressions that rely on the `xmp` data structure, like `update for  {{xmp.recipientID}} successful` for xmp-subject, or `{{xmp.r["First Name"]}}` for `xmp-to-name`.
-
 # Shared Email Configurations
 
 If you are triggering the sending of emails from multiple areas on the page, and would like to share common configurations, you can define `xmp-email` elements and use their IDs instead of an email touchpoint. You can see an example usage [here](https://github.com/XMPieLab/XMPL-SDK/blob/master/Sample%20Site/updateWithEmail.html#L28).

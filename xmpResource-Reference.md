@@ -142,7 +142,7 @@ later that ID may be requeried mutliple times with `getRecipientQueryStatus`. 		
 
 returned result, if non-async, is a dictionary of key-value, where a key is ADOR name, and value is the ADOR value. If async, will return job id, status, and if done, also the dictionary with key-value providing the ADOR names/values.
 
-####uImage
+#### uImage
 
 Note that in case of ADORs that are implemented as uImage, the return value will not be a string, but rather an object defining	an async job, like this:    
 ````javascript
@@ -244,7 +244,7 @@ The following methods provide information about the project which is not related
 
 # Changing Recipient Data
 
-##saveRecipientADORs
+## saveRecipientADORs
 **Prototype**: 
 ````javascript
 saveRecipientADORs(
@@ -285,7 +285,7 @@ a Promise object containing a key value map of ADOR values, like the case of `ge
 A method for setting ADOR values for a recipient. Provide recipient ID, ADOR names and values to set the new values.   
 You can optionally pass ADOR names to retrieve post the setting via `inOptions.retrieveADORS` and `inOptions.resolvedADORs`.
 
-##addRecipient
+## addRecipient
 **Prototype**: 
 ````javascript
 addRecipient(
@@ -338,8 +338,8 @@ a Promise object containing the new recipient ID (as `recipientID`) and ADOR val
 **Description**:   
 Create a new recipient. Provide the new recipient values in `inOptions.adors` as an object of properties where keys are ADOR names and values are the ADOR values. Optionally also provide ADORs to retrieve after the recipient insertion. Returns the new recipient ID and calculated ADOR values post insertion.
 
-#Tracking
-##trackEvent
+# Tracking
+## trackEvent
 **Prototype**: 
 ````javascript
 trackEvent(
@@ -409,7 +409,7 @@ xmpResource.trackEvent(
 
 Note how the `properties` member is the result of calling `addDefaultTrackingParameters` for the user set parameters.
 
-##addDefaultTrackingParameters
+## addDefaultTrackingParameters
 **Prototype**: 
 ````javascript
 addDefaultTrackingParameters(inProperties)
@@ -436,8 +436,8 @@ Use `addDefaultTrackingParameters` as part of calling `trackEvent` to fill up so
 - IsLandingPage, (indication for landing page)
 - Java Enabled, (javascript enabled on page. true)
 
-#Email	
-##sendEmail
+# Email	
+## sendEmail
 **Prototype**: 
 ````javascript
 sendEmail(
@@ -452,7 +452,6 @@ sendEmail(
 - `inOptions`: options object containing data for sending the email. The following members are available:
   - `recipientID`: recipient ID to send the email to.
   - `access`: optional. access object to override the default `xmpResource` access.
-  - `customizations`: optional object containing customization values for aspects of the email. See below for details.
 - `inRunWhenSuccess`: [optional, null], callback to call on success. `inRunWhenSuccess(result,httpResponseHeaders)`
 - `inRunWhenFailed`: [optional,null], callback to call on failure. `inRunWhenFailed(httpResponse)`
 
@@ -461,21 +460,9 @@ a Promise object containing an undefined value.
 
 **Description**:   
 Use this method to send emails according to a touchpoint and recipient ID.  
-You can customize several aspects of the email, this way overriding the default definitions for the touchpoint. The following members are available in `inOptions.customizations`:
-
-- `xmpSubject` – the subject to provide with this email
-- `xmpFrom` -  the email “from” email address
-- `xmpFromName` – the email “from” field display name
-- `xmpReplyTo` – the reply-to address for this email
-- `xmpTo` -  the email “to” email address
-- `xmpToName` – the email “to” field display name
-- `xmpCc` - the email “cc” email address
-- `xmpCcName` - the email “cc” field display name
-- `xmpBcc` - the email “bcc” email address
-- `xmpBccName` - the email “bcc” field display name
 
 
-##changeUnsubscribeStatus
+## changeUnsubscribeStatus
 **Prototype**: 
 ````javascript
 changeUnsubscribeStatus(
@@ -499,6 +486,6 @@ A promise object with undefined value.
 **Description**:   
 Change the subscription status for the recipient. Provide the recipient ID and whether the person should be unsubscribed (true) or re-subscribed (false).
 
-#Debugging
+# Debugging
 `xmpResource` provides `debug` and `error` methods which work similar to the ones that browser provide. The main difference is that `debug` will log messages when `debugEnabled` was set to true on `xmpResource`.
 

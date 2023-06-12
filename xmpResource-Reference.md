@@ -4,7 +4,7 @@
 
 The following is a complete reference to the `xmpResoruce` service provided with XMPL. You can use this service for implementing activities around the project data within AngularJS or Javascript, such as retrieving the ADOR information for a recipient, adding new recipients, sending emails, etc.
 
-#Setup
+# Setup
 
 This section discusses setup in an Angular JS environment.
 For a plain JavaScript, non angular setup, refer to [[JavaScript Access]].
@@ -26,7 +26,7 @@ myApp.controller('aController',
 }]);
 ````
 
-#The Access Object
+# The Access Object
 
 To carry out the `xmpResource` tasks, it must have a connection to a certain XMPL server and in it to a certain project (campaign). There are two ways to pass connection data to `xmpResource`:
 
@@ -51,7 +51,7 @@ You can get a definition of the access object to use for your project from Circl
 
 Looking into `xmpcfg.js` you will see that `serviceToken` is missing. `serviceToken` is not initially provided. It is something that you get by making a first login call to `xmpResource`.
 
-#Configuration and Properties
+# Configuration and Properties
 	
 `xmpResource` allows for an optional configuration. You can configure it in your module definition, using the `config` method of an AngularJS module. For example, the following configures default access data per the `xmpcfg.access` object defined in xmpcfg.js:
 
@@ -75,15 +75,15 @@ Other members that can be set at configuration time in the same manner are:
 
 Any of the initial configuration options becomes a member of the same name of `xmpResource` that you can access and modify at any later time.
 
-#Methods
+# Methods
 
 The `xmpResource` methods carry out some data retrieve or manipulation over the data at the remote server. Using an underlying AngularJS `resource` object, They are all performing asynchronous HTTP calls (at least by default) and return *promise* objects. If you are familiar with Angular JS *promise* objects, you can use the result like you do with other *promise* objects. In addition any such method accepts callback for both success and failure scenarios, and allow you to implement using the call result in this manner instead of *promises*.
 
 All methods require the existence of access data, either as a default defined in `xmpResource.access` member (which you setup through `config` or directly on the member) OR that you passed to the method as an option.
 Note that initially (As the page loads) the access data contains only the `url` member and the `accessToken`. You must add a `serviceToken` member with the result of a call to the `login` method of `xmpResource`. There is a shortcut for `getRecipientADORs` call that allows combining it with `login` to save the need for two calls
 
-#Get Recipient Data
-##getRecipientADORs
+# Get Recipient Data
+## getRecipientADORs
 **Prototype**: 
 ````javascript
 getRecipientADORs(
@@ -191,7 +191,7 @@ When using this form of login the return result will be an object with two membe
 
 * `result` - ADORs collection.
 
-##getRecipientQueryStatus
+## getRecipientQueryStatus
 **Prototype**: 
 ````javascript
 getRecipientQueryStatus(
@@ -221,7 +221,7 @@ a Promise object containing a the status, and possibly values for the query:
 
 Initially the call to `getRecipientADORs` will return a result that is the same as the one for `getRecipientQueryStatus` including the job ID to start tracking, unless the status is already no longer *no progress*. Then make occasional calls to `getRecipientQueryStatus` to get the status of the job. When finally the status equals 0 (done success) there will be another field named `values` with the ADOR values as a key value object. final status of 1 means failure.
 
-##getAssetFetchingURL
+## getAssetFetchingURL
 **Prototype**: 
 ````javascript
 getAssetFetchingURL(
@@ -239,10 +239,10 @@ A URL for the asset named.
 **Description**:      
 After receiving an ADOR value that is an asset name from `getRecipientADORs` you will want to be able to fetch the asset. Use this method to get a URL that you can use as source for this asset, for using in your page, for example as an `src` attribute for an `img` element or for Ajax getting.
 
-#Getting Project Data
+# Getting Project Data
 The following methods provide information about the project which is not related to a particular recipient - such as the plan schema, documents available for PDF generation, email documents and touch-points etc.
 
-#Changing Recipient Data
+# Changing Recipient Data
 
 ##saveRecipientADORs
 **Prototype**: 

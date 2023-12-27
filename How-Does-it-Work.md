@@ -16,6 +16,8 @@ The XMPL page access to the uProduce server is mediated by an XMPL server, which
 
 The REST services provide all functionality that is available to an XMPL site. In fact, you can access the REST layer directly, independently of XMPL, which simply provides Javascript and HTML add-ons on top of it.
 
+>Important: XMPL websites are hosted on the XMPL web server, a publicly accessible server via the internet. Therefore, any static files (HTML, PDF, images, etc.) which you upload as part of your website are also publicly accessible. It is highly recommended that you do not store confidential or sensitive data on the XMPL server. 
+
 # XMPL `xmpResource`
 
 The `xmpResource` object is an AngularJS service that implements multiple functions, matching the REST services. 

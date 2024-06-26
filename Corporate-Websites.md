@@ -48,6 +48,3 @@ You can use similar expressions to control the style.  In the example below the 
 ````html
 ng-style="!!xmp.recipientID && xmp.status.r.MyAdor=== 'loaded' && {'color':'white'}"
 ````
-
-# WordPress
-Your website is on WordPress?  You might consider the open source project that enables XMPL in wordpress. See: [XMPL-Wordpress](https://github.com/XMPieLab/XMPL-Wordpress/wiki)

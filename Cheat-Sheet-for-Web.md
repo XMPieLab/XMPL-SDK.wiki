@@ -2,6 +2,8 @@
 
 >Attention: [XMPL V5 beta](https://github.com/XMPieLab/XMPL-NG/wiki) is now available!
 
+As of January 22, 2023,  XMPL V3 and older versions are deprecated.
+
 This page is intended for developers who are familiar with the XMPL language. This page acts as a quick reminder for the website creation workflow, and as a source for code snippets which can be easily copied and pasted.
 Note that XMPL is built on top of AngularJS 1.3, and therefore [AngularJS documentation](https://code.angularjs.org/1.3.0/docs/guide/introduction) also applies.
 
